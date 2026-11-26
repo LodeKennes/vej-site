@@ -992,6 +992,28 @@ document.querySelectorAll(".evaluation-switcher details").forEach((dropdown) => 
   if (message && !message.value) message.value = "I'd like access to the Sprouts iPhone app.";
 })();
 
+// Download version: fill "Version X.Y.Z · N MB" next to each download button from the release metadata. The link itself
+// is stable, so if the metadata is missing, slow or malformed the buttons still work and the line stays as it is.
+(() => {
+  const slots = document.querySelectorAll("[data-download-version]");
+  if (!slots.length || typeof fetch !== "function") return;
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = setTimeout(() => controller && controller.abort(), 5000);
+  fetch("https://downloads.itsvej.com/sprouts/desktop/latest.json", { cache: "no-cache", signal: controller && controller.signal })
+    .then((response) => (response.ok ? response.json() : Promise.reject(new Error("unavailable"))))
+    .then((info) => {
+      if (!info || typeof info.version !== "string" || !/^\d+\.\d+\.\d+([-+.][0-9A-Za-z.-]+)?$/.test(info.version)) return;
+      const megabytes = Number.isFinite(info.bytes) && info.bytes > 0 ? Math.max(1, Math.round(info.bytes / 1e6)) : 0;
+      const text = ` · Version ${info.version}${megabytes ? ` · ${megabytes} MB` : ""}`;
+      slots.forEach((slot) => {
+        slot.textContent = text;
+        motion.rise([slot], { distance: 6, duration: 420 });
+      });
+    })
+    .catch(() => {})
+    .finally(() => clearTimeout(timer));
+})();
+
 // Page motion: enhance native navigation without delaying it or hiding content.
 (() => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1035,6 +1057,7 @@ document.querySelectorAll(".evaluation-switcher details").forEach((dropdown) => 
       ".home-model",
       ".home-developers-card",
       ".route-grid > li",
+      ".plan",
     ].join(", ");
     document.querySelectorAll(revealed).forEach((element) => {
       // Leave the first viewport and direct fragment destinations visible immediately.
