@@ -83,7 +83,10 @@ Contact: [send a message](https://itsvej.com/contact/). Hosted API access starts
 - Batch: Jobs use approved EU storage hosts and support 2K (2,048) tokens per complete row.
 
 - [Contact](https://itsvej.com/contact/): Send a message. Vej stores it to reply.
-- [Website privacy](https://itsvej.com/privacy/): Signup and contact data, purpose and removal requests.
+- [Privacy](https://itsvej.com/privacy/): How Vej handles website, account, Sprouts, hosted-computer and payment data; providers, retention and your rights.
+- [Terms of service](https://itsvej.com/terms/): Terms for the Vej account, Sprouts, hosted computers, AI credit, cancellation, withdrawal and non-payment.
+- [Acceptable use policy](https://itsvej.com/aup/): What may not be done with Vej, and how to report abuse or illegal content to abuse@itsvej.com.
+- [Imprint](https://itsvej.com/imprint/): Kennes CommV (trading as Vej), Dr.-van de Perrestraat 255/J, 2440 Geel, Belgium; enterprise number 0783.951.624, VAT BE0783951624.
 - [Newsletter](https://itsvej.com/access/#newsletter): Vej updates by email.
 - [Journal](https://itsvej.com/journal/): New features, research notes and development updates ([Atom feed](https://itsvej.com/journal/feed.xml)).
 

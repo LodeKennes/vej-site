@@ -5079,3 +5079,6 @@ footer.site-footer nav.footer-columns a:hover {
     grid-area: routes;
   }
 }
+.faq + p {
+  margin-top: 24px;
+}
