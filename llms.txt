@@ -52,6 +52,7 @@ Contact: [send a message](https://itsvej.com/contact/). Hosted API access starts
 - [Use cases](https://itsvej.com/use-cases/): Live hosted Beta APIs beyond Choice, Noul and Score, with industry use cases, sample requests and quality limits.
 - [Sprouts](https://itsvej.com/sprouts/): Always-on AI bots on computers you own; what a sprout has, safety, models, Mac, Windows and Linux beta and iPhone app status.
 - [Sprouts pricing](https://itsvej.com/sprouts/pricing/): Hosted computer plans (Computer €19/month, Computer + AI €29/month, VAT included), the free first month, AI top-ups and what happens if payment stops.
+- [Download Sprouts](https://itsvej.com/sprouts/download/): Mac, Windows and Linux downloads, the iPhone app, requirements and install steps for each.
 - [Support](https://itsvej.com/support/): support@itsvej.com for help, abuse@itsvej.com for abuse and illegal-content reports.
 - [Access and waitlists](https://itsvej.com/access/): Console signup for Pea, separate model waitlists and newsletter signup.
 - [Evaluation](https://itsvej.com/evaluation/): Held-out accuracy, the same-test Jev comparison, and the pre-registered open-model comparison.

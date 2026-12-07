@@ -484,8 +484,17 @@ document.querySelectorAll("details").forEach((details) => {
   });
 });
 
-// Keep the model dropdown keyboard friendly without changing its link-based navigation.
-document.querySelectorAll(".evaluation-switcher details").forEach((dropdown) => {
+// Keep the dropdowns keyboard friendly without changing their link-based navigation: Escape and an outside click close
+// them, and so does choosing a download.
+document.querySelectorAll(".download-menu").forEach((dropdown) => {
+  dropdown.querySelectorAll(".download-options a").forEach((link) =>
+    link.addEventListener("click", () => {
+      dropdown.open = false;
+      dropdown.querySelector("summary").focus();
+    }),
+  );
+});
+document.querySelectorAll(".evaluation-switcher details, .download-menu").forEach((dropdown) => {
   dropdown.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && dropdown.open) {
       dropdown.open = false;
@@ -992,47 +1001,118 @@ document.querySelectorAll(".evaluation-switcher details").forEach((dropdown) => 
   if (message && !message.value) message.value = "I'd like access to the Sprouts iPhone app.";
 })();
 
-// Download version: fill "Version X.Y.Z · N MB" next to each download button from the release metadata. The link itself
-// is stable, so if the metadata is missing, slow or malformed the buttons still work and the line stays as it is.
+// Downloads: each download button offers the visitor's own computer. Pages are written for the Mac; on Windows or Linux
+// the button and the line under it switch to that platform and rise into place, the menu marks it, and on the download
+// page its card is marked "Your computer". Phones keep the buttons and say where to download. Then "Version X.Y.Z · N MB"
+// comes from that platform's release metadata. Every link is a stable download, so the page works as written if any
+// of this fails.
 (() => {
+  const buttons = [...document.querySelectorAll("a[data-download]")];
+  const abouts = [...document.querySelectorAll("[data-download-platform]")];
   const slots = document.querySelectorAll("[data-download-version]");
-  if (!slots.length || typeof fetch !== "function") return;
-  const controller = typeof AbortController === "function" ? new AbortController() : null;
-  const timer = setTimeout(() => controller && controller.abort(), 5000);
-  fetch("https://downloads.itsvej.com/sprouts/desktop/latest.json", { cache: "no-cache", signal: controller && controller.signal })
-    .then((response) => (response.ok ? response.json() : Promise.reject(new Error("unavailable"))))
-    .then((info) => {
-      if (!info || typeof info.version !== "string" || !/^\d+\.\d+\.\d+([-+.][0-9A-Za-z.-]+)?$/.test(info.version)) return;
-      const megabytes = Number.isFinite(info.bytes) && info.bytes > 0 ? Math.max(1, Math.round(info.bytes / 1e6)) : 0;
-      const text = ` · Version ${info.version}${megabytes ? ` · ${megabytes} MB` : ""}`;
-      slots.forEach((slot) => {
-        slot.textContent = text;
-        motion.rise([slot], { distance: 6, duration: 420 });
+  if (!buttons.length && !document.querySelector("[data-platform]")) return;
+  const base = "https://downloads.itsvej.com/sprouts/desktop";
+  const linux = (arch, label) => ({
+    card: "linux",
+    button: "Download for Linux",
+    href: `${base}/linux/Sprouts-${arch}.deb`,
+    about: `Linux beta · A .deb for ${label}, on Debian, Ubuntu and similar`,
+    metadata: `${base}/linux/latest.json`,
+    release: (info) => ({ version: info.version, bytes: info.debs && info.debs[arch] && info.debs[arch].bytes }),
+  });
+  const platforms = {
+    mac: { card: "mac", metadata: `${base}/latest.json`, release: (info) => info },
+    windows: {
+      card: "windows",
+      button: "Download for Windows",
+      href: `${base}/windows/Sprouts-x64.exe`,
+      about: "Windows beta · For Windows 11 on a 64-bit Intel or AMD PC",
+      metadata: `${base}/beta/windows/releases.json`,
+      release: (feed) => {
+        const current = Array.isArray(feed.releases) && feed.releases.find((release) => release && release.version === feed.currentRelease);
+        return { version: feed.currentRelease, bytes: current && current.updateTo && current.updateTo.size };
+      },
+    },
+    "linux-x64": linux("amd64", "64-bit Intel or AMD PCs"),
+    "linux-arm64": linux("arm64", "ARM64 computers"),
+    iphone: { card: "iphone", tag: "Your phone", about: "Sprouts runs on your Mac or PC. Open this page there to download it." },
+    android: { about: "Sprouts runs on your Mac or PC. Open this page there to download it." },
+  };
+  // Phones first: Android reports Linux and iPadOS reports a Mac, so touch decides an iPad. Anything else Sprouts has no
+  // download for (ChromeOS, 32-bit ARM) is unknown and keeps the page as written.
+  function guess() {
+    const agent = navigator.userAgent || "";
+    const name = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    if (/Android/i.test(agent)) return "android";
+    if (/iPhone|iPad|iPod/i.test(agent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(name))) return "iphone";
+    if (/CrOS/i.test(agent)) return "unknown";
+    if (/Win/i.test(name) || /Windows NT/i.test(agent)) return "windows";
+    if (/Mac/i.test(name) || /Macintosh/i.test(agent)) return "mac";
+    if (/Linux/i.test(name) || /X11|Linux/i.test(agent)) {
+      const machine = `${name} ${agent}`;
+      if (/aarch64|arm64/i.test(machine)) return "linux-arm64";
+      return /arm/i.test(machine) ? "unknown" : "linux-x64";
+    }
+    return "unknown";
+  }
+  // Chromium reports x86_64 in its user agent on every Linux; ask it for the real architecture when it can tell.
+  function detect() {
+    const key = guess();
+    const data = navigator.userAgentData;
+    if (key !== "linux-x64" || !data || typeof data.getHighEntropyValues !== "function") return Promise.resolve(key);
+    return data.getHighEntropyValues(["architecture", "bitness"]).then(
+      (values) => (values.architecture !== "arm" ? key : values.bitness === "64" ? "linux-arm64" : "unknown"),
+      () => key,
+    );
+  }
+  function offer(key, platform) {
+    const changed = [];
+    if (platform.button)
+      buttons.forEach((button) => {
+        button.textContent = platform.button;
+        button.href = platform.href;
+        changed.push(button);
       });
-    })
-    .catch(() => {})
-    .finally(() => clearTimeout(timer));
-})();
-
-// Windows download: there is no moving installer link, so each Windows link starts on a published installer (which
-// updates itself after install) and follows the update feed's current release. Only an installer on the downloads host
-// is taken, and the link text does not change, so nothing moves.
-(() => {
-  const links = document.querySelectorAll("[data-download-windows]");
-  if (!links.length || typeof fetch !== "function") return;
-  const controller = typeof AbortController === "function" ? new AbortController() : null;
-  const timer = setTimeout(() => controller && controller.abort(), 5000);
-  fetch("https://downloads.itsvej.com/sprouts/desktop/beta/windows/releases.json", { cache: "no-cache", signal: controller && controller.signal })
-    .then((response) => (response.ok ? response.json() : Promise.reject(new Error("unavailable"))))
-    .then((feed) => {
-      const current = feed && Array.isArray(feed.releases) && feed.releases.find((release) => release && release.version === feed.currentRelease);
-      const url = current && current.updateTo && current.updateTo.url;
-      const installer = typeof url === "string" && /^https:\/\/downloads\.itsvej\.com\/sprouts\/desktop\/beta\/windows\/Sprouts-(\d+\.\d+\.\d+)-x64\.exe$/.exec(url);
-      if (!installer || installer[1] !== feed.currentRelease) return;
-      links.forEach((link) => link.setAttribute("href", url));
-    })
-    .catch(() => {})
-    .finally(() => clearTimeout(timer));
+    if (platform.about)
+      abouts.forEach((about) => {
+        about.textContent = platform.about;
+        changed.push(about.parentElement);
+      });
+    document.querySelectorAll(`[data-download-option="${key}"]`).forEach((option) => option.setAttribute("aria-current", "true"));
+    document.querySelectorAll(`[data-platform="${platform.card}"]`).forEach((card) => {
+      card.classList.add("is-current");
+      const tag = card.querySelector(".platform-tag");
+      if (!tag) return;
+      if (platform.tag) tag.textContent = platform.tag;
+      tag.hidden = false;
+      changed.push(tag);
+    });
+    motion.rise(changed, { distance: 6, duration: 420, step: 0 });
+  }
+  function version(platform) {
+    if (!slots.length || !platform.metadata || typeof fetch !== "function") return;
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = setTimeout(() => controller && controller.abort(), 5000);
+    fetch(platform.metadata, { cache: "no-cache", signal: controller && controller.signal })
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error("unavailable"))))
+      .then((info) => {
+        const release = info && platform.release(info);
+        if (!release || typeof release.version !== "string" || !/^\d+\.\d+\.\d+([-+.][0-9A-Za-z.-]+)?$/.test(release.version)) return;
+        const megabytes = Number.isFinite(release.bytes) && release.bytes > 0 ? Math.max(1, Math.round(release.bytes / 1e6)) : 0;
+        const text = ` · Version ${release.version}${megabytes ? ` · ${megabytes} MB` : ""}`;
+        slots.forEach((slot) => {
+          slot.textContent = text;
+          motion.rise([slot], { distance: 6, duration: 420 });
+        });
+      })
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+  }
+  detect().then((key) => {
+    const platform = platforms[key] || platforms.mac;
+    if (platforms[key]) offer(key, platform);
+    version(platform);
+  });
 })();
 
 // Page motion: enhance native navigation without delaying it or hiding content.

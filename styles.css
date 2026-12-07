@@ -3988,14 +3988,198 @@ main:has(.view-bar) #overview {
   color: inherit;
   opacity: 0.85;
 }
-.download-also {
-  display: block;
-  margin-top: 6px;
+/* Download: the visitor's platform, with a menu of every other one beside it. */
+.download-split {
+  position: relative;
+  display: inline-flex;
 }
-.download-also a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+.download-split > .button {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.download-menu summary {
+  list-style: none;
+  cursor: pointer;
+  width: 48px;
+  height: 100%;
+  padding: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+.download-menu summary::-webkit-details-marker {
+  display: none;
+}
+.download-menu summary::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: center / 18px 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 6.75 9 11.25 13.5 6.75' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask: center / 18px 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 6.75 9 11.25 13.5 6.75' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.download-menu[open] summary::after {
+  transform: rotate(180deg);
+}
+.download-options {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + 8px);
+  left: 0;
+  width: max(100%, 300px);
+  padding: 6px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 14px 32px rgb(0 0 0 / 12%);
+}
+.download-options a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+}
+.download-options a > span {
+  display: grid;
+}
+.download-options a strong {
+  font-weight: 500;
+}
+.download-options a span span {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.download-options svg {
+  flex: none;
+  color: var(--text-2);
+}
+.download-options a:hover,
+.download-options a:focus-visible {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.download-options a[aria-current="true"] strong::after {
+  content: " · Your computer";
+  color: var(--accent);
+  font-weight: 400;
+}
+.download-options .download-all {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  border-radius: 0 0 4px 4px;
+  color: var(--accent);
+}
+.download-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: center;
+}
+.download-hero .actions {
+  margin-bottom: 18px;
+}
+.download-shot {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: 0 24px 48px rgb(0 0 0 / 10%);
+}
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.platform {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.platform.is-current {
+  border-color: var(--accent);
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+.platform-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+}
+.platform-head h3 {
+  margin: 0;
+  color: var(--text);
+  font-family: Fraunces, Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+}
+.platform-tag {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-family: "Vej Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+}
+.platform-tag[hidden] {
+  display: none;
+}
+.platform-needs {
+  margin: 10px 0 0;
+  color: var(--text-2);
+}
+.platform .actions {
+  margin: 22px 0;
+}
+.platform-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding-left: 22px;
+}
+.platform-steps code {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.platform .small {
+  margin: auto 0 0;
+  color: var(--text-2);
+}
+.need-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.need-list li {
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+.need-list strong {
+  display: block;
+  margin-bottom: 6px;
+}
+@media (max-width: 760px) {
+  .download-hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .platforms,
+  .need-list {
+    grid-template-columns: 1fr;
+  }
+  .platform {
+    padding: 24px;
+  }
 }
 .app-shot {
   margin: 0;
