@@ -1014,6 +1014,27 @@ document.querySelectorAll(".evaluation-switcher details").forEach((dropdown) => 
     .finally(() => clearTimeout(timer));
 })();
 
+// Windows download: there is no moving installer link, so each Windows link starts on a published installer (which
+// updates itself after install) and follows the update feed's current release. Only an installer on the downloads host
+// is taken, and the link text does not change, so nothing moves.
+(() => {
+  const links = document.querySelectorAll("[data-download-windows]");
+  if (!links.length || typeof fetch !== "function") return;
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = setTimeout(() => controller && controller.abort(), 5000);
+  fetch("https://downloads.itsvej.com/sprouts/desktop/beta/windows/releases.json", { cache: "no-cache", signal: controller && controller.signal })
+    .then((response) => (response.ok ? response.json() : Promise.reject(new Error("unavailable"))))
+    .then((feed) => {
+      const current = feed && Array.isArray(feed.releases) && feed.releases.find((release) => release && release.version === feed.currentRelease);
+      const url = current && current.updateTo && current.updateTo.url;
+      const installer = typeof url === "string" && /^https:\/\/downloads\.itsvej\.com\/sprouts\/desktop\/beta\/windows\/Sprouts-(\d+\.\d+\.\d+)-x64\.exe$/.exec(url);
+      if (!installer || installer[1] !== feed.currentRelease) return;
+      links.forEach((link) => link.setAttribute("href", url));
+    })
+    .catch(() => {})
+    .finally(() => clearTimeout(timer));
+})();
+
 // Page motion: enhance native navigation without delaying it or hiding content.
 (() => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");

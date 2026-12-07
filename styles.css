@@ -3988,6 +3988,15 @@ main:has(.view-bar) #overview {
   color: inherit;
   opacity: 0.85;
 }
+.download-also {
+  display: block;
+  margin-top: 6px;
+}
+.download-also a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .app-shot {
   margin: 0;
 }

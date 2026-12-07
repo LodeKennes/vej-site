@@ -22,8 +22,8 @@ website. Their records use forms.itsvej.com and a private EU Cloudflare D1 datab
 managed by the separate infrastructure repo; they do not create console accounts
 or grant API access. Contact messages are stored so Vej can reply.
 
-Vej also builds Sprouts, a team of always-on AI bots on computers you own. The Mac
-app is in beta for Apple silicon, with a companion iPhone app; Windows and Android apps are coming soon:
+Vej also builds Sprouts, a team of always-on AI bots on computers you own. The desktop
+app is in beta for Mac (Apple silicon), Windows 11 and Linux, with a companion iPhone app; an Android app is coming soon:
 https://itsvej.com/sprouts/
 
 Contact: https://itsvej.com/contact/
