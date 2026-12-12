@@ -3,6 +3,9 @@
 // without the Web Animations API, so content always arrives; motion only shows how it got there.
 const motion = (() => {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  reduced.addEventListener("change", () => {
+    if (reduced.matches) document.getAnimations?.().forEach((animation) => animation.cancel());
+  });
   const on = () => !reduced.matches && typeof Element.prototype.animate === "function";
   const settle = "cubic-bezier(0.16, 1, 0.3, 1)";
   const leave = "cubic-bezier(0.4, 0, 1, 1)";
@@ -528,7 +531,7 @@ document.querySelectorAll(".evaluation-switcher details, .download-menu").forEac
   }
   buttons.forEach((button) => button.addEventListener("click", () => {
     // Keep the section that the reader is in at the same screen position.
-    const anchor = [...document.querySelectorAll(".api")].find((api) => api.getBoundingClientRect().bottom > window.innerHeight / 2);
+    const anchor = [...document.querySelectorAll("details[open] .api")].find((api) => api.getBoundingClientRect().bottom > window.innerHeight / 2);
     const before = anchor?.getBoundingClientRect().top;
     setView(button.dataset.view);
     if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: "instant" });
@@ -847,7 +850,10 @@ document.querySelectorAll(".evaluation-switcher details, .download-menu").forEac
       video.controls = !motion;
       if (toggle) toggle.hidden = !motion;
       film.classList.toggle("film-paused", chosen);
-      if (!motion) return;
+      if (!motion) {
+        if (!visible || document.hidden) video.pause();
+        return;
+      }
       if (!chosen && visible && !document.hidden) video.play().catch(() => {});
       else video.pause();
     };
@@ -866,7 +872,10 @@ document.querySelectorAll(".evaluation-switcher details, .download-menu").forEac
       visible = true;
     }
     document.addEventListener("visibilitychange", update);
-    reducedMotion.addEventListener("change", update);
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches) video.pause();
+      update();
+    });
     update();
   });
 })();
@@ -994,11 +1003,324 @@ document.querySelectorAll(".evaluation-switcher details, .download-menu").forEac
   select(0, false);
 })();
 
-// Contact: a visit from the Sprouts iPhone button starts the message for you.
+// Palette and navigation. The inline head script makes the same initial choice before the first paint.
 (() => {
-  if (location.hash !== "#sprouts-iphone") return;
-  const message = document.getElementById("contact-message");
-  if (message && !message.value) message.value = "I'd like access to the Sprouts iPhone app.";
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: light)");
+  const buttons = document.querySelectorAll("[data-mode]");
+  let explicit;
+  try { explicit = localStorage.getItem("vej-theme"); } catch {}
+  let transition;
+  const update = () => {
+    const theme = explicit === "day" || explicit === "night" ? explicit : system.matches ? "day" : "night";
+    root.dataset.theme = theme;
+    buttons.forEach((button) => button.setAttribute("aria-label", theme === "day" ? "Switch to night" : "Switch to day"));
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      meta.content = theme === "day" ? "#f8f5e9" : "#002e2e";
+    });
+  };
+  function change() {
+    transition?.skipTransition();
+    if (!motion.on() || !document.startViewTransition) {
+      update();
+      return;
+    }
+    root.classList.add("theme-change");
+    const current = document.startViewTransition(update);
+    transition = current;
+    current.finished.finally(() => {
+      if (current === transition) {
+        root.classList.remove("theme-change");
+        transition = null;
+      }
+    });
+  }
+  update();
+  buttons.forEach((button) => button.addEventListener("click", () => {
+    explicit = (explicit || root.dataset.theme) === "day" ? "night" : "day";
+    try { localStorage.setItem("vej-theme", explicit); } catch {}
+    change();
+  }));
+  system.addEventListener("change", () => { if (!explicit) change(); });
+  window.addEventListener("storage", (event) => {
+    if (event.key === "vej-theme" || event.key === null) {
+      explicit = event.newValue;
+      change();
+    }
+  });
+
+  // Mobile navigation and footer groups share a reversible disclosure. A wide footer is always visible.
+  document.querySelectorAll("[data-menu], [data-foot]").forEach((button) => {
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    const menu = button.hasAttribute("data-menu");
+    const compact = matchMedia(menu ? "(max-width: 930px)" : "(max-width: 760px)");
+    let running = [];
+    function show(open, animate = true) {
+      const start = panel.getBoundingClientRect().height;
+      running.forEach((animation) => animation.cancel());
+      running = [];
+      panel.hidden = false;
+      panel.inert = !open;
+      button.setAttribute("aria-expanded", String(open));
+      if (menu) button.setAttribute("aria-label", open ? "Close menu" : "Menu");
+      if (!animate || !motion.on()) {
+        panel.hidden = !open;
+        panel.style.overflow = "";
+        return;
+      }
+      const end = open ? panel.offsetHeight : 0;
+      panel.style.overflow = "hidden";
+      const slide = panel.animate([{height: start + "px"}, {height: end + "px"}],
+        {duration: open ? 460 : 240, easing: open ? motion.settle : motion.leave, fill: "both"});
+      const links = [...panel.children];
+      running = [slide, ...(open ? motion.rise(links, {delay: 35, step: 45, distance: 9, duration: 420}) : motion.drift(links, {distance: 6}))];
+      motion.done(running).then(() => {
+        if (slide !== running[0]) return;
+        panel.hidden = !open;
+        panel.style.overflow = "";
+        running.forEach((animation) => animation.cancel());
+        running = [];
+      });
+    }
+    const reset = () => show(!menu && !compact.matches, false);
+    reset();
+    compact.addEventListener("change", reset);
+    button.addEventListener("click", () => show(button.getAttribute("aria-expanded") !== "true"));
+    (menu ? button.closest("header") : button.parentElement).addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && compact.matches && !panel.inert) {
+        show(false);
+        button.focus({preventScroll:true});
+      }
+    });
+    if (menu) document.addEventListener("click", (event) => {
+      if (!panel.inert && !button.contains(event.target) && !panel.contains(event.target)) show(false);
+    });
+  });
+})();
+
+// Examples are local illustrations. Every outcome is ordinary HTML and is readable without scripts.
+(() => {
+  const byHash = () => document.getElementById(location.hash.slice(1));
+  // Only the last selection owns the outgoing animation, including after a quick reversal.
+  function stage(panes) {
+    const group = document.createElement("div");
+    group.className = "switch-stage";
+    panes[0].before(group);
+    group.append(...panes);
+    let active;
+    let running = [];
+    function present(next, animate = true) {
+      if (!next || next === active) return;
+      const previous = active;
+      active = next;
+      running.forEach((anim) => anim.cancel());
+      panes.forEach((pane) => {
+        pane.classList.remove("leaving");
+        pane.inert = pane !== next;
+      });
+      if (!previous || !animate || !motion.on()) return;
+      const dir = panes.indexOf(next) > panes.indexOf(previous) ? 1 : -1;
+      previous.classList.add("leaving");
+      const outgoing = motion.drift([previous], {dir, distance: 8});
+      const incoming = motion.rise([next], {dir, distance: 13, delay: 115});
+      running = [...outgoing, ...incoming];
+      motion.done(outgoing).then(() => {
+        if (running[0] === outgoing[0]) previous.classList.remove("leaving");
+      });
+      motion.done(running).then(() => {
+        if (running[0] !== outgoing[0]) return;
+        running.forEach((anim) => anim.cancel());
+        running = [];
+      });
+    }
+    return present;
+  }
+
+  function choices(tabs, onSelect, initial) {
+    const buttons = [...tabs.querySelectorAll("button")];
+    const slider = motion.selection(tabs, "rail");
+    tabs.classList.add("has-rail");
+    tabs.setAttribute("role", "group");
+    tabs.dataset.selected = 'button[aria-pressed="true"]';
+    const choose = (button, animate = true) => {
+      buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      slider.move(button);
+      onSelect(button, animate);
+    };
+    buttons.forEach((button, index) => {
+      button.addEventListener("click", () => choose(button));
+      button.addEventListener("keydown", (event) => {
+        const last = buttons.length - 1;
+        const positions = {Home: 0, End: last, ArrowLeft: index - 1, ArrowUp: index - 1, ArrowRight: index + 1, ArrowDown: index + 1};
+        if (!Object.hasOwn(positions, event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
+        event.preventDefault();
+        const target = buttons.at(positions[event.key] % buttons.length);
+        target.focus({preventScroll:true});
+        choose(target);
+      });
+    });
+    choose(initial || tabs.querySelector(tabs.dataset.selected) || buttons[0], false);
+    return choose;
+  }
+
+  document.querySelectorAll("[data-switch]").forEach((group, i) => {
+    const tabs = group.querySelector(".tabs");
+    const buttons = [...tabs.querySelectorAll("[data-tab]")];
+    const panes = [...group.querySelectorAll(":scope > [data-pane]")];
+    const panelFor = (button) => panes.find((pane) => pane.dataset.pane === button.dataset.tab);
+    const selectionForHash = () => buttons.find((button) => panelFor(button).contains(byHash()));
+    buttons.forEach((button, j) => {
+      const pane = panelFor(button);
+      pane.id ||= "panel-" + i + "-" + j;
+      button.setAttribute("aria-controls", pane.id);
+    });
+    const present = stage(panes);
+    const choose = choices(tabs, (button, animate) => {
+      const pane = panelFor(button);
+      present(pane, animate);
+      if (animate && motion.on()) {
+        pane.querySelectorAll(".meter > div").forEach((meter, index) => {
+          meter.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+            { delay: 140 + 55 * index, duration: 540, easing: motion.settle, fill: "backwards" });
+        });
+      }
+      // When a reader arrived by deep link, keep that link in sync with what is visible.
+      if (animate && selectionForHash() && !pane.contains(byHash())) {
+        history.replaceState(history.state, "", pane.id.startsWith("panel-") ? location.pathname + location.search : "#" + pane.id);
+      }
+    }, selectionForHash());
+    window.addEventListener("hashchange", () => {
+      const button = selectionForHash();
+      if (button) choose(button);
+    });
+    // Detection may finish after a person has already chosen a different installer.
+    if (group.classList.contains("platforms")) {
+      let touched = false;
+      tabs.addEventListener("click", () => { touched = true; });
+      tabs.addEventListener("keydown", () => { touched = true; });
+      group.addEventListener("platform", (event) => {
+        const button = buttons.find((item) => panelFor(item).dataset.platform === event.detail);
+        if (!touched && !selectionForHash() && button) choose(button, false);
+      });
+    }
+  });
+
+  document.querySelectorAll("[data-fx]").forEach((example) => {
+    const states = [...example.querySelectorAll(":scope > [data-state]")];
+    const present = stage(states);
+    present(states[0], false);
+    example.addEventListener("click", (event) => {
+      const action = event.target.closest("[data-act]");
+      if (!action || action.closest("[inert]")) return;
+      const next = states.find((pane) => pane.dataset.state === action.dataset.act);
+      present(next);
+      next.tabIndex = -1;
+      next.focus({preventScroll:true});
+    });
+  });
+
+  const filters = document.querySelector("[data-filters]");
+  if (filters) {
+    const cards = [...document.querySelectorAll("[data-group]")];
+    const grid = cards[0].parentElement;
+    let selected;
+    let running = [];
+    choices(filters, (button, animate) => {
+      const key = button.dataset.tab;
+      if (selected === key) return;
+      selected = key;
+      running.forEach((animation) => animation.cancel());
+      const update = () => {
+        cards.forEach((card) => { card.hidden = key !== "all" && key !== card.dataset.group; });
+      };
+      if (!animate || !motion.on()) return update();
+      const exit = motion.drift([grid]);
+      running = exit;
+      motion.done(exit).then(() => {
+        if (running !== exit) return;
+        exit[0].cancel();
+        update();
+        running = motion.rise(cards.filter((card) => !card.hidden), {step:50});
+      });
+    });
+  }
+
+  const topics = document.querySelector("[data-topics]");
+  if (topics) {
+    const message = topics.querySelector("textarea");
+    const prompts = {general:"", pilot:"I'd like to try Sprouts with my team.", iphone:"I'd like access to the Sprouts iPhone app."};
+    let suggested = "";
+    const fromLink = () => byHash()?.closest("[data-topic]");
+    const choose = choices(topics.querySelector(".tabs"), (button, animate) => {
+      if (!message.value || message.value === suggested) {
+        suggested = prompts[button.dataset.topic];
+        message.value = suggested;
+        if (animate) motion.rise([message], {distance: 5, duration: 420});
+      }
+      if (animate) history.replaceState(history.state, "", "#" + button.id);
+    }, fromLink());
+    window.addEventListener("hashchange", () => { if (fromLink()) choose(fromLink()); });
+  }
+
+  const expand = document.querySelector("[data-expand]");
+  if (expand) {
+    const sections = [...document.querySelectorAll(".fulldoc details")];
+    const expanded = (item) => item.open && !item.dataset.closing;
+    const allOpen = () => sections.every(expanded);
+    function reflect() {
+      const open = allOpen();
+      const label = open ? "Collapse all sections" : "Expand all sections";
+      const text = expand.querySelector("span");
+      if (text.textContent !== label) {
+        text.textContent = label;
+        motion.rise([text], {distance:5});
+      }
+      expand.setAttribute("aria-expanded", String(open));
+    }
+    sections.forEach((section) => section.addEventListener("toggle", reflect));
+    expand.addEventListener("click", () => {
+      const open = !allOpen();
+      sections.forEach((section) => {
+        if (expanded(section) !== open) section.querySelector("summary").click();
+      });
+      reflect();
+    });
+    reflect();
+  }
+
+  function revealAnchor() {
+    const target = byHash();
+    if (!target && location.pathname === "/") {
+      // Old links to these home sections now lead to dedicated pages.
+      const pages = { "#models": "/models/", "#developers": "/developers/", "#newsletter": "/access/#newsletter" };
+      if (Object.hasOwn(pages, location.hash)) location.replace(pages[location.hash]);
+    }
+    if (!target) return;
+    let section = target.closest("details");
+    while (section) {
+      section.open = true;
+      section = section.parentElement.closest("details");
+    }
+  }
+  revealAnchor();
+  window.addEventListener("hashchange", revealAnchor);
+  document.documentElement.classList.add("enhanced");
+})();
+
+// Reveal the cast where the reader can see it. Rigs outside the interactive garden play two cycles at most.
+(() => {
+  if (!("IntersectionObserver" in window) || !motion.on()) return;
+  const characters = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove("waiting");
+      characters.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll(".garden-character:not(.garden .garden-character, .cast-card .garden-character)").forEach((character) => {
+    character.classList.add("waiting");
+    characters.observe(character);
+  });
 })();
 
 // Downloads: each download button offers the visitor's own computer. Pages are written for the Mac; on Windows or Linux
@@ -1067,6 +1389,12 @@ document.querySelectorAll(".evaluation-switcher details, .download-menu").forEac
   }
   function offer(key, platform) {
     const changed = [];
+    const android = document.querySelector("[data-android]");
+    if (key === "android" && android) {
+      document.querySelector("[data-installer-intro]").hidden = true;
+      android.hidden = false;
+      changed.push(android);
+    }
     if (platform.button)
       buttons.forEach((button) => {
         button.textContent = platform.button;
@@ -1081,6 +1409,13 @@ document.querySelectorAll(".evaluation-switcher details, .download-menu").forEac
     document.querySelectorAll(`[data-download-option="${key}"]`).forEach((option) => option.setAttribute("aria-current", "true"));
     document.querySelectorAll(`[data-platform="${platform.card}"]`).forEach((card) => {
       card.classList.add("is-current");
+      const preferred = card.querySelector("[data-download-option][aria-current]");
+      if (preferred) {
+        const actions = preferred.parentElement;
+        actions.querySelectorAll("a").forEach((link) => link.classList.toggle("outline", link !== preferred));
+        actions.prepend(preferred);
+      }
+      card.closest("[data-switch]")?.dispatchEvent(new CustomEvent("platform", {detail: platform.card}));
       const tag = card.querySelector(".platform-tag");
       if (!tag) return;
       if (platform.tag) tag.textContent = platform.tag;
@@ -1101,6 +1436,8 @@ document.querySelectorAll(".evaluation-switcher details, .download-menu").forEac
         const megabytes = Number.isFinite(release.bytes) && release.bytes > 0 ? Math.max(1, Math.round(release.bytes / 1e6)) : 0;
         const text = ` · Version ${release.version}${megabytes ? ` · ${megabytes} MB` : ""}`;
         slots.forEach((slot) => {
+          const pane = slot.closest("[data-platform]");
+          if (pane && pane.dataset.platform !== platform.card) return;
           slot.textContent = text;
           motion.rise([slot], { distance: 6, duration: 420 });
         });
@@ -1131,7 +1468,7 @@ document.querySelectorAll(".evaluation-switcher details, .download-menu").forEac
   function intro(event) {
     // The native page transition already animates arrivals from another page.
     if (event?.viewTransition || performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
-    document.querySelectorAll(".hero > :first-child, .hero > .decision, .page-hero, .home-hero > *").forEach((element, index) => enter(element, index * 70));
+    document.querySelectorAll(".hero > :first-child, .page-hero, .journal-hero, .home-hero .word, .hero-layout .intro, .exchange > *").forEach((element, index) => enter(element, index * 70));
   }
   if ("PageRevealEvent" in window) {
     window.addEventListener("pagereveal", intro, { once: true });
@@ -1150,15 +1487,15 @@ document.querySelectorAll(".evaluation-switcher details, .download-menu").forEac
       });
     }, { threshold: 0.12 });
     const revealed = [
-      ".model-card",
       ".section-head",
-      ".home-feature",
-      ".home-steps > li",
-      ".home-iphone",
-      ".home-model",
-      ".home-developers-card",
-      ".route-grid > li",
+      ".homegate .gatedemo",
+      ".steps > li",
+      ".daylog .logitem",
+      ".casegrid > article",
+      ".journal-row",
+      ".modelrow",
       ".plan",
+      ".ending .tail",
     ].join(", ");
     document.querySelectorAll(revealed).forEach((element) => {
       // Leave the first viewport and direct fragment destinations visible immediately.

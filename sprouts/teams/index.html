@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Choose the palette before first paint. Only an explicit choice is remembered.
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("vej-theme");
+        } catch {}
+        const system = matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
+        document.documentElement.dataset.theme = saved === "day" || saved === "night" ? saved : system;
+      })();
+    </script>
+    <title>AI assistants for teams · Sprouts by Vej</title>
+    <meta name="description" content="See a shared Sprout turn team updates into a weekly handoff. Check sources, compare roles and plan a small pilot." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f5e9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#002e2e" />
+    <link rel="canonical" href="https://itsvej.com/sprouts/teams/" />
+    <link rel="alternate" type="application/atom+xml" title="Vej Journal" href="/journal/feed.xml" />
+    <meta property="og:site_name" content="Vej" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content="AI assistants for teams · Sprouts by Vej" />
+    <meta property="og:description" content="See a shared Sprout turn team updates into a weekly handoff. Check sources, compare roles and plan a small pilot." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://itsvej.com/sprouts/teams/" />
+    <meta property="og:image" content="https://itsvej.com/assets/brand/sprouts/social-card.png" />
+    <meta property="og:image:alt" content="Sprouts characters in the garden" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI assistants for teams · Sprouts by Vej" />
+    <meta name="twitter:description" content="See a shared Sprout turn team updates into a weekly handoff. Check sources, compare roles and plan a small pilot." />
+    <meta name="twitter:image" content="https://itsvej.com/assets/brand/sprouts/social-card.png" />
+    <meta name="twitter:image:alt" content="Sprouts characters in the garden" />
+    <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/brand/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/brand/fonts/VejSans.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Opt in before first paint, even if the shared stylesheet is still loading. -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
+    <link rel="stylesheet" href="/styles.css?v=791b671f37f5" />
+    <script src="/app.js?v=0b5388efe481" defer></script>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "WebPage", "name": "AI assistants for teams · Sprouts by Vej", "url": "https://itsvej.com/sprouts/teams/", "description": "See a shared Sprout turn team updates into a weekly handoff. Check sources, compare roles and plan a small pilot.", "publisher": {"@type": "Organization", "name": "Vej", "url": "https://itsvej.com"}}
+    </script>
+  </head>
+  <body class="site">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <div class="bar">
+        <a aria-label="Sprouts by Vej home" class="brand" href="/">
+          <svg aria-hidden="true" viewBox="82 82 346 346">
+            <path
+              d="M104 244C116 232 138 244 160 276C186 316 220 334 264 332C312 330 352 306 382 270C398 250 412 256 406 280C382 356 320 402 246 402C162 402 102 352 96 276C94 258 98 250 104 244Z"
+              fill="var(--brand-cradle, currentColor)"
+            ></path>
+            <path
+              d="M240 296C230 288 228 260 236 224C252 150 306 104 382 90C392 88 398 95 394 106C378 156 364 206 322 248C288 282 254 300 240 296Z"
+              fill="var(--brand-shoot, var(--accent, currentColor))"
+            ></path>
+          </svg>
+          Sprouts
+          <small>by Vej</small>
+        </a>
+        <nav aria-label="Main" class="links">
+          <a href="/sprouts/">How it works</a>
+          <a class="personal-link" href="/sprouts/for-you/">For you</a>
+          <a href="/sprouts/teams/" aria-current="page">For teams</a>
+          <a href="/sprouts/use-cases/">Use cases</a>
+          <a href="/sprouts/pricing/">Pricing</a>
+          <a class="extra" href="/sprouts/download/">Downloads</a>
+        </nav>
+        <div class="nav-chunk">
+          <a class="inline signin" href="https://app.itsvej.com/">
+            Sign in
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-up-right"></use>
+            </svg>
+          </a>
+          <button aria-label="Switch to day" class="mode" data-mode type="button">
+            <span class="night">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#sun"></use>
+              </svg>
+            </span>
+            <span class="day">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#moon"></use>
+              </svg>
+            </span>
+          </button>
+          <button
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="Menu"
+            class="menu"
+            data-menu
+            type="button"
+          >
+            <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#menu"></use></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Menu" class="sheet" hidden id="site-menu">
+        <a href="/sprouts/">
+          How it works
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/for-you/">
+          For you
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/teams/" aria-current="page">
+          For teams
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/use-cases/">
+          Use cases
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/pricing/">
+          Pricing
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/download/">
+          Downloads
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/trust/">
+          Trust &amp; control
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/support/">
+          Support
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="https://app.itsvej.com/">
+          Sign in
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+<section class="section hero teamhero">
+  <div class="wrap">
+    <div class="split close teamintro">
+      <div>
+        <div class="ey">
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#users-round"></use>
+          </svg>
+          Sprouts for teams
+        </div>
+        <h1>Give the weekly handoff to Carrot.</h1>
+        <p class="lede">
+          Your team posts updates in one shared chat. Every Friday, Carrot pulls out what changed and what
+          still needs a decision.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/sprouts/use-cases/handoff/">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#file-text"></use>
+            </svg>
+            See the handoff
+          </a>
+          <a class="link" href="/contact/#pilot">
+            Plan a pilot
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="paired">
+          <img
+            alt="Carrot, Radish and Broccoli reviewing a map together."
+            class="night"
+            height="1024"
+            src="/assets/brand/sprouts/art/team-night.webp"
+            width="1536"
+          />
+          <img
+            alt="Carrot, Radish and Broccoli reviewing a map together."
+            class="day"
+            height="1024"
+            src="/assets/brand/sprouts/art/team-day.webp"
+            width="1536"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section tone teamproof">
+  <div class="wrap">
+    <div class="split unequal">
+      <div>
+        <div class="ey">
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#clock-3"></use>
+          </svg>
+          Operations · Fridays at 11:30
+        </div>
+        <h2>
+          Two changes.
+          <br />
+          One open question.
+        </h2>
+        <p class="lede">Compare each line with the message behind it.</p>
+        <div class="actions">
+          <a class="link" href="/sprouts/use-cases/handoff/">
+            Walk through the routine
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div><aside class="paper dossier">
+  <div class="row dochead">
+    <div class="row by">
+      <svg aria-hidden="true" class="bot-avatar">
+        <use href="/assets/brand/sprouts/icons.svg#bot-carrot"></use>
+      </svg>
+      <div class="author">
+        <b>Carrot</b>
+        <small>Shared with Operations</small>
+      </div>
+    </div>
+    <span class="sample">Example</span>
+  </div>
+  <div class="switch paper-tabs" data-switch>
+    <div class="tabs">
+      <button aria-pressed="true" data-tab="draft" type="button">
+        <svg aria-hidden="true" class="icon">
+          <use href="/assets/brand/sprouts/icons.svg#file-text"></use>
+        </svg>
+        Draft
+      </button>
+      <button aria-pressed="false" data-tab="source" type="button">
+        <svg aria-hidden="true" class="icon">
+          <use href="/assets/brand/sprouts/icons.svg#messages-square"></use>
+        </svg>
+        Sources
+      </button>
+    </div>
+    <div data-pane="draft">
+      <h3>Friday, 11 December</h3>
+      <div class="facts">
+        <div class="fact">
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#file-text"></use>
+          </svg>
+          <div>
+            <b>Antwerp delivery</b>
+            <p>Moved from Monday to Tuesday.</p>
+            <a class="fromnote inline" href="#sources">
+              Noor · 10:14
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#arrow-up-right"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="fact">
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#file-text"></use>
+          </svg>
+          <div>
+            <b>Ghent inspection</b>
+            <p>Brought forward to Wednesday.</p>
+            <a class="fromnote inline" href="#sources">
+              Sam · 10:29
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#arrow-up-right"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="fact">
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#clock-3"></use>
+          </svg>
+          <div>
+            <b>Brussels pickup</b>
+            <p>Maya to confirm the pickup date.</p>
+            <a class="fromnote inline" href="#sources">
+              Noor · 11:05
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#arrow-up-right"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <p class="caption">Drafted at 11:30 · Awaiting Maya’s review.</p>
+    </div>
+    <div data-pane="source" id="sources">
+      <h3>Operations chat</h3>
+      <div class="facts">
+        <div class="fact">
+          <div class="sourceid">
+            Noor
+            <time>10:14</time>
+          </div>
+          <div><p>“Antwerp confirmed Tuesday delivery. Monday is off.”</p></div>
+        </div>
+        <div class="fact">
+          <div class="sourceid">
+            Sam
+            <time>10:29</time>
+          </div>
+          <div><p>“Ghent can do the inspection on Wednesday instead of Thursday.”</p></div>
+        </div>
+        <div class="fact">
+          <div class="sourceid">
+            Noor
+            <time>11:05</time>
+          </div>
+          <div><p>“Brussels is waiting on a pickup date. Maya, can you check?”</p></div>
+        </div>
+      </div>
+      <p class="caption">Friday, 11 December · Times in Brussels</p>
+    </div>
+  </div>
+</aside></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="split unequal">
+      <div>
+        <div class="ey">
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#users-round"></use>
+          </svg>
+          Sharing
+        </div>
+        <h2>One chat. Three roles.</h2>
+        <p class="lede">
+          Invite people in the same Vej organization. They can read the chat from the moment you share it.
+        </p>
+        <p class="bodycopy">
+          Use a supported linked computer. Replies can include memory and data from the owner’s connected
+          apps.
+        </p>
+        <div class="actions">
+          <a class="link" href="/sprouts/trust/">
+            How access works
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="role-demo"><div class="switch role-switch" data-switch>
+  <div class="tabs">
+    <button aria-pressed="true" data-tab="owner" type="button">Owner</button>
+    <button aria-pressed="false" data-tab="member" type="button">Member</button>
+    <button aria-pressed="false" data-tab="viewer" type="button">Viewer</button>
+  </div>
+  <div data-pane="owner">
+    <div class="rolebody">
+      <div class="row">
+        <span class="initial">M</span>
+        <div>
+          <b>Maya · Owner</b>
+          <p>Manages Carrot and its computer.</p>
+        </div>
+      </div>
+      <p class="speech">“Every Friday at 11:30, pull the site updates together. Flag any missing dates.”</p>
+      <div class="note">
+        <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#clock-3"></use></svg>
+        <div>Maya can set the schedule, approve held actions and remove access.</div>
+      </div>
+    </div>
+  </div>
+  <div data-pane="member">
+    <div class="rolebody">
+      <div class="row">
+        <span class="initial">N</span>
+        <div>
+          <b>Noor · Member</b>
+          <p>Can send messages to Carrot.</p>
+        </div>
+      </div>
+      <p class="speech">“Antwerp confirmed Tuesday delivery. Monday is off.”</p>
+      <div class="note">
+        <svg aria-hidden="true" class="icon">
+          <use href="/assets/brand/sprouts/icons.svg#message-square"></use>
+        </svg>
+        <div>If a request needs owner approval, Noor waits for Maya.</div>
+      </div>
+    </div>
+  </div>
+  <div data-pane="viewer">
+    <div class="rolebody">
+      <div class="row">
+        <span class="initial">A</span>
+        <div>
+          <b>Alex · Viewer</b>
+          <p>Can read the shared conversation.</p>
+        </div>
+      </div>
+      <p class="speech">“Antwerp delivery moved from Monday to Tuesday.”</p>
+      <div class="note">
+        <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#eye"></use></svg>
+        <div>Alex can read Carrot’s handoff. The message box is read-only.</div>
+      </div>
+    </div>
+  </div>
+</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap">
+    <div class="split top">
+      <div>
+        <div class="ey">Try it with your team</div>
+        <h2>One routine for two Fridays.</h2>
+        <p class="lede">
+          Start with one owner and a small group. The owner supplies the computer and covers AI usage.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/contact/#pilot">
+            <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#mail"></use></svg>
+            Talk to Vej
+          </a>
+          <a class="link" href="/sprouts/pricing/">Compare plans</a>
+        </div>
+      </div>
+      <div>
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <div>
+              <b>Start with a fresh Sprout.</b>
+              <p>Use approved inputs and invite one or two people already in your Vej organization.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <div>
+              <b>Check the work.</b>
+              <p>Compare both drafts with the source messages. Record review time and missing details.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <div>
+              <b>Test the controls.</b>
+              <p>Try a request that needs approval. Remove a member and check that their access ends.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="split top unequal">
+      <div>
+        <div class="ey">Before you start</div>
+        <h2>What your team should know.</h2>
+      </div>
+      <div>
+        <div class="faq">
+          <details open>
+            <summary>
+              Who owns the Sprout?
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+              </svg>
+            </summary>
+            <div>
+              The person who owns its computer. The organization manages membership and whether sharing is
+              allowed. It doesn’t take ownership of the Sprout.
+            </div>
+          </details>
+          <details>
+            <summary>
+              Which actions need a decision?
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+              </svg>
+            </summary>
+            <div>
+              Some actions, such as a push to a connected repository, pause for the owner. Reads can happen
+              without a prompt.
+              <a href="/sprouts/use-cases/release/">Try an approval</a>
+            </div>
+          </details>
+          <details>
+            <summary>
+              Where does the work run?
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+              </svg>
+            </summary>
+            <div>
+              Use a linked computer the owner keeps awake, or one Vej hosts.
+              <a href="/sprouts/hosting/">Compare hosting</a>
+            </div>
+          </details>
+          <details>
+            <summary>
+              Who pays for the work?
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+              </svg>
+            </summary>
+            <div>
+              Usage counts against the owner. A hosted computer costs €39 or €59 per month including VAT,
+              depending on the plan.
+              <a href="/sprouts/pricing/">See eligibility and AI costs</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+    <footer>
+      <div class="wrap">
+        <nav aria-label="Footer" class="footgrid">
+          <div class="footbrand">
+            <a aria-label="Sprouts by Vej home" class="brand" href="/">
+              <svg aria-hidden="true" viewBox="82 82 346 346">
+                <path
+                  d="M104 244C116 232 138 244 160 276C186 316 220 334 264 332C312 330 352 306 382 270C398 250 412 256 406 280C382 356 320 402 246 402C162 402 102 352 96 276C94 258 98 250 104 244Z"
+                  fill="var(--brand-cradle, currentColor)"
+                ></path>
+                <path
+                  d="M240 296C230 288 228 260 236 224C252 150 306 104 382 90C392 88 398 95 394 106C378 156 364 206 322 248C288 282 254 300 240 296Z"
+                  fill="var(--brand-shoot, var(--accent, currentColor))"
+                ></path>
+              </svg>
+              Sprouts
+              <small>by Vej</small>
+            </a>
+            <p>
+              AI assistants for you
+              <br />
+              and your team.
+            </p>
+          </div>
+          <div class="footcol">
+            <b>Sprouts</b>
+            <button aria-controls="footer-0" aria-expanded="false" data-foot type="button">
+              Sprouts
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-0">
+              <a href="/sprouts/">How it works</a>
+              <a href="/sprouts/for-you/">For you</a>
+              <a href="/sprouts/teams/">For teams</a>
+              <a href="/sprouts/use-cases/">Use cases</a>
+              <a href="/sprouts/trust/">Trust &amp; control</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Get started</b>
+            <button aria-controls="footer-1" aria-expanded="false" data-foot type="button">
+              Get started
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-1">
+              <a href="/sprouts/download/">Downloads</a>
+              <a href="/sprouts/iphone/">iPhone companion</a>
+              <a href="/sprouts/pricing/">Pricing</a>
+              <a href="/sprouts/hosting/">Hosted computers</a>
+              <a href="/support/">Support</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Vej</b>
+            <button aria-controls="footer-2" aria-expanded="false" data-foot type="button">
+              Vej
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-2">
+              <a href="/journal/">Journal</a>
+              <a href="/contact/">Contact</a>
+              <a href="/brand/">Brand</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Developers</b>
+            <button aria-controls="footer-3" aria-expanded="false" data-foot type="button">
+              Developers
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-3">
+              <a href="/developers/">Pea API</a>
+              <a href="/models/pea/">Decisions</a>
+              <a href="/models/pea/extraction/">Extraction</a>
+              <a href="/models/">Models</a>
+              <a href="/access/">Access</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Legal</b>
+            <button aria-controls="footer-4" aria-expanded="false" data-foot type="button">
+              Legal
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-4">
+              <a href="/privacy/">Privacy</a>
+              <a href="/terms/">Terms</a>
+              <a href="/aup/">Acceptable use</a>
+              <a href="/dpa/">Data processing</a>
+              <a href="/licenses/">Licences</a>
+              <a href="/imprint/">Imprint</a>
+            </div>
+          </div>
+        </nav>
+        <div class="fine">
+          <span>© 2026 Vej</span>
+          <button aria-label="Switch to day" class="inline" data-mode type="button">
+            <span class="day">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#moon"></use>
+              </svg>
+            </span>
+            <span class="night">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#sun"></use>
+              </svg>
+            </span>
+            <span class="night">Switch to day</span>
+            <span class="day">Switch to night</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

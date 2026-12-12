@@ -1,8 +1,24 @@
-# Vej
+# Sprouts by Vej
 
-> Vej builds Sprouts, a team of always-on AI helpers on computers you own (beta for Mac on Apple silicon, Windows 11 and Linux, with an iPhone app; Android coming soon), and a family of models for developers: Pea (2B, available), Pepper (8B, in development) and Pumpkin (27B, coming soon). Pea is the current 2B text model, supporting decisions and structured text extraction. Decisions return native probabilities over developer-supplied outcomes without text generation, JSON parsing, or answer-token scoring (Pea 1 weights at https://huggingface.co/ItsVej/pea-1 after an approved Hugging Face access request, or limited hosted early access). Extraction is a hosted Beta capability (model identifier pea-pod-1) live at https://api.itsvej.com/v1beta/extract, extracting developer-defined fields by pointing directly to Unicode evidence spans (weights private). Apache-2.0 code and adaptations, text only.
+> Sprouts are personal and shared AI assistants. Give each assistant its own chat, memory and schedule. Use your own computer or choose a computer hosted by Vej. The iPhone companion connects to that running computer.
 
-Last updated: 2026-11-16.
+Updated 12 December 2026.
+
+## Sprouts
+- [How it works](https://itsvej.com/sprouts/) shows the desktop app, editable memory, scheduled jobs and available tools.
+- [Personal assistants](https://itsvej.com/sprouts/for-you/) can check a linked calendar, track a move or help with a writing habit.
+- [Shared assistants](https://itsvej.com/sprouts/teams/) work with members of the same Vej organization. The owner manages access and answers approval requests. Members can participate in chat. Viewers can read it.
+- [Trust and control](https://itsvej.com/sprouts/trust/) explains what is shared, how permissions work and how to review a proposed action.
+- [Use cases](https://itsvej.com/sprouts/use-cases/) are interactive examples with sample information. They make no changes to an account or a computer.
+- [Downloads](https://itsvej.com/sprouts/download/) include the beta installers and system requirements for Apple silicon Macs, Windows 11 x64 and Linux on x64 or ARM64. The app is free to run with your own AI. Keep the computer awake and connected for scheduled work.
+- [iPhone companion](https://itsvej.com/sprouts/iphone/) explains linking a phone and requesting access.
+- [Hosted computers](https://itsvej.com/sprouts/hosting/) keep running while your own computer sleeps. The owner chooses a plan in Billing after signing up.
+- [Pricing](https://itsvej.com/sprouts/pricing/) covers Computer at €39 a month and Computer + AI at €59 a month including VAT. Computer + AI includes €20 of Vej AI before VAT for each paid month. Eligible customers can try a hosted computer for 30 days. A verified email, EU-27 billing address and non-prepaid card are required. The plan renews monthly unless canceled.
+- [Support](https://itsvej.com/support/) covers setup, routines, billing, sharing and how to get help.
+
+## Vej for developers
+- [Pea Decisions](https://itsvej.com/models/pea/) returns native probabilities over developer-defined outcomes.
+- [Pea Extraction](https://itsvej.com/models/pea/extraction/) returns typed fields with spans from the original text. This capability is in hosted Beta.
 
 ## Model family
 - Pea (green): Current 2B text model. Pea supports decisions and structured text extraction. Decisions have limited hosted early access on /v1/predict and Pea 1 weights at https://huggingface.co/ItsVej/pea-1 by approved Hugging Face access request; all published decision evaluation results describe Pea decisions. Extraction is a hosted Beta capability on /v1beta/extract (model identifier pea-pod-1; weights are private and not part of Pea 1). Prefill only: evaluates document plus one field per pass with native presence and span heads, deterministic typed parsing in code, no text generation. Text only, up to 64 fields, up to 98,304 tokens (96K) per fully rendered row on the hosted realtime API (batch: 2K / 2,048 tokens per row).
@@ -25,13 +41,6 @@ Contact: [send a message](https://itsvej.com/contact/). Hosted API access starts
 - Modality: The released Pea checkpoint is designed and evaluated for text decisions.
 - Research: Noul improvement work paused on 2026-10-09 without promoting a new model; Pea and its published evaluation are unchanged.
 
-## Sprouts
-- Sprouts is a Vej project: a team of always-on AI bots on computers you own. Each bot (a "sprout") has its own personality (SOUL.md), memory (MEMORY.md), routines ("rhythms") and a private Linux computer with a browser, which you can watch from the Mac (view only). Sprouts can message each other, with loop guards and per-sprout permissions.
-- Safety: secrets are requested in private cards and stored in the local vault, never in the chat or model context; every action through a connected app asks the owner first unless they choose Always allow; each computer reaches the internet only through Sprouts and asks before reaching local-network devices; connectors and skills come from a signed, reviewed catalog.
-- Features: a persona each sprout can propose changes to (you allow them; earlier versions can be restored); memory that holds outside facts for review; rhythms for scheduled work; a searchable journal; per-sprout settings and pause; private secret cards and password managers (1Password, Bitwarden, Proton Pass); usage limits per subscription; a catalog of skills and connections.
-- Models: Codex (ChatGPT), Claude and Antigravity subscriptions through their official tools, API keys, local models (Ollama, LM Studio), your own server, and Apple's on-device model on macOS 27 or newer; each sprout has a model and up to four fallbacks.
-- Status: beta for Mac on Apple silicon (Developer ID signed, notarized, self-updating), Windows 11 on x64 (self-updating; not yet Authenticode signed) and Linux (.deb for amd64 and arm64, updated by downloading the new version). Downloads: https://downloads.itsvej.com/sprouts/desktop/Sprouts.dmg, https://downloads.itsvej.com/sprouts/desktop/linux/Sprouts-amd64.deb and https://downloads.itsvej.com/sprouts/desktop/linux/Sprouts-arm64.deb; the current Windows installer is named in https://downloads.itsvej.com/sprouts/desktop/beta/windows/releases.json. An iPhone app connects to the computer through the Vej account: notifications, approvals and every conversation. The desktop and iPhone apps are free with your own AI; plans add only a hosted computer and Vej AI. An Android app is coming soon. Separate from the hosted Pea API. Page: https://itsvej.com/sprouts/
-
 ## Changes since September
 - 2026-10-13 paper: published the Pea paper and its supplement; the evaluation page adds the open-model comparison.
 - 2026-10-10 site update: documents local HTTP, Jev/Clef SDK compatibility, the experimental private Pea classification export, and the context override.
@@ -43,17 +52,13 @@ Contact: [send a message](https://itsvej.com/contact/). Hosted API access starts
 - Model waitlists, newsletter signups and contact messages stay in the private EU Cloudflare D1 database used by forms.itsvej.com. A waitlist entry does not grant model access.
 - Contact messages are saved from the [contact form](https://itsvej.com/contact/) so Vej can reply. A saved message is not a support contract.
 
-## Primary Pages
+## Primary pages
 - [Paper (PDF)](https://itsvej.com/paper/vej-native-candidate-probabilities.pdf): Pea's method, pre-registered comparison with prompted open models, calibration and serving benchmark.
 - [Data processing agreement](https://itsvej.com/dpa/): Data processing agreement for the hosted API, covering roles, retention and processing boundaries.
-- [Overview](https://itsvej.com/): Sprouts first (Mac film, what a sprout does, getting started, iPhone), then the Vej models and the latest journal posts.
+- [Home](https://itsvej.com/) introduces Sprouts with personal and team examples.
 - [Developers](https://itsvej.com/developers/): The Pea API hub: decisions and extraction examples, how it works, uses, evaluation summary, availability and FAQ.
 - [Models](https://itsvej.com/models/): The model family and public availability.
-- [Use cases](https://itsvej.com/use-cases/): Live hosted Beta APIs beyond Choice, Noul and Score, with industry use cases, sample requests and quality limits.
-- [Sprouts](https://itsvej.com/sprouts/): Always-on AI bots on computers you own; what a sprout has, safety, models, Mac, Windows and Linux beta and iPhone app status.
-- [Sprouts pricing](https://itsvej.com/sprouts/pricing/): Hosted computer plans (Computer €19/month, Computer + AI €29/month, VAT included), the free first month, AI top-ups and what happens if payment stops.
-- [Download Sprouts](https://itsvej.com/sprouts/download/): Mac, Windows and Linux downloads, the iPhone app, requirements and install steps for each.
-- [Support](https://itsvej.com/support/): support@itsvej.com for help, abuse@itsvej.com for abuse and illegal-content reports.
+- [API examples](https://itsvej.com/use-cases/): Live hosted Beta APIs beyond Choice, Noul and Score, with industry use cases, sample requests and quality limits.
 - [Access and waitlists](https://itsvej.com/access/): Console signup for Pea, separate model waitlists and newsletter signup.
 - [Evaluation](https://itsvej.com/evaluation/): Held-out accuracy, the same-test Jev comparison, and the pre-registered open-model comparison.
 - [Pea model card](https://itsvej.com/models/pea/): Limited hosted early access, Pea 1 decision weights by approved request, local inference, and limits.

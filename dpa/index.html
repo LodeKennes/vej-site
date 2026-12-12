@@ -1,280 +1,948 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="author" content="Lode Kennes" />
+    <script>
+      // Choose the palette before first paint. Only an explicit choice is remembered.
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("vej-theme");
+        } catch {}
+        const system = matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
+        document.documentElement.dataset.theme = saved === "day" || saved === "night" ? saved : system;
+      })();
+    </script>
     <title>Data processing agreement · Vej</title>
-    <meta
-      name="description"
-      content="Data processing agreement for the hosted Vej API. The customer is the controller and Vej is the processor."
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#F5F2EB"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="#121416"
-    />
-    <link
-      rel="canonical"
-      href="https://itsvej.com/dpa/"
-    />
+    <meta name="description" content="Data processing agreement for the hosted Vej API. The customer is the controller and Vej is the processor." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f5e9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#002e2e" />
+    <link rel="canonical" href="https://itsvej.com/dpa/" />
+    <link rel="alternate" type="application/atom+xml" title="Vej Journal" href="/journal/feed.xml" />
     <meta property="og:site_name" content="Vej" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content="Data processing agreement · Vej" />
-    <meta
-      property="og:description"
-      content="Data processing agreement for the hosted Vej API. The customer is the controller and Vej is the processor."
-    />
+    <meta property="og:description" content="Data processing agreement for the hosted Vej API. The customer is the controller and Vej is the processor." />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://itsvej.com/dpa/"
-    />
-    <meta
-      property="og:image"
-      content="https://itsvej.com/assets/brand/social-card.png"
-    />
+    <meta property="og:url" content="https://itsvej.com/dpa/" />
+    <meta property="og:image" content="https://itsvej.com/assets/brand/social-card.png" />
+    <meta property="og:image:alt" content="Vej wordmark and open pea-pod mark with the line &#x27;State in, probabilities out.&#x27;" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:type" content="image/png" />
-    <meta
-      property="og:image:alt"
-      content="Vej wordmark and open pea-pod mark with the line 'State in, probabilities out.'"
-    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Data processing agreement · Vej" />
-    <meta
-      name="twitter:description"
-      content="Data processing agreement for the hosted Vej API. The customer is the controller and Vej is the processor."
-    />
-    <meta
-      name="twitter:image"
-      content="https://itsvej.com/assets/brand/social-card.png"
-    />
-    <meta
-      name="twitter:image:alt"
-      content="Vej wordmark and open pea-pod mark with the line 'State in, probabilities out.'"
-    />
+    <meta name="twitter:description" content="Data processing agreement for the hosted Vej API. The customer is the controller and Vej is the processor." />
+    <meta name="twitter:image" content="https://itsvej.com/assets/brand/social-card.png" />
+    <meta name="twitter:image:alt" content="Vej wordmark and open pea-pod mark with the line &#x27;State in, probabilities out.&#x27;" />
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      href="/assets/brand/fonts/Fraunces.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/assets/brand/fonts/VejSans.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/assets/brand/fonts/VejMono.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="/styles.css?v=fee2bbcdbeee" />
-    <script src="/app.js?v=abb01eeff113" defer></script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "Data processing agreement · Vej",
-        "url": "https://itsvej.com/dpa/",
-        "description": "Data processing agreement for the hosted Vej API. The customer is the controller and Vej is the processor.",
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "Vej",
-          "url": "https://itsvej.com/"
-        }
+    <link rel="preload" href="/assets/brand/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/brand/fonts/VejSans.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Opt in before first paint, even if the shared stylesheet is still loading. -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
       }
+    </style>
+    <link rel="stylesheet" href="/styles.css?v=791b671f37f5" />
+    <script src="/app.js?v=0b5388efe481" defer></script>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "WebPage", "name": "Data processing agreement · Vej", "url": "https://itsvej.com/dpa/", "description": "Data processing agreement for the hosted Vej API. The customer is the controller and Vej is the processor.", "publisher": {"@type": "Organization", "name": "Vej", "url": "https://itsvej.com"}}
     </script>
   </head>
-  <body>
+  <body class="site">
     <a class="skip" href="#main">Skip to content</a>
-    <div class="wrap">
-      <header class="header">
-        <a href="/" aria-label="Vej home"
-          ><picture
-            ><source
-              srcset="/assets/brand/logo-light.svg"
-              media="(prefers-color-scheme: dark)" /><img
-              class="logo"
-              src="/assets/brand/logo.svg"
-              alt="Vej"
-              width="125"
-              height="66" /></picture
-        ></a>
-        <nav class="nav" aria-label="Main">
-          <a href="/sprouts/">Sprouts</a>
+    <header class="wrap">
+      <div class="bar">
+        <a aria-label="Sprouts by Vej home" class="brand" href="/">
+          <svg aria-hidden="true" viewBox="82 82 346 346">
+            <path
+              d="M104 244C116 232 138 244 160 276C186 316 220 334 264 332C312 330 352 306 382 270C398 250 412 256 406 280C382 356 320 402 246 402C162 402 102 352 96 276C94 258 98 250 104 244Z"
+              fill="var(--brand-cradle, currentColor)"
+            ></path>
+            <path
+              d="M240 296C230 288 228 260 236 224C252 150 306 104 382 90C392 88 398 95 394 106C378 156 364 206 322 248C288 282 254 300 240 296Z"
+              fill="var(--brand-shoot, var(--accent, currentColor))"
+            ></path>
+          </svg>
+          Sprouts
+          <small>by Vej</small>
+        </a>
+        <nav aria-label="Main" class="links">
+          <a href="/sprouts/">How it works</a>
+          <a class="personal-link" href="/sprouts/for-you/">For you</a>
+          <a href="/sprouts/teams/">For teams</a>
+          <a href="/sprouts/use-cases/">Use cases</a>
           <a href="/sprouts/pricing/">Pricing</a>
-          <a href="/models/">Models</a>
-          <a href="/developers/">Developers</a>
-          <a href="/journal/">Journal</a>
-          <a class="nav-cta" href="https://app.itsvej.com/">Sign in</a>
+          <a class="extra" href="/sprouts/download/">Downloads</a>
         </nav>
-      </header>
-      <main id="main">
-        <section class="page-hero">
-        <h1>Data processing agreement</h1>
-        <p class="lead">This agreement applies when a customer uses the hosted API at <a href="https://api.itsvej.com/">api.itsvej.com</a>. The customer is the controller. Vej is the processor. Notices go to <a href="mailto:hello@itsvej.com">hello@itsvej.com</a>.</p>
-        </section>
-        <section class="section">
-        <div class="prose">
-        <h2>1. Parties, roles and precedence</h2>
-        <p>The customer determines the purposes and means of processing and is the controller. Vej processes personal data on the customer's behalf as processor under <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">GDPR Article 28</a>. This agreement, including its annexes, governs that processing and prevails over conflicting service terms about data protection.</p>
-        <p>If the customer processes the data for another controller, the customer is responsible for that controller's instructions and authorization. This agreement still governs Vej's processing for the customer.</p>
-        <p>The API does not take payments and has no billing integration. Records Vej keeps for its own account administration are not processing under this agreement. Website access requests, waitlists and newsletter signups are covered by the <a href="/privacy/">privacy notice</a>.</p>
+        <div class="nav-chunk">
+          <a class="inline signin" href="https://app.itsvej.com/">
+            Sign in
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-up-right"></use>
+            </svg>
+          </a>
+          <button aria-label="Switch to day" class="mode" data-mode type="button">
+            <span class="night">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#sun"></use>
+              </svg>
+            </span>
+            <span class="day">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#moon"></use>
+              </svg>
+            </span>
+          </button>
+          <button
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="Menu"
+            class="menu"
+            data-menu
+            type="button"
+          >
+            <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#menu"></use></svg>
+          </button>
         </div>
-        </section>
-        <section class="section">
-        <div class="prose">
-        <h2>2. Subject matter, duration and processing instructions</h2>
-        <p>Subject matter: native probability inference over developer-supplied outcomes through authenticated realtime and asynchronous batch API calls, plus the metadata necessary for authentication, limits, metering and job orchestration. Purpose: provide the customer's requested decision probabilities and operate that service. Nature: receive, validate and transiently compute on content; return probabilities; read/write customer batch objects; store the disclosed service metadata in Annex A. No content is used for training.</p>
-        <p>Processing lasts while the customer uses the hosted API, and through the deletion periods in Annex A and clause 6. Content processing lasts only while executing the request or batch shard attempt; cancelled, expired and failed work is discarded. Batch retries read again from the customer's storage. There is no guaranteed 24-hour batch completion. Jobs expire at the earliest submitted URL expiry, at most seven days.</p>
-        <p>This agreement, the customer's configuration and authenticated API submissions are the customer's documented instructions. Further instructions must be in writing to <a href="mailto:hello@itsvej.com">hello@itsvej.com</a>. Vej processes only on those instructions, including instructions about transfers, unless Union or Member State law requires otherwise. Vej informs the customer of that legal requirement before processing unless the law prohibits notice on important public-interest grounds. Vej immediately informs the customer if an instruction infringes applicable data protection law and does not follow that instruction until it is resolved.</p>
-        <p>The customer establishes a lawful basis, gives required notices, selects lawful inputs and purposes, and maintains its own storage, access and retention policy. These responsibilities do not remove Vej's processor obligations.</p>
-        </div>
-        </section>
-        <section class="section">
-        <div class="prose">
-        <h2>3. Content scope and data categories</h2>
-        <p>For request content, Vej's promise is:</p>
-        <blockquote class="notice"><p>“Your request content and returned probabilities are processed in the EU, are not written to persistent storage, are not retained for reuse after the request, and are not used for training. We retain disclosed account, billing, and operational metadata.”</p></blockquote>
-        <p>This promise concerns Vej-controlled service storage. Batch input and output files remain in the customer's own EU object storage, accessed through customer-issued pre-signed GET/PUT URLs; the customer instructs Vej to write results there. Customer storage retention is outside Vej's content-ZDR scope. The reference to billing does not add a billing implementation to this API. The promise does not guarantee instantaneous forensic erasure of every freed RAM/VRAM byte or exemption from mandatory lawful obligations. No routine abuse, support, analytics or training content-retention exception is authorized.</p>
-        <p>Personal data may relate to the customer's staff, contractors, users, customers, or any other person described in what the customer sends. It may appear in that text, in the outcomes or rubric the customer supplies, and in the probabilities Vej returns. The customer must not send special-category data or data about criminal offences. Service metadata can also be personal data even where identifiers are digests.</p>
-        </div>
-        </section>
-        <section class="section">
-        <div class="prose">
-        <h2>4. Confidentiality, subprocessors and assistance</h2>
-        <p>Vej limits access to authorized persons who need it to perform these instructions and are bound by confidentiality or an appropriate statutory obligation. The obligation continues after their access or employment ends. Real request content, probabilities and pre-signed URLs must not be copied into support tickets.</p>
-        <p>The customer authorizes only the subprocessors listed in Annex C. Before adding or replacing one, Vej gives the customer written notice of the provider's name, location, service and data scope, and waits for the customer's written approval. Vej does not move the affected processing to a subprocessor the customer refuses. If the service cannot continue without that subprocessor, either party may stop the affected processing.</p>
-        <p>Vej imposes equivalent data protection obligations on each subprocessor by written contract, including sufficient Article 32 guarantees, and remains fully liable to the customer for that subprocessor's performance of those obligations. Self-hosted Postgres and Temporal are software components, not separate hosted service suppliers. Any external party that hosts them or can access the data is a subprocessor and must be listed in Annex C before it is used.</p>
-        <p>Taking account of the nature of processing, Vej assists the customer through appropriate technical and organizational measures with data-subject rights under GDPR Chapter III. Vej forwards a request to the customer and does not answer it independently except on the customer's instructions or as required by law. Content cannot be retrieved from Vej after processing; assistance concerns retained metadata and customer-controlled batch objects. The customer writes to <a href="mailto:hello@itsvej.com">hello@itsvej.com</a>.</p>
-        <p>Taking account of the processing and information available, Vej assists with Articles 32–36 obligations, including security, breach notices, DPIAs and prior consultation with supervisory authorities. Do not send real content to establish a support reproduction.</p>
-        </div>
-        </section>
-        <section class="section">
-        <div class="prose">
-        <h2>5. Personal data breaches</h2>
-        <p>Vej notifies the customer without undue delay after becoming aware of a personal data breach. Notice goes to the email address on the customer's account.</p>
-        <p>The initial notice supplies available information about the nature of the breach, affected data and data-subject categories and approximate numbers, a contact point, likely consequences, and containment and remediation measures. Vej supplies missing information in phases without undue further delay, preserves content-free incident evidence, cooperates in mitigation and assists the customer's statutory notifications. Incident handling does not authorize retaining live request content.</p>
-        </div>
-        </section>
-        <section class="section">
-        <div class="prose">
-        <h2>6. Return, deletion, audits and transfers</h2>
-        <p>At the customer's choice, Vej returns or deletes personal data processed under this agreement at the end of the service and deletes existing copies, unless Union or Member State law requires retention. There is no service-side content archive to return. Batch files stay with the customer. Vej cancels pending work and deletes stored URL ciphertext. Annex A's ordinary periods do not override an earlier valid deletion instruction or the end-of-service choice.</p>
-        <p>Any data the law requires Vej to keep is limited to that legal basis, category and expiry, is isolated from further use except the required purpose, and is deleted when the obligation ends. Setting a database value to NULL is not erasure of backups, Postgres WAL or Temporal history. Those copies expire with the backup.</p>
-        <p>Vej makes all information necessary to demonstrate Article 28 compliance available and allows and contributes to audits, including inspections, by the customer or an auditor the customer appoints. The customer gives reasonable notice, except where a regulator or an incident requires faster access. The auditor keeps the information confidential, and no audit may expose another customer's data. Evidence can include configuration, content-free canary results and provider reports.</p>
-        <p>Service processing, support access, metadata, backups and approved storage endpoints stay in the EU. Vej does not make a routine transfer outside the EU under this agreement without the customer's written approval and a lawful GDPR Chapter V mechanism, including standard contractual clauses and supplementary safeguards where required. Standard contractual clauses alone do not widen the EU-only scope. A transfer that the law requires is handled under clause 2.</p>
-        </div>
-        </section>
-        <section class="section">
-        <div class="prose">
-        <h2>7. Liability</h2>
-        <p>Nothing in this agreement limits a liability that the GDPR does not allow the parties to limit, including Article 82. Vej remains responsible for a subprocessor's performance of its data protection obligations, as clause 4 says. This agreement applies from the customer's first use of the hosted API.</p>
-        </div>
-        </section>
-        <section class="section">
-        <div class="prose">
-        <h2>Annex A — metadata categories and retention schedule</h2>
-        <p>The table lists the metadata the service stores. Request and response content is not a database field. UTC calendar-month quota windows are metering windows, not retention periods. Vej adds a new metadata category to this table before collecting it.</p>
-        <div class="table-wrap" role="region" tabindex="0" aria-label="Annex A — metadata categories and retention schedule table">
-        <table class="source-table">
-        <thead><tr><th scope="col">Category/store</th><th scope="col">Actual fields or payload scope</th><th scope="col">Purpose</th><th scope="col">Retention/deletion trigger</th></tr></thead>
-        <tbody>
-        <tr><td>Organizations/Postgres</td><td><code>id</code>, <code>name</code>, <code>tier</code>, <code>vision_enabled</code>, <code>created_at</code></td><td>Account attribution and admission</td><td>For the term of the account, then deleted unless the law requires a longer copy</td></tr>
-        <tr><td>API keys/Postgres</td><td><code>id</code>, <code>organization_id</code>, <code>key_hash</code> (32-byte SHA-256 digest), <code>prefix</code>, <code>created_at</code>, <code>revoked_at</code></td><td>Authentication, attribution and revocation</td><td>For the term of the account, then deleted unless the law requires a longer copy</td></tr>
-        <tr><td>Usage events/Postgres</td><td><code>id</code>, <code>organization_id</code>, <code>api_key_id</code>, <code>occurred_at</code>, <code>source</code>, <code>route</code>, <code>requests</code>, <code>processed_tokens</code>, <code>checkpoint_digest</code>, <code>status_class</code></td><td>Metering and quota enforcement</td><td>For the term of the account, then deleted unless the law requires a longer copy</td></tr>
-        <tr><td>Batches/Postgres</td><td><code>id</code>, <code>organization_id</code>, <code>api_key_id</code>, <code>endpoint</code>, <code>cloudflare_model</code>, <code>status</code>, <code>idempotency_key_sha256</code>, <code>created_at</code>, <code>expires_at</code>, <code>cancelled_at</code>, <code>completed_at</code>, <code>shard_count</code>, <code>shards_completed</code>, <code>shards_failed</code>, <code>shards_expired</code>, <code>shards_cancelled</code>, <code>shards_quota_exceeded</code>, <code>lines_ok</code>, <code>lines_failed</code>, <code>processed_tokens</code></td><td>Polling, reconciliation, metering and organization-scoped idempotency</td><td>For the term of the account, so the idempotency digest remains valid, then deleted unless the law requires a longer copy</td></tr>
-        <tr><td>Shards/Postgres</td><td><code>id</code>, <code>batch_id</code>, <code>ordinal</code>, <code>status</code>, <code>attempts</code>, <code>lines_ok</code>, <code>lines_failed</code>, <code>processed_tokens</code>, <code>finished_at</code></td><td>Work progress, retry and final accounting</td><td>Deleted with the batch</td></tr>
-        <tr><td>Shard URL ciphertext/Postgres</td><td><code>input_url_enc</code>, <code>output_url_enc</code>, AES-GCM encrypted</td><td>Customer-authorized GET/PUT while unfinished</td><td>Set to NULL at shard terminal state; earliest URL expiry ≤7 days triggers expiration and deletion when reconciled. Backup and WAL copies expire with the backup</td></tr>
-        <tr><td>Temporal history/visibility, separate Postgres databases</td><td>Batch/shard IDs, counts, workflow status/timing, expiry/parallelism and fixed failure codes; no content or URLs</td><td>Durable orchestration and recovery</td><td>Namespace initialization sets 1 day of closed-workflow retention. Backup and WAL copies expire with the backup</td></tr>
-        <tr><td>Service operational logs</td><td>HTTP method, fixed route, status, latency and correlation identifier; no bodies, raw paths, account IDs, keys or URLs</td><td>Operations and incident diagnosis</td><td>Kept for operations and incident diagnosis, then deleted. Logs contain no account identifiers</td></tr>
-        <tr><td>Metadata backups/WAL/replicas</td><td>Copies of the above metadata, possibly pending URL ciphertext</td><td>Recovery</td><td>Expire with the backup. A restored copy is deleted if the live record was already deleted</td></tr>
-        </tbody>
-        </table>
-        </div>
-        <p>The raw <code>idempotency_key</code> column is removed by migration 0005. Digests are scoped by organization for uniqueness. No <code>custom_id</code>, request/response content or raw customer Cloudflare account ID is a database field. Cloudflare batch paths use the fixed account placeholder <code>batch</code>; only route enum and model alias persist. No billing or payment columns exist. Vej's migration bookkeeping is technical schema state, not customer request metadata.</p>
-        </div>
-        </section>
-        <section class="section">
-        <div class="prose">
-        <h2>Annex B — Article 32 security measures and implementation status</h2>
-        <p>These are repository controls and deployment requirements, not claims of a running production installation or independent certification.</p>
-        <div class="table-wrap" role="region" tabindex="0" aria-label="Annex B — Article 32 security measures and implementation status table">
-        <table class="source-table">
-        <thead><tr><th scope="col">Measure</th><th scope="col">Repository evidence and boundary</th></tr></thead>
-        <tbody>
-        <tr><td>Transport protection</td><td>Worker enforces HTTPS for production storage, validates allowlisted hosts/resolved addresses and disables redirects: storage policy, handler. Public TLS ingress must be supplied by the operator; deployment guide requires exposing only the API and configuring Postgres TLS. Internal service HTTP is not represented as end-to-end TLS.</td></tr>
-        <tr><td>No body logging or disk spooling</td><td>API startup filters logs to the fixed request category and removes proxy HTTP loggers; worker startup clears logging providers and removes storage/adapter HTTP loggers. ADR ZDR boundaries prohibit content in telemetry/durable stores. Ingress raw-path/body logging, host swap/crash dumps and provider captures require separate verification.</td></tr>
-        <tr><td>EU-only scope</td><td>Production storage startup requires a verified EU host allowlist; hostname checks do not establish residency. Operators must verify hosting, support, replication and each customer endpoint. No automated geographic attestation or production EU deployment is claimed.</td></tr>
-        <tr><td>Stored URL encryption</td><td>UrlProtector uses AES-GCM with a 32-byte configured key and shard/purpose binding. Shard processing and terminal transitions wipe ciphertext. Key custody/rotation and historical-copy expiry must be operationally agreed.</td></tr>
-        <tr><td>API-key protection and minimized identifiers</td><td>API key seed persists a SHA-256 digest and prefix; migrations store digests rather than full keys. Batch idempotency stores 32-byte digests, with organization-scoped uniqueness. These controls do not anonymize all metadata.</td></tr>
-        <tr><td>Network isolation and host hardening</td><td>SaaS chart NetworkPolicies default-deny traffic, restrict adapters/worker, and bound database, Temporal, model-download and storage egress. Because a NetworkPolicy applies to a whole pod, the text inference pod (adapter and vLLM, which process request content) keeps outbound HTTPS to the operator-configured model-download peers after startup; the chart has no default for those peers, and operators must limit them to the object-storage provider's published ranges. Optional Istio policies require mutual TLS and per-identity authorization. Services are ClusterIP; containers use non-root users and restricted privileges. Temporary, shared-memory and adapter cache paths use memory-backed volumes. Operators must configure database and Temporal peers, restrict namespace writers and verify CNI enforcement; the chart is undeployed.</td></tr>
-        <tr><td>Recovery and evaluation</td><td>Self-hosted Postgres/Temporal retain only disclosed metadata; workflow carries identifiers and non-content orchestration data. Canary procedure scans logs, databases, histories and temporary directories. Its bounded success is not proof for every deployment/failure path. Metadata backup/restore, deletion enforcement and operator access procedures remain to be verified.</td></tr>
-        </tbody>
-        </table>
-        </div>
-        <p>Vej maintains measures appropriate to the risk, including availability, resilience, timely restoration and regular evaluation under Article 32. A material change must keep the protection this annex describes, and this annex is updated to match.</p>
-        </div>
-        </section>
-        <section class="section">
-        <div class="prose">
-        <h2>Annex C — subprocessors</h2>
-        <p>The customer authorizes these subprocessors.</p>
-        <div class="table-wrap" role="region" tabindex="0" aria-label="Annex C — subprocessors table">
-        <table class="source-table">
-        <thead><tr><th scope="col">Subprocessor</th><th scope="col">Function/data scope</th><th scope="col">Location</th><th scope="col">Authorization status</th></tr></thead>
-        <tbody>
-        <tr><td>Hetzner</td><td>Hosting of the hosted API, including transient inference and the metadata in Annex A</td><td>EU</td><td>Authorized</td></tr>
-        </tbody>
-        </table>
-        </div>
-        <p>Vej adds or replaces a row only after the customer has approved that subprocessor in writing and a contract requires the protection in clause 4. The customer's own storage provider is the customer's supplier, not a Vej subprocessor.</p>
-        </div>
-        </section>
-        <section class="section">
-        <div class="prose">
-        <h2>State retention</h2>
-        <p>State history is stored only when the customer turns on organization retention, and Vej stores it encrypted. Reads stop after 24 hours without use, or 30 days after creation, whichever comes first. Later activity does not move the 30-day end. A deletion or a withdrawal refuses reads before object cleanup finishes. A failed deletion stays pending.</p>
-        <p>Confirmation that the live store was deleted does not prove that a replica, snapshot, database backup or WAL copy is gone. Those copies expire with the backup. A restore must not bring back content the customer has deleted.</p>
-        </div>
-        </section>
-    </main>
-      <footer class="site-footer">
-        <div class="footer-brand">
-          <a href="/" aria-label="Vej home"
-            ><picture
-              ><source
-                srcset="/assets/brand/logo-light.svg"
-                media="(prefers-color-scheme: dark)" /><img
-                src="/assets/brand/logo.svg"
-                alt="Vej"
-                width="76"
-                height="40" /></picture
-          ></a>
-          <span>Vej builds Sprouts, and the Pea, Pepper and Pumpkin models. · 2026</span>
-        </div>
-        <nav class="footer-columns" aria-label="Footer">
-          <div><p class="footer-title">Sprouts</p><a href="/sprouts/">Overview</a><a href="/sprouts/download/">Download</a><a href="/sprouts/#iphone">iPhone app</a><a href="/sprouts/pricing/">Pricing</a><a href="/support/">Support</a></div>
-          <div><p class="footer-title">Models</p><a href="/models/">All models</a><a href="/models/pea/">Pea</a><a href="/evaluation/pepper/">Pepper</a><a href="/evaluation/pumpkin/">Pumpkin</a></div>
-          <div><p class="footer-title">Developers</p><a href="/developers/">Pea API</a><a href="/use-cases/">Use cases</a><a href="/evaluation/">Evaluation</a><a href="/access/">Access and waitlists</a><a href="https://app.itsvej.com/">Sign in</a></div>
-          <div><p class="footer-title">Vej</p><a href="/journal/">Journal</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/aup/">Acceptable use</a><a href="/dpa/">Data processing</a><a href="/licenses/">Licences</a><a href="/imprint/">Imprint</a></div>
-        </nav>
-      </footer>
+      </div>
+      <nav aria-label="Menu" class="sheet" hidden id="site-menu">
+        <a href="/sprouts/">
+          How it works
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/for-you/">
+          For you
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/teams/">
+          For teams
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/use-cases/">
+          Use cases
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/pricing/">
+          Pricing
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/download/">
+          Downloads
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/trust/">
+          Trust &amp; control
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/support/">
+          Support
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="https://app.itsvej.com/">
+          Sign in
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+<section class="section hero legalpage">
+  <div class="wrap">
+    <div class="toplead">
+      <div class="ey">Legal · Pea API</div>
+      <h1>Data processing agreement</h1>
+      <p class="lede">
+        This agreement applies when a customer uses the hosted API at
+        <code>api.itsvej.com</code>. The customer is the controller. Vej is the processor. Notices go to
+        <a class="emailtext" href="mailto:hello@itsvej.com">hello@itsvej.com</a>.
+      </p>
     </div>
+    <div class="legalbody">
+      <nav aria-label="Legal" class="legalnav">
+  <b>Vej documents</b>
+  <a href="/privacy/">
+    Privacy
+    <svg aria-hidden="true" class="icon">
+      <use href="/assets/brand/sprouts/icons.svg#chevron-right"></use>
+    </svg>
+  </a>
+  <a href="/terms/">
+    Terms of service
+    <svg aria-hidden="true" class="icon">
+      <use href="/assets/brand/sprouts/icons.svg#chevron-right"></use>
+    </svg>
+  </a>
+  <a href="/aup/">
+    Acceptable use
+    <svg aria-hidden="true" class="icon">
+      <use href="/assets/brand/sprouts/icons.svg#chevron-right"></use>
+    </svg>
+  </a>
+  <a href="/dpa/" aria-current="page">
+    Data processing
+    <svg aria-hidden="true" class="icon">
+      <use href="/assets/brand/sprouts/icons.svg#chevron-right"></use>
+    </svg>
+  </a>
+  <a href="/licenses/">
+    Licences
+    <svg aria-hidden="true" class="icon">
+      <use href="/assets/brand/sprouts/icons.svg#chevron-right"></use>
+    </svg>
+  </a>
+  <a href="/imprint/">
+    Imprint
+    <svg aria-hidden="true" class="icon">
+      <use href="/assets/brand/sprouts/icons.svg#chevron-right"></use>
+    </svg>
+  </a>
+</nav>
+      <div>
+        <div class="scope">
+          <div class="note">
+            <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#info"></use></svg>
+            <div>
+              For customers of Vej’s hosted Pea API. For Sprouts, see
+              <a href="/privacy/">Privacy</a>
+              and
+              <a href="/terms/">Terms of service</a>.
+            </div>
+          </div>
+        </div>
+        <div class="row doc-tools">
+          <span>Vej · Hosted Pea API</span>
+          <button class="inline expandall" data-expand type="button">
+            <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#plus"></use></svg>
+            <span>Expand all sections</span>
+          </button>
+        </div>
+        <div class="fulldoc">
+          <div class="faq">
+            <details id="1-parties-roles-and-precedence" open>
+              <summary>
+                1. Parties, roles and precedence
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+                </svg>
+              </summary>
+              <div>
+                <p>
+                  The customer determines the purposes and means of processing and is the controller. Vej
+                  processes personal data on the customer's behalf as processor under
+                  <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">GDPR Article 28</a>. This agreement, including its annexes, governs that processing and prevails over
+                  conflicting service terms about data protection.
+                </p>
+                <p>
+                  If the customer processes the data for another controller, the customer is responsible for
+                  that controller's instructions and authorization. This agreement still governs Vej's
+                  processing for the customer.
+                </p>
+                <p>
+                  The API does not take payments and has no billing integration. Records Vej keeps for its own
+                  account administration are not processing under this agreement. Website access requests,
+                  waitlists and newsletter signups are covered by the
+                  <a href="/privacy/">privacy notice</a>.
+                </p>
+              </div>
+            </details>
+            <details id="2-subject-matter-duration-and-processing-instructions">
+              <summary>
+                2. Subject matter, duration and processing instructions
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+                </svg>
+              </summary>
+              <div>
+                <p>
+                  Subject matter: native probability inference over developer-supplied outcomes through
+                  authenticated realtime and asynchronous batch API calls, plus the metadata necessary for
+                  authentication, limits, metering and job orchestration. Purpose: provide the customer's
+                  requested decision probabilities and operate that service. Nature: receive, validate and
+                  transiently compute on content; return probabilities; read/write customer batch objects;
+                  store the disclosed service metadata in Annex A. No content is used for training.
+                </p>
+                <p>
+                  Processing lasts while the customer uses the hosted API, and through the deletion periods in
+                  Annex A and clause 6. Content processing lasts only while executing the request or batch
+                  shard attempt; cancelled, expired and failed work is discarded. Batch retries read again
+                  from the customer's storage. There is no guaranteed 24-hour batch completion. Jobs expire at
+                  the earliest submitted URL expiry, at most seven days.
+                </p>
+                <p>
+                  This agreement, the customer's configuration and authenticated API submissions are the
+                  customer's documented instructions. Further instructions must be in writing to
+                  <a class="emailtext" href="mailto:hello@itsvej.com">hello@itsvej.com</a>. Vej processes only on those instructions, including instructions about transfers, unless
+                  Union or Member State law requires otherwise. Vej informs the customer of that legal
+                  requirement before processing unless the law prohibits notice on important public-interest
+                  grounds. Vej immediately informs the customer if an instruction infringes applicable data
+                  protection law and does not follow that instruction until it is resolved.
+                </p>
+                <p>
+                  The customer establishes a lawful basis, gives required notices, selects lawful inputs and
+                  purposes, and maintains its own storage, access and retention policy. These responsibilities
+                  do not remove Vej's processor obligations.
+                </p>
+              </div>
+            </details>
+            <details id="3-content-scope-and-data-categories">
+              <summary>
+                3. Content scope and data categories
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+                </svg>
+              </summary>
+              <div>
+                <p>For request content, Vej's promise is:</p>
+                <blockquote class="notice">
+                  <p>
+                    “Your request content and returned probabilities are processed in the EU, are not written
+                    to persistent storage, are not retained for reuse after the request, and are not used for
+                    training. We retain disclosed account, billing, and operational metadata.”
+                  </p>
+                </blockquote>
+                <p>
+                  This promise concerns Vej-controlled service storage. Batch input and output files remain in
+                  the customer's own EU object storage, accessed through customer-issued pre-signed GET/PUT
+                  URLs; the customer instructs Vej to write results there. Customer storage retention is
+                  outside Vej's content-ZDR scope. The reference to billing does not add a billing
+                  implementation to this API. The promise does not guarantee instantaneous forensic erasure of
+                  every freed RAM/VRAM byte or exemption from mandatory lawful obligations. No routine abuse,
+                  support, analytics or training content-retention exception is authorized.
+                </p>
+                <p>
+                  Personal data may relate to the customer's staff, contractors, users, customers, or any
+                  other person described in what the customer sends. It may appear in that text, in the
+                  outcomes or rubric the customer supplies, and in the probabilities Vej returns. The customer
+                  must not send special-category data or data about criminal offences. Service metadata can
+                  also be personal data even where identifiers are digests.
+                </p>
+              </div>
+            </details>
+            <details id="4-confidentiality-subprocessors-and-assistance">
+              <summary>
+                4. Confidentiality, subprocessors and assistance
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+                </svg>
+              </summary>
+              <div>
+                <p>
+                  Vej limits access to authorized persons who need it to perform these instructions and are
+                  bound by confidentiality or an appropriate statutory obligation. The obligation continues
+                  after their access or employment ends. Real request content, probabilities and pre-signed
+                  URLs must not be copied into support tickets.
+                </p>
+                <p>
+                  The customer authorizes only the subprocessors listed in Annex C. Before adding or replacing
+                  one, Vej gives the customer written notice of the provider's name, location, service and
+                  data scope, and waits for the customer's written approval. Vej does not move the affected
+                  processing to a subprocessor the customer refuses. If the service cannot continue without
+                  that subprocessor, either party may stop the affected processing.
+                </p>
+                <p>
+                  Vej imposes equivalent data protection obligations on each subprocessor by written contract,
+                  including sufficient Article 32 guarantees, and remains fully liable to the customer for
+                  that subprocessor's performance of those obligations. Self-hosted Postgres and Temporal are
+                  software components, not separate hosted service suppliers. Any external party that hosts
+                  them or can access the data is a subprocessor and must be listed in Annex C before it is
+                  used.
+                </p>
+                <p>
+                  Taking account of the nature of processing, Vej assists the customer through appropriate
+                  technical and organizational measures with data-subject rights under GDPR Chapter III. Vej
+                  forwards a request to the customer and does not answer it independently except on the
+                  customer's instructions or as required by law. Content cannot be retrieved from Vej after
+                  processing; assistance concerns retained metadata and customer-controlled batch objects. The
+                  customer writes to
+                  <a class="emailtext" href="mailto:hello@itsvej.com">hello@itsvej.com</a>.
+                </p>
+                <p>
+                  Taking account of the processing and information available, Vej assists with Articles 32–36
+                  obligations, including security, breach notices, DPIAs and prior consultation with
+                  supervisory authorities. Do not send real content to establish a support reproduction.
+                </p>
+              </div>
+            </details>
+            <details id="5-personal-data-breaches">
+              <summary>
+                5. Personal data breaches
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+                </svg>
+              </summary>
+              <div>
+                <p>
+                  Vej notifies the customer without undue delay after becoming aware of a personal data
+                  breach. Notice goes to the email address on the customer's account.
+                </p>
+                <p>
+                  The initial notice supplies available information about the nature of the breach, affected
+                  data and data-subject categories and approximate numbers, a contact point, likely
+                  consequences, and containment and remediation measures. Vej supplies missing information in
+                  phases without undue further delay, preserves content-free incident evidence, cooperates in
+                  mitigation and assists the customer's statutory notifications. Incident handling does not
+                  authorize retaining live request content.
+                </p>
+              </div>
+            </details>
+            <details id="6-return-deletion-audits-and-transfers">
+              <summary>
+                6. Return, deletion, audits and transfers
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+                </svg>
+              </summary>
+              <div>
+                <p>
+                  At the customer's choice, Vej returns or deletes personal data processed under this
+                  agreement at the end of the service and deletes existing copies, unless Union or Member
+                  State law requires retention. There is no service-side content archive to return. Batch
+                  files stay with the customer. Vej cancels pending work and deletes stored URL ciphertext.
+                  Annex A's ordinary periods do not override an earlier valid deletion instruction or the
+                  end-of-service choice.
+                </p>
+                <p>
+                  Any data the law requires Vej to keep is limited to that legal basis, category and expiry,
+                  is isolated from further use except the required purpose, and is deleted when the obligation
+                  ends. Setting a database value to NULL is not erasure of backups, Postgres WAL or Temporal
+                  history. Those copies expire with the backup.
+                </p>
+                <p>
+                  Vej makes all information necessary to demonstrate Article 28 compliance available and
+                  allows and contributes to audits, including inspections, by the customer or an auditor the
+                  customer appoints. The customer gives reasonable notice, except where a regulator or an
+                  incident requires faster access. The auditor keeps the information confidential, and no
+                  audit may expose another customer's data. Evidence can include configuration, content-free
+                  canary results and provider reports.
+                </p>
+                <p>
+                  Service processing, support access, metadata, backups and approved storage endpoints stay in
+                  the EU. Vej does not make a routine transfer outside the EU under this agreement without the
+                  customer's written approval and a lawful GDPR Chapter V mechanism, including standard
+                  contractual clauses and supplementary safeguards where required. Standard contractual
+                  clauses alone do not widen the EU-only scope. A transfer that the law requires is handled
+                  under clause 2.
+                </p>
+              </div>
+            </details>
+            <details id="7-liability">
+              <summary>
+                7. Liability
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+                </svg>
+              </summary>
+              <div>
+                <p>
+                  Nothing in this agreement limits a liability that the GDPR does not allow the parties to
+                  limit, including Article 82. Vej remains responsible for a subprocessor's performance of its
+                  data protection obligations, as clause 4 says. This agreement applies from the customer's
+                  first use of the hosted API.
+                </p>
+              </div>
+            </details>
+            <details id="annex-a-metadata-categories-and-retention-schedule">
+              <summary>
+                Annex A — metadata categories and retention schedule
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+                </svg>
+              </summary>
+              <div>
+                <p>
+                  The table lists the metadata the service stores. Request and response content is not a
+                  database field. UTC calendar-month quota windows are metering windows, not retention
+                  periods. Vej adds a new metadata category to this table before collecting it.
+                </p>
+                <div class="scrolltable">
+                  <table class="source-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Category/store</th>
+                        <th scope="col">Actual fields or payload scope</th>
+                        <th scope="col">Purpose</th>
+                        <th scope="col">Retention/deletion trigger</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-col="Category/store">Organizations/Postgres</td>
+                        <td data-col="Actual fields or payload scope">
+                          <code>id</code>,
+                          <code>name</code>,
+                          <code>tier</code>,
+                          <code>vision_enabled</code>,
+                          <code>created_at</code>
+                        </td>
+                        <td data-col="Purpose">Account attribution and admission</td>
+                        <td data-col="Retention/deletion trigger">
+                          For the term of the account, then deleted unless the law requires a longer copy
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-col="Category/store">API keys/Postgres</td>
+                        <td data-col="Actual fields or payload scope">
+                          <code>id</code>,
+                          <code>organization_id</code>,
+                          <code>key_hash</code>
+                          (32-byte SHA-256 digest),
+                          <code>prefix</code>,
+                          <code>created_at</code>,
+                          <code>revoked_at</code>
+                        </td>
+                        <td data-col="Purpose">Authentication, attribution and revocation</td>
+                        <td data-col="Retention/deletion trigger">
+                          For the term of the account, then deleted unless the law requires a longer copy
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-col="Category/store">Usage events/Postgres</td>
+                        <td data-col="Actual fields or payload scope">
+                          <code>id</code>,
+                          <code>organization_id</code>,
+                          <code>api_key_id</code>,
+                          <code>occurred_at</code>,
+                          <code>source</code>,
+                          <code>route</code>,
+                          <code>requests</code>,
+                          <code>processed_tokens</code>,
+                          <code>checkpoint_digest</code>,
+                          <code>status_class</code>
+                        </td>
+                        <td data-col="Purpose">Metering and quota enforcement</td>
+                        <td data-col="Retention/deletion trigger">
+                          For the term of the account, then deleted unless the law requires a longer copy
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-col="Category/store">Batches/Postgres</td>
+                        <td data-col="Actual fields or payload scope">
+                          <code>id</code>,
+                          <code>organization_id</code>,
+                          <code>api_key_id</code>,
+                          <code>endpoint</code>,
+                          <code>cloudflare_model</code>,
+                          <code>status</code>,
+                          <code>idempotency_key_sha256</code>,
+                          <code>created_at</code>,
+                          <code>expires_at</code>,
+                          <code>cancelled_at</code>,
+                          <code>completed_at</code>,
+                          <code>shard_count</code>,
+                          <code>shards_completed</code>,
+                          <code>shards_failed</code>,
+                          <code>shards_expired</code>,
+                          <code>shards_cancelled</code>,
+                          <code>shards_quota_exceeded</code>,
+                          <code>lines_ok</code>,
+                          <code>lines_failed</code>,
+                          <code>processed_tokens</code>
+                        </td>
+                        <td data-col="Purpose">
+                          Polling, reconciliation, metering and organization-scoped idempotency
+                        </td>
+                        <td data-col="Retention/deletion trigger">
+                          For the term of the account, so the idempotency digest remains valid, then deleted
+                          unless the law requires a longer copy
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-col="Category/store">Shards/Postgres</td>
+                        <td data-col="Actual fields or payload scope">
+                          <code>id</code>,
+                          <code>batch_id</code>,
+                          <code>ordinal</code>,
+                          <code>status</code>,
+                          <code>attempts</code>,
+                          <code>lines_ok</code>,
+                          <code>lines_failed</code>,
+                          <code>processed_tokens</code>,
+                          <code>finished_at</code>
+                        </td>
+                        <td data-col="Purpose">Work progress, retry and final accounting</td>
+                        <td data-col="Retention/deletion trigger">Deleted with the batch</td>
+                      </tr>
+                      <tr>
+                        <td data-col="Category/store">Shard URL ciphertext/Postgres</td>
+                        <td data-col="Actual fields or payload scope">
+                          <code>input_url_enc</code>,
+                          <code>output_url_enc</code>, AES-GCM encrypted
+                        </td>
+                        <td data-col="Purpose">Customer-authorized GET/PUT while unfinished</td>
+                        <td data-col="Retention/deletion trigger">
+                          Set to NULL at shard terminal state; earliest URL expiry ≤7 days triggers expiration
+                          and deletion when reconciled. Backup and WAL copies expire with the backup
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-col="Category/store">
+                          Temporal history/visibility, separate Postgres databases
+                        </td>
+                        <td data-col="Actual fields or payload scope">
+                          Batch/shard IDs, counts, workflow status/timing, expiry/parallelism and fixed
+                          failure codes; no content or URLs
+                        </td>
+                        <td data-col="Purpose">Durable orchestration and recovery</td>
+                        <td data-col="Retention/deletion trigger">
+                          Namespace initialization sets 1 day of closed-workflow retention. Backup and WAL
+                          copies expire with the backup
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-col="Category/store">Service operational logs</td>
+                        <td data-col="Actual fields or payload scope">
+                          HTTP method, fixed route, status, latency and correlation identifier; no bodies, raw
+                          paths, account IDs, keys or URLs
+                        </td>
+                        <td data-col="Purpose">Operations and incident diagnosis</td>
+                        <td data-col="Retention/deletion trigger">
+                          Kept for operations and incident diagnosis, then deleted. Logs contain no account
+                          identifiers
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-col="Category/store">Metadata backups/WAL/replicas</td>
+                        <td data-col="Actual fields or payload scope">
+                          Copies of the above metadata, possibly pending URL ciphertext
+                        </td>
+                        <td data-col="Purpose">Recovery</td>
+                        <td data-col="Retention/deletion trigger">
+                          Expire with the backup. A restored copy is deleted if the live record was already
+                          deleted
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  The raw
+                  <code>idempotency_key</code>
+                  column is removed by migration 0005. Digests are scoped by organization for uniqueness. No
+                  <code>custom_id</code>, request/response content or raw customer Cloudflare account ID is a database field.
+                  Cloudflare batch paths use the fixed account placeholder
+                  <code>batch</code>; only route enum and model alias persist. No billing or payment columns exist. Vej's
+                  migration bookkeeping is technical schema state, not customer request metadata.
+                </p>
+              </div>
+            </details>
+            <details id="annex-b-article-32-security-measures-and-implementation-status">
+              <summary>
+                Annex B — Article 32 security measures and implementation status
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+                </svg>
+              </summary>
+              <div>
+                <p>
+                  These are repository controls and deployment requirements, not claims of a running
+                  production installation or independent certification.
+                </p>
+                <div class="scrolltable">
+                  <table class="source-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Measure</th>
+                        <th scope="col">Repository evidence and boundary</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-col="Measure">Transport protection</td>
+                        <td data-col="Repository evidence and boundary">
+                          Worker enforces HTTPS for production storage, validates allowlisted hosts/resolved
+                          addresses and disables redirects: storage policy, handler. Public TLS ingress must
+                          be supplied by the operator; deployment guide requires exposing only the API and
+                          configuring Postgres TLS. Internal service HTTP is not represented as end-to-end
+                          TLS.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-col="Measure">No body logging or disk spooling</td>
+                        <td data-col="Repository evidence and boundary">
+                          API startup filters logs to the fixed request category and removes proxy HTTP
+                          loggers; worker startup clears logging providers and removes storage/adapter HTTP
+                          loggers. ADR ZDR boundaries prohibit content in telemetry/durable stores. Ingress
+                          raw-path/body logging, host swap/crash dumps and provider captures require separate
+                          verification.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-col="Measure">EU-only scope</td>
+                        <td data-col="Repository evidence and boundary">
+                          Production storage startup requires a verified EU host allowlist; hostname checks do
+                          not establish residency. Operators must verify hosting, support, replication and
+                          each customer endpoint. No automated geographic attestation or production EU
+                          deployment is claimed.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-col="Measure">Stored URL encryption</td>
+                        <td data-col="Repository evidence and boundary">
+                          UrlProtector uses AES-GCM with a 32-byte configured key and shard/purpose binding.
+                          Shard processing and terminal transitions wipe ciphertext. Key custody/rotation and
+                          historical-copy expiry must be operationally agreed.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-col="Measure">API-key protection and minimized identifiers</td>
+                        <td data-col="Repository evidence and boundary">
+                          API key seed persists a SHA-256 digest and prefix; migrations store digests rather
+                          than full keys. Batch idempotency stores 32-byte digests, with organization-scoped
+                          uniqueness. These controls do not anonymize all metadata.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-col="Measure">Network isolation and host hardening</td>
+                        <td data-col="Repository evidence and boundary">
+                          SaaS chart NetworkPolicies default-deny traffic, restrict adapters/worker, and bound
+                          database, Temporal, model-download and storage egress. Because a NetworkPolicy
+                          applies to a whole pod, the text inference pod (adapter and vLLM, which process
+                          request content) keeps outbound HTTPS to the operator-configured model-download
+                          peers after startup; the chart has no default for those peers, and operators must
+                          limit them to the object-storage provider's published ranges. Optional Istio
+                          policies require mutual TLS and per-identity authorization. Services are ClusterIP;
+                          containers use non-root users and restricted privileges. Temporary, shared-memory
+                          and adapter cache paths use memory-backed volumes. Operators must configure database
+                          and Temporal peers, restrict namespace writers and verify CNI enforcement; the chart
+                          is undeployed.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-col="Measure">Recovery and evaluation</td>
+                        <td data-col="Repository evidence and boundary">
+                          Self-hosted Postgres/Temporal retain only disclosed metadata; workflow carries
+                          identifiers and non-content orchestration data. Canary procedure scans logs,
+                          databases, histories and temporary directories. Its bounded success is not proof for
+                          every deployment/failure path. Metadata backup/restore, deletion enforcement and
+                          operator access procedures remain to be verified.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  Vej maintains measures appropriate to the risk, including availability, resilience, timely
+                  restoration and regular evaluation under Article 32. A material change must keep the
+                  protection this annex describes, and this annex is updated to match.
+                </p>
+              </div>
+            </details>
+            <details id="annex-c-subprocessors">
+              <summary>
+                Annex C — subprocessors
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+                </svg>
+              </summary>
+              <div>
+                <p>The customer authorizes these subprocessors.</p>
+                <div class="scrolltable">
+                  <table class="source-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Subprocessor</th>
+                        <th scope="col">Function/data scope</th>
+                        <th scope="col">Location</th>
+                        <th scope="col">Authorization status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-col="Subprocessor">Hetzner</td>
+                        <td data-col="Function/data scope">
+                          Hosting of the hosted API, including transient inference and the metadata in Annex A
+                        </td>
+                        <td data-col="Location">EU</td>
+                        <td data-col="Authorization status">Authorized</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  Vej adds or replaces a row only after the customer has approved that subprocessor in writing
+                  and a contract requires the protection in clause 4. The customer's own storage provider is
+                  the customer's supplier, not a Vej subprocessor.
+                </p>
+              </div>
+            </details>
+            <details id="state-retention">
+              <summary>
+                State retention
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+                </svg>
+              </summary>
+              <div>
+                <p>
+                  State history is stored only when the customer turns on organization retention, and Vej
+                  stores it encrypted. Reads stop after 24 hours without use, or 30 days after creation,
+                  whichever comes first. Later activity does not move the 30-day end. A deletion or a
+                  withdrawal refuses reads before object cleanup finishes. A failed deletion stays pending.
+                </p>
+                <p>
+                  Confirmation that the live store was deleted does not prove that a replica, snapshot,
+                  database backup or WAL copy is gone. Those copies expire with the backup. A restore must not
+                  bring back content the customer has deleted.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="link" href="/access/">
+            Pea access
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+    <footer>
+      <div class="wrap">
+        <nav aria-label="Footer" class="footgrid">
+          <div class="footbrand">
+            <a aria-label="Sprouts by Vej home" class="brand" href="/">
+              <svg aria-hidden="true" viewBox="82 82 346 346">
+                <path
+                  d="M104 244C116 232 138 244 160 276C186 316 220 334 264 332C312 330 352 306 382 270C398 250 412 256 406 280C382 356 320 402 246 402C162 402 102 352 96 276C94 258 98 250 104 244Z"
+                  fill="var(--brand-cradle, currentColor)"
+                ></path>
+                <path
+                  d="M240 296C230 288 228 260 236 224C252 150 306 104 382 90C392 88 398 95 394 106C378 156 364 206 322 248C288 282 254 300 240 296Z"
+                  fill="var(--brand-shoot, var(--accent, currentColor))"
+                ></path>
+              </svg>
+              Sprouts
+              <small>by Vej</small>
+            </a>
+            <p>
+              AI assistants for you
+              <br />
+              and your team.
+            </p>
+          </div>
+          <div class="footcol">
+            <b>Sprouts</b>
+            <button aria-controls="footer-0" aria-expanded="false" data-foot type="button">
+              Sprouts
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-0">
+              <a href="/sprouts/">How it works</a>
+              <a href="/sprouts/for-you/">For you</a>
+              <a href="/sprouts/teams/">For teams</a>
+              <a href="/sprouts/use-cases/">Use cases</a>
+              <a href="/sprouts/trust/">Trust &amp; control</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Get started</b>
+            <button aria-controls="footer-1" aria-expanded="false" data-foot type="button">
+              Get started
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-1">
+              <a href="/sprouts/download/">Downloads</a>
+              <a href="/sprouts/iphone/">iPhone companion</a>
+              <a href="/sprouts/pricing/">Pricing</a>
+              <a href="/sprouts/hosting/">Hosted computers</a>
+              <a href="/support/">Support</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Vej</b>
+            <button aria-controls="footer-2" aria-expanded="false" data-foot type="button">
+              Vej
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-2">
+              <a href="/journal/">Journal</a>
+              <a href="/contact/">Contact</a>
+              <a href="/brand/">Brand</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Developers</b>
+            <button aria-controls="footer-3" aria-expanded="false" data-foot type="button">
+              Developers
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-3">
+              <a href="/developers/">Pea API</a>
+              <a href="/models/pea/">Decisions</a>
+              <a href="/models/pea/extraction/">Extraction</a>
+              <a href="/models/">Models</a>
+              <a href="/access/">Access</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Legal</b>
+            <button aria-controls="footer-4" aria-expanded="false" data-foot type="button">
+              Legal
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-4">
+              <a href="/privacy/">Privacy</a>
+              <a href="/terms/">Terms</a>
+              <a href="/aup/">Acceptable use</a>
+              <a href="/dpa/">Data processing</a>
+              <a href="/licenses/">Licences</a>
+              <a href="/imprint/">Imprint</a>
+            </div>
+          </div>
+        </nav>
+        <div class="fine">
+          <span>© 2026 Vej</span>
+          <button aria-label="Switch to day" class="inline" data-mode type="button">
+            <span class="day">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#moon"></use>
+              </svg>
+            </span>
+            <span class="night">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#sun"></use>
+              </svg>
+            </span>
+            <span class="night">Switch to day</span>
+            <span class="day">Switch to night</span>
+          </button>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

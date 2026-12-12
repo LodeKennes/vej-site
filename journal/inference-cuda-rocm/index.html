@@ -1,29 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="author" content="Lode Kennes" />
+    <script>
+      // Choose the palette before first paint. Only an explicit choice is remembered.
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("vej-theme");
+        } catch {}
+        const system = matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
+        document.documentElement.dataset.theme = saved === "day" || saved === "night" ? saved : system;
+      })();
+    </script>
     <title>Read once, ask independently: faster inference in Vej · Vej</title>
     <meta name="description" content="Faster document extraction is live on CUDA and ROCm. Here is what changed, how we measured it, and what the quality checks found." />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#F5F2EB"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="#121416"
-    />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f5e9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#002e2e" />
     <link rel="canonical" href="https://itsvej.com/journal/inference-cuda-rocm/" />
-    <link
-      rel="alternate"
-      type="application/atom+xml"
-      title="Vej Journal"
-      href="/journal/feed.xml"
-    />
+    <link rel="alternate" type="application/atom+xml" title="Vej Journal" href="/journal/feed.xml" />
     <meta property="og:site_name" content="Vej" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content="Read once, ask independently: faster inference in Vej · Vej" />
@@ -41,57 +38,135 @@
     <meta name="twitter:image" content="https://itsvej.com/journal/inference-cuda-rocm/cover.png" />
     <meta name="twitter:image:alt" content="Read once, ask independently. One document prefix branches into four separate field assessments." />
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      href="/assets/brand/fonts/Fraunces.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/assets/brand/fonts/VejSans.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/assets/brand/fonts/VejMono.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="/styles.css?v=fee2bbcdbeee" />
-    <script src="/app.js?v=abb01eeff113" defer></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Read once, ask independently: faster inference in Vej", "description": "Faster document extraction is live on CUDA and ROCm. Here is what changed, how we measured it, and what the quality checks found.", "datePublished": "2026-10-22", "dateModified": "2026-10-22", "author": {"@type": "Person", "name": "Lode Kennes", "url": "https://github.com/LodeKennes"}, "image": "https://itsvej.com/journal/inference-cuda-rocm/cover.png", "url": "https://itsvej.com/journal/inference-cuda-rocm/", "publisher": {"@type": "Organization", "name": "Vej", "url": "https://itsvej.com"}}</script>
+    <link rel="preload" href="/assets/brand/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/brand/fonts/VejSans.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Opt in before first paint, even if the shared stylesheet is still loading. -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
+    <link rel="stylesheet" href="/styles.css?v=791b671f37f5" />
+    <script src="/app.js?v=0b5388efe481" defer></script>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Read once, ask independently: faster inference in Vej", "description": "Faster document extraction is live on CUDA and ROCm. Here is what changed, how we measured it, and what the quality checks found.", "datePublished": "2026-10-22", "dateModified": "2026-10-22", "author": {"@type": "Person", "name": "Lode Kennes", "url": "https://github.com/LodeKennes"}, "image": "https://itsvej.com/journal/inference-cuda-rocm/cover.png", "url": "https://itsvej.com/journal/inference-cuda-rocm/", "publisher": {"@type": "Organization", "name": "Vej", "url": "https://itsvej.com"}}
+    </script>
   </head>
-  <body>
+  <body class="site">
     <a class="skip" href="#main">Skip to content</a>
-    <div class="wrap">
-      <header class="header">
-        <a href="/" aria-label="Vej home"
-          ><picture
-            ><source
-              srcset="/assets/brand/logo-light.svg"
-              media="(prefers-color-scheme: dark)" /><img
-              class="logo"
-              src="/assets/brand/logo.svg"
-              alt="Vej"
-              width="125"
-              height="66" /></picture
-        ></a>
-        <nav class="nav" aria-label="Main">
-          <a href="/sprouts/">Sprouts</a>
+    <header class="wrap">
+      <div class="bar">
+        <a aria-label="Sprouts by Vej home" class="brand" href="/">
+          <svg aria-hidden="true" viewBox="82 82 346 346">
+            <path
+              d="M104 244C116 232 138 244 160 276C186 316 220 334 264 332C312 330 352 306 382 270C398 250 412 256 406 280C382 356 320 402 246 402C162 402 102 352 96 276C94 258 98 250 104 244Z"
+              fill="var(--brand-cradle, currentColor)"
+            ></path>
+            <path
+              d="M240 296C230 288 228 260 236 224C252 150 306 104 382 90C392 88 398 95 394 106C378 156 364 206 322 248C288 282 254 300 240 296Z"
+              fill="var(--brand-shoot, var(--accent, currentColor))"
+            ></path>
+          </svg>
+          Sprouts
+          <small>by Vej</small>
+        </a>
+        <nav aria-label="Main" class="links">
+          <a href="/sprouts/">How it works</a>
+          <a class="personal-link" href="/sprouts/for-you/">For you</a>
+          <a href="/sprouts/teams/">For teams</a>
+          <a href="/sprouts/use-cases/">Use cases</a>
           <a href="/sprouts/pricing/">Pricing</a>
-          <a href="/models/">Models</a>
-          <a href="/developers/">Developers</a>
-          <a href="/journal/" aria-current="page">Journal</a>
-          <a class="nav-cta" href="https://app.itsvej.com/">Sign in</a>
+          <a class="extra" href="/sprouts/download/">Downloads</a>
         </nav>
-      </header>
-      <main id="main">
-<article class="post"><header class="page-hero post-hero"><p class="post-back"><a href="/journal/"><span aria-hidden="true">←</span> Journal</a></p><p class="eyebrow">Engineering</p><h1>Read once, ask independently: faster inference in Vej</h1><p class="lead">Faster document extraction is live on CUDA and ROCm. Here is what changed, how we measured it, and what the quality checks found.</p><div class="byline"><img class="avatar" src="/journal/authors/lode.jpg" alt="" width="48" height="48" /><div><span class="byline-name">Lode Kennes</span><span class="byline-meta"><time datetime="2026-10-22">22 October 2026</time> · 22 min read</span></div></div></header><figure class="post-cover"><img src="/journal/inference-cuda-rocm/cover.png" alt="Read once, ask independently. One document prefix branches into four separate field assessments." width="1200" height="630" /></figure><div class="post-layout"><aside class="post-aside"><nav class="post-toc" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#first-what-vej-does">First, what Vej does</a><a href="#process-the-document-once-keep-the-questions-separate">Process the document once, keep the questions separate</a><a href="#what-changed-in-the-measurements">What changed in the measurements</a><a href="#smaller-changes-needed-their-own-experiments">Smaller changes needed their own experiments</a><a href="#faster-results-still-need-to-be-useful">Faster results still need to be useful</a><a href="#the-first-request-is-a-different-problem">The first request is a different problem</a><a href="#what-this-means-for-applications">What this means for applications</a><a href="#measurements-and-technical-notes">Measurements and technical notes</a></nav></aside><div class="prose post-body"><p>An invoice contains a supplier name, an invoice number, a date and a total. Extracting those four fields sounds like one task. Inside a model, it can become four separate passes over the same document.</p>
+        <div class="nav-chunk">
+          <a class="inline signin" href="https://app.itsvej.com/">
+            Sign in
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-up-right"></use>
+            </svg>
+          </a>
+          <button aria-label="Switch to day" class="mode" data-mode type="button">
+            <span class="night">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#sun"></use>
+              </svg>
+            </span>
+            <span class="day">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#moon"></use>
+              </svg>
+            </span>
+          </button>
+          <button
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="Menu"
+            class="menu"
+            data-menu
+            type="button"
+          >
+            <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#menu"></use></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Menu" class="sheet" hidden id="site-menu">
+        <a href="/sprouts/">
+          How it works
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/for-you/">
+          For you
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/teams/">
+          For teams
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/use-cases/">
+          Use cases
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/pricing/">
+          Pricing
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/download/">
+          Downloads
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/trust/">
+          Trust &amp; control
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/support/">
+          Support
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="https://app.itsvej.com/">
+          Sign in
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><div class="wrap journal"><article class="post"><header class="page-hero post-hero"><p class="post-back"><a href="/journal/"><span aria-hidden="true">←</span> Journal</a></p><p class="eyebrow">Engineering</p><h1>Read once, ask independently: faster inference in Vej</h1><p class="lead">Faster document extraction is live on CUDA and ROCm. Here is what changed, how we measured it, and what the quality checks found.</p><div class="byline"><img class="avatar" src="/journal/authors/lode.jpg" alt="" width="48" height="48" /><div><span class="byline-name">Lode Kennes</span><span class="byline-meta"><time datetime="2026-10-22">22 October 2026</time> · 22 min read</span></div></div></header><figure class="post-cover"><img src="/journal/inference-cuda-rocm/cover.png" alt="Read once, ask independently. One document prefix branches into four separate field assessments." width="1200" height="630" /></figure><div class="post-layout"><aside class="post-aside"><nav class="post-toc" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#first-what-vej-does">First, what Vej does</a><a href="#process-the-document-once-keep-the-questions-separate">Process the document once, keep the questions separate</a><a href="#what-changed-in-the-measurements">What changed in the measurements</a><a href="#smaller-changes-needed-their-own-experiments">Smaller changes needed their own experiments</a><a href="#faster-results-still-need-to-be-useful">Faster results still need to be useful</a><a href="#the-first-request-is-a-different-problem">The first request is a different problem</a><a href="#what-this-means-for-applications">What this means for applications</a><a href="#measurements-and-technical-notes">Measurements and technical notes</a></nav></aside><div class="prose post-body"><p>An invoice contains a supplier name, an invoice number, a date and a total. Extracting those four fields sounds like one task. Inside a model, it can become four separate passes over the same document.</p>
 <p>Add line items, payment terms and delivery details, and the repeated work grows. The model processes much of the same text again for each question.</p>
 <p>This repeated work was our largest chance to speed up inference: the work a model does to answer a request. The CUDA changes are now live. Through the public API, a sixteen-field extraction fell from <strong>1,885 to 228 milliseconds</strong>. A longer example with mixed field types fell from <strong>3,247 to 304 ms</strong>, about <strong>10.7× faster</strong>. These are median times on test inputs we wrote, measured before and after the release.</p>
 <p>The gain depends on the request. A short, single-field example moved only from <strong>129 to 125 ms</strong>. Long documents with many fields had more repeated work to remove.</p>
@@ -99,7 +174,7 @@
 <p>Vej uses two related models for structured questions about text. Pea handles decisions: your application supplies the possible outcomes and receives a probability for each. Pod handles extraction, using named fields such as an invoice number or a total. They share a base model.</p>
 <p>Pod, served as <code>pea-pod-1</code>, finds evidence in the original document. It estimates whether a field is present and points to the relevant text. Ordinary code then converts that text to the requested type. Pod can select the wrong evidence or miss a field, so its answers still need to be checked for each task.</p>
 <p>For example, a request might look like this:</p>
-<pre class="code"><code class="language-text">Document
+<pre class="code" tabindex="0"><code class="language-text">Document
   Invoice INV-2291
   Date: 22 October 2026
   Currency: EUR
@@ -246,7 +321,7 @@ Fields to extract
 </table>
 <p>The CUDA benchmark ran in a separate process loaded in the same way as the service. Each isolated test used one process, not independent restarts. Test shapes stayed in a fixed order. Within each shape and round, version order was shuffled with seed 20261022. Serving counters recorded no production inference requests during these tests. The timer includes building and validating the input, running native prediction and reading the results to the host. It excludes choosing the version, loading the model and preparing the service. Ordinary calls did not explicitly wait for the device before and after timing. Reading the predictions brought the required outputs back to the host. Calls measured with a profiler were kept separate. CUDA work can run asynchronously, so time outside recorded GPU kernels cannot all be assigned to Python overhead.</p>
 <p>We report each version’s median time. Where available, we also report the median speedup across paired rounds. These are different calculations:</p>
-<pre class="code"><code class="language-text">arm-median ratio = median(reference) / median(candidate)
+<pre class="code" tabindex="0"><code class="language-text">arm-median ratio = median(reference) / median(candidate)
 paired speedup   = median(reference_round / candidate_round)
 </code></pre>
 <p>For the earlier controlled CUDA 512-word, sixteen-field case, the paired speedup is 10.23×. Dividing the unrounded version medians gives about 10.30×. Dividing the displayed, whole-millisecond medians gives about 10.28× because of rounding. The saved timing summaries do not include the original pairs. We therefore do not calculate new timing confidence intervals or significance tests. The five-call ROCm medians describe the measured samples.</p>
@@ -430,29 +505,129 @@ paired speedup   = median(reference_round / candidate_round)
   reveal(location.hash);
 })();
 </script>
-<section class="post-author" aria-label="About the author"><img class="avatar" src="/journal/authors/lode.jpg" alt="" width="56" height="56" loading="lazy" /><div><p class="eyebrow">Written by</p><div class="post-author-identity"><p class="post-author-name"><a href="https://github.com/LodeKennes">Lode Kennes</a></p><p class="post-author-role">Founder, Vej</p></div><p class="post-author-bio">Lode builds Vej&#x27;s models, the hosted API and this website.</p></div></section></div></div></article><section class="section" aria-labelledby="more"><h2 id="more" class="journal-section-title">More from the journal</h2><div class="journal-list"><article class="journal-row"><a class="journal-thumb" href="/journal/pea-extraction-beta/" tabindex="-1" aria-hidden="true"><img src="/journal/pea-extraction-beta/cover.png" alt="" width="1280" height="672" loading="lazy" decoding="async" /></a><div><p class="eyebrow">Older · Release</p><h3><a href="/journal/pea-extraction-beta/">Pea extraction is now in hosted Beta</a></h3><p>Pea now extracts typed fields from text by pointing directly to evidence spans, live on /v1beta/extract.</p><div class="byline"><img class="avatar" src="/journal/authors/lode.jpg" alt="" width="32" height="32" /><div><span class="byline-name">Lode Kennes</span><span class="byline-meta"><time datetime="2026-10-21">21 October 2026</time> · 2 min read</span></div></div></div></article></div></section>
-      </main>
-      <footer class="site-footer">
-        <div class="footer-brand">
-          <a href="/" aria-label="Vej home"
-            ><picture
-              ><source
-                srcset="/assets/brand/logo-light.svg"
-                media="(prefers-color-scheme: dark)" /><img
-                src="/assets/brand/logo.svg"
-                alt="Vej"
-                width="76"
-                height="40" /></picture
-          ></a>
-          <span>Vej builds Sprouts, and the Pea, Pepper and Pumpkin models. · 2026</span>
-        </div>
-        <nav class="footer-columns" aria-label="Footer">
-          <div><p class="footer-title">Sprouts</p><a href="/sprouts/">Overview</a><a href="/sprouts/download/">Download</a><a href="/sprouts/#iphone">iPhone app</a><a href="/sprouts/pricing/">Pricing</a><a href="/support/">Support</a></div>
-          <div><p class="footer-title">Models</p><a href="/models/">All models</a><a href="/models/pea/">Pea</a><a href="/evaluation/pepper/">Pepper</a><a href="/evaluation/pumpkin/">Pumpkin</a></div>
-          <div><p class="footer-title">Developers</p><a href="/developers/">Pea API</a><a href="/use-cases/">Use cases</a><a href="/evaluation/">Evaluation</a><a href="/access/">Access and waitlists</a><a href="https://app.itsvej.com/">Sign in</a></div>
-          <div><p class="footer-title">Vej</p><a href="/journal/">Journal</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/aup/">Acceptable use</a><a href="/dpa/">Data processing</a><a href="/licenses/">Licences</a><a href="/imprint/">Imprint</a></div>
+<section class="post-author" aria-label="About the author"><img class="avatar" src="/journal/authors/lode.jpg" alt="" width="56" height="56" loading="lazy" /><div><p class="eyebrow">Written by</p><div class="post-author-identity"><p class="post-author-name"><a href="https://github.com/LodeKennes">Lode Kennes</a></p><p class="post-author-role">Founder, Vej</p></div><p class="post-author-bio">Lode builds Vej&#x27;s models, the hosted API and this website.</p></div></section></div></div></article><section class="section" aria-labelledby="more"><h2 id="more" class="journal-section-title">More from the journal</h2><div class="journal-list"><article class="journal-row"><a class="journal-thumb" href="/journal/a-friday-ritual/" tabindex="-1" aria-hidden="true"><img src="/journal/a-friday-ritual/cover.png" alt="" width="1983" height="793" loading="lazy" decoding="async" /></a><div><p class="eyebrow">Newer · Workflows</p><h3><a href="/journal/a-friday-ritual/">The Friday handoff, before and after</a></h3><p>Three messages arrive before lunch. One of them is missing a date. Here’s how a shared Sprout can turn them into a handoff worth reading.</p><div class="byline"><img class="avatar" src="/journal/authors/vej.svg" alt="" width="32" height="32" /><div><span class="byline-name">Vej</span><span class="byline-meta"><time datetime="2026-12-12">12 December 2026</time> · 1 min read</span></div></div></div></article><article class="journal-row"><a class="journal-thumb" href="/journal/pea-extraction-beta/" tabindex="-1" aria-hidden="true"><img src="/journal/pea-extraction-beta/cover.png" alt="" width="1280" height="672" loading="lazy" decoding="async" /></a><div><p class="eyebrow">Older · Release</p><h3><a href="/journal/pea-extraction-beta/">Pea extraction is now in hosted Beta</a></h3><p>Pea now extracts typed fields from text by pointing directly to evidence spans, live on /v1beta/extract.</p><div class="byline"><img class="avatar" src="/journal/authors/lode.jpg" alt="" width="32" height="32" /><div><span class="byline-name">Lode Kennes</span><span class="byline-meta"><time datetime="2026-10-21">21 October 2026</time> · 2 min read</span></div></div></div></article></div></section></div></main>
+    <footer>
+      <div class="wrap">
+        <nav aria-label="Footer" class="footgrid">
+          <div class="footbrand">
+            <a aria-label="Sprouts by Vej home" class="brand" href="/">
+              <svg aria-hidden="true" viewBox="82 82 346 346">
+                <path
+                  d="M104 244C116 232 138 244 160 276C186 316 220 334 264 332C312 330 352 306 382 270C398 250 412 256 406 280C382 356 320 402 246 402C162 402 102 352 96 276C94 258 98 250 104 244Z"
+                  fill="var(--brand-cradle, currentColor)"
+                ></path>
+                <path
+                  d="M240 296C230 288 228 260 236 224C252 150 306 104 382 90C392 88 398 95 394 106C378 156 364 206 322 248C288 282 254 300 240 296Z"
+                  fill="var(--brand-shoot, var(--accent, currentColor))"
+                ></path>
+              </svg>
+              Sprouts
+              <small>by Vej</small>
+            </a>
+            <p>
+              AI assistants for you
+              <br />
+              and your team.
+            </p>
+          </div>
+          <div class="footcol">
+            <b>Sprouts</b>
+            <button aria-controls="footer-0" aria-expanded="false" data-foot type="button">
+              Sprouts
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-0">
+              <a href="/sprouts/">How it works</a>
+              <a href="/sprouts/for-you/">For you</a>
+              <a href="/sprouts/teams/">For teams</a>
+              <a href="/sprouts/use-cases/">Use cases</a>
+              <a href="/sprouts/trust/">Trust &amp; control</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Get started</b>
+            <button aria-controls="footer-1" aria-expanded="false" data-foot type="button">
+              Get started
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-1">
+              <a href="/sprouts/download/">Downloads</a>
+              <a href="/sprouts/iphone/">iPhone companion</a>
+              <a href="/sprouts/pricing/">Pricing</a>
+              <a href="/sprouts/hosting/">Hosted computers</a>
+              <a href="/support/">Support</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Vej</b>
+            <button aria-controls="footer-2" aria-expanded="false" data-foot type="button">
+              Vej
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-2">
+              <a href="/journal/">Journal</a>
+              <a href="/contact/">Contact</a>
+              <a href="/brand/">Brand</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Developers</b>
+            <button aria-controls="footer-3" aria-expanded="false" data-foot type="button">
+              Developers
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-3">
+              <a href="/developers/">Pea API</a>
+              <a href="/models/pea/">Decisions</a>
+              <a href="/models/pea/extraction/">Extraction</a>
+              <a href="/models/">Models</a>
+              <a href="/access/">Access</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Legal</b>
+            <button aria-controls="footer-4" aria-expanded="false" data-foot type="button">
+              Legal
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-4">
+              <a href="/privacy/">Privacy</a>
+              <a href="/terms/">Terms</a>
+              <a href="/aup/">Acceptable use</a>
+              <a href="/dpa/">Data processing</a>
+              <a href="/licenses/">Licences</a>
+              <a href="/imprint/">Imprint</a>
+            </div>
+          </div>
         </nav>
-      </footer>
-    </div>
+        <div class="fine">
+          <span>© 2026 Vej</span>
+          <button aria-label="Switch to day" class="inline" data-mode type="button">
+            <span class="day">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#moon"></use>
+              </svg>
+            </span>
+            <span class="night">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#sun"></use>
+              </svg>
+            </span>
+            <span class="night">Switch to day</span>
+            <span class="day">Switch to night</span>
+          </button>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

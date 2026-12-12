@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Choose the palette before first paint. Only an explicit choice is remembered.
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("vej-theme");
+        } catch {}
+        const system = matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
+        document.documentElement.dataset.theme = saved === "day" || saved === "night" ? saved : system;
+      })();
+    </script>
+    <title>Protect Friday afternoons · Sprouts by Vej</title>
+    <meta name="description" content="Follow a read-only check for calendar conflicts. See how your Sprout suggests another time and how to pause a routine." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f5e9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#002e2e" />
+    <link rel="canonical" href="https://itsvej.com/sprouts/use-cases/fridays/" />
+    <link rel="alternate" type="application/atom+xml" title="Vej Journal" href="/journal/feed.xml" />
+    <meta property="og:site_name" content="Vej" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content="Protect Friday afternoons · Sprouts by Vej" />
+    <meta property="og:description" content="Follow a read-only check for calendar conflicts. See how your Sprout suggests another time and how to pause a routine." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://itsvej.com/sprouts/use-cases/fridays/" />
+    <meta property="og:image" content="https://itsvej.com/assets/brand/sprouts/social-card.png" />
+    <meta property="og:image:alt" content="Sprouts characters in the garden" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Protect Friday afternoons · Sprouts by Vej" />
+    <meta name="twitter:description" content="Follow a read-only check for calendar conflicts. See how your Sprout suggests another time and how to pause a routine." />
+    <meta name="twitter:image" content="https://itsvej.com/assets/brand/sprouts/social-card.png" />
+    <meta name="twitter:image:alt" content="Sprouts characters in the garden" />
+    <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/brand/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/brand/fonts/VejSans.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Opt in before first paint, even if the shared stylesheet is still loading. -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
+    <link rel="stylesheet" href="/styles.css?v=791b671f37f5" />
+    <script src="/app.js?v=0b5388efe481" defer></script>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "WebPage", "name": "Protect Friday afternoons · Sprouts by Vej", "url": "https://itsvej.com/sprouts/use-cases/fridays/", "description": "Follow a read-only check for calendar conflicts. See how your Sprout suggests another time and how to pause a routine.", "publisher": {"@type": "Organization", "name": "Vej", "url": "https://itsvej.com"}}
+    </script>
+  </head>
+  <body class="site">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <div class="bar">
+        <a aria-label="Sprouts by Vej home" class="brand" href="/">
+          <svg aria-hidden="true" viewBox="82 82 346 346">
+            <path
+              d="M104 244C116 232 138 244 160 276C186 316 220 334 264 332C312 330 352 306 382 270C398 250 412 256 406 280C382 356 320 402 246 402C162 402 102 352 96 276C94 258 98 250 104 244Z"
+              fill="var(--brand-cradle, currentColor)"
+            ></path>
+            <path
+              d="M240 296C230 288 228 260 236 224C252 150 306 104 382 90C392 88 398 95 394 106C378 156 364 206 322 248C288 282 254 300 240 296Z"
+              fill="var(--brand-shoot, var(--accent, currentColor))"
+            ></path>
+          </svg>
+          Sprouts
+          <small>by Vej</small>
+        </a>
+        <nav aria-label="Main" class="links">
+          <a href="/sprouts/">How it works</a>
+          <a class="personal-link" href="/sprouts/for-you/">For you</a>
+          <a href="/sprouts/teams/">For teams</a>
+          <a href="/sprouts/use-cases/" aria-current="location">Use cases</a>
+          <a href="/sprouts/pricing/">Pricing</a>
+          <a class="extra" href="/sprouts/download/">Downloads</a>
+        </nav>
+        <div class="nav-chunk">
+          <a class="inline signin" href="https://app.itsvej.com/">
+            Sign in
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-up-right"></use>
+            </svg>
+          </a>
+          <button aria-label="Switch to day" class="mode" data-mode type="button">
+            <span class="night">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#sun"></use>
+              </svg>
+            </span>
+            <span class="day">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#moon"></use>
+              </svg>
+            </span>
+          </button>
+          <button
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="Menu"
+            class="menu"
+            data-menu
+            type="button"
+          >
+            <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#menu"></use></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Menu" class="sheet" hidden id="site-menu">
+        <a href="/sprouts/">
+          How it works
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/for-you/">
+          For you
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/teams/">
+          For teams
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/use-cases/" aria-current="location">
+          Use cases
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/pricing/">
+          Pricing
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/download/">
+          Downloads
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/trust/">
+          Trust &amp; control
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/support/">
+          Support
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="https://app.itsvej.com/">
+          Sign in
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+<section class="section hero casehero">
+  <div class="wrap">
+    <div class="split unequal">
+      <div>
+        <a class="inline crumb" href="/sprouts/use-cases/">
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-left"></use>
+          </svg>
+          All use cases
+        </a>
+        <div class="ey">Personal · Calendar preview</div>
+        <h1>Protect Friday afternoons.</h1>
+        <p class="lede">
+          “Every weekday at 7:30, tell me if a meeting lands on Friday afternoon.” Radish finds a conflict and
+          suggests another time.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/sprouts/download/">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#download"></use>
+            </svg>
+            Get Sprouts
+          </a>
+          <a class="link" href="/sprouts/">How it works</a>
+        </div>
+        <p class="helper">Requires linked calendars and a computer that supports calendar checks.</p>
+      </div>
+      <div><aside class="paper calendar">
+  <div class="row dochead">
+    <div class="row by">
+      <svg aria-hidden="true" class="bot-avatar">
+        <use href="/assets/brand/sprouts/icons.svg#bot-radish"></use>
+      </svg>
+      <div class="author">
+        <b>Radish</b>
+        <small>Personal · Linked calendar</small>
+      </div>
+    </div>
+    <span class="sample">Example</span>
+  </div>
+  <div class="calmain">
+    <h3>Friday, 18 December</h3>
+    <p class="caption">You have one afternoon meeting.</p>
+    <div class="calstrip">
+      <div>
+        <time>09:00</time>
+        <div class="opening">
+          <b>Open on your calendar</b>
+          <p>30 minutes</p>
+        </div>
+      </div>
+      <div>
+        <time>14:00</time>
+        <div class="clash">
+          <b>Design review</b>
+          <p>14:00–14:30</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div aria-live="polite" data-fx="pause">
+    <div data-state="on">
+      <div class="row routine">
+        <div>
+          <div class="micro">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#repeat-2"></use>
+            </svg>
+            Every weekday at 7:30 am
+          </div>
+          <p class="caption">Next check · Tuesday at 7:30 am</p>
+        </div>
+        <button class="btn small outline" data-act="off" type="button">
+          <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#pause"></use></svg>
+          Pause
+        </button>
+      </div>
+    </div>
+    <div data-state="off">
+      <div class="row routine">
+        <div>
+          <div class="micro">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#circle-pause"></use>
+            </svg>
+            Check paused
+          </div>
+          <p class="caption">No next check scheduled.</p>
+        </div>
+        <button class="btn small outline" data-act="on" type="button">
+          <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#play"></use></svg>
+          Resume
+        </button>
+      </div>
+    </div>
+  </div>
+</aside></div>
+    </div>
+  </div>
+</section>
+<section class="section tone">
+  <div class="wrap">
+    <div class="split top unequal">
+      <div>
+        <div class="ey">The routine</div>
+        <h2>You pick the time. Radish checks ahead.</h2>
+        <p class="lede">The calendar check is read-only. You can try pausing it in the example.</p>
+      </div>
+      <div>
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <div>
+              <b>Link the calendars you use.</b>
+              <p>
+                On a supported computer, link a calendar from Google, Outlook, iCloud, Fastmail or another
+                calendar feed. This check covers all linked calendars.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <div>
+              <b>Set a weekday check.</b>
+              <p>Radish looks 14 days ahead. A meeting on Friday at 2 pm breaks your preference.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <div>
+              <b>Choose what to change.</b>
+              <p>
+                The 9 am opening is yours. Check the other attendees’ availability and move the meeting
+                yourself.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="split top unequal">
+      <div>
+        <div class="ey">Your controls</div>
+        <h2>Keep the last word.</h2>
+        <p class="lede">Review a suggestion on your computer or the linked phone companion.</p>
+      </div>
+      <div>
+        <div class="faq">
+          <details open>
+            <summary>
+              Can Radish reschedule the call?
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+              </svg>
+            </summary>
+            <div>This check suggests a time. It leaves invitations, attendees and events untouched.</div>
+          </details>
+          <details>
+            <summary>
+              What if my laptop is asleep?
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+              </svg>
+            </summary>
+            <div>
+              A local routine needs the linked computer awake and connected. A hosted computer can run without
+              your laptop.
+              <a href="/sprouts/pricing/">Compare setups</a>
+            </div>
+          </details>
+          <details>
+            <summary>
+              How do I stop the check?
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#plus"></use>
+              </svg>
+            </summary>
+            <div>Pause the routine for a break. Remove it when you no longer want regular checks.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section ending">
+  <div class="wrap">
+    <div class="tail">
+      <div>
+        <span class="garden-character" data-facing="right"><svg aria-hidden="true" class="garden-rig" data-motion="walk" focusable="false" viewBox="0 0 120 130"><ellipse class="rig-shadow" cx="60" cy="124.5" rx="31" ry="4.5"></ellipse><g class="rig-root"><g class="rig-far" transform="translate(68 90)"><g class="rig-thigh"><line stroke="#245c3a" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#245c3a" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#245c3a"></path></g></g></g></g></g></g><g class="rig-near" transform="translate(53 90)"><g class="rig-thigh"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#245c3a"></path></g></g></g></g></g></g><g class="rig-torso"><g class="rig-far" transform="translate(93 70)"><g class="rig-shoulder"><line stroke="#245c3a" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#245c3a" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#245c3a" r="5.2"></circle><g transform="translate(0 11)"><g class="rig-can"><path d="M-5 3Q0-6 5 3" fill="none" stroke="#50807c" stroke-width="2.4"></path><path d="M4 9L20 4.5l2.5 2.5L4 16z" fill="#648f8b"></path><path d="M-8 3H8L6.5 17h-13z" fill="#79aaa6"></path><path d="M18.5 2.5l6.5 6.5" stroke="#50807c" stroke-linecap="round" stroke-width="3"></path><g fill="#83d5ec"><circle class="rig-drop" cx="24" cy="9" r="1.7"></circle><circle class="rig-drop" cx="26" cy="7" r="1.5"></circle><circle class="rig-drop" cx="27" cy="11" r="1.4"></circle></g></g></g></g></g></g></g><clipPath id="sprout-6433"><path d="M60 36C84 34 98 52 98 72C98 94 80 106 60 106C40 106 22 94 22 72C22 52 36 34 60 36Z"></path></clipPath><g fill="#b23a26"><path d="M60 36C84 34 98 52 98 72C98 94 80 106 60 106C40 106 22 94 22 72C22 52 36 34 60 36Z"></path></g><g clip-path="url(#sprout-6433)"><g fill="#d4472f" transform="translate(5 -4)"><path d="M60 36C84 34 98 52 98 72C98 94 80 106 60 106C40 106 22 94 22 72C22 52 36 34 60 36Z"></path></g></g><path d="M31 62C33 52 39 46 47 43" fill="none" stroke="#e8846f" stroke-linecap="round" stroke-width="4.5"></path><g class="rig-top" style="transform-origin:60px 38px"><path d="M60 33C52 29 42 29 33 35C42 40 50 42 56 42C50 46 46 52 44 59C52 55 58 48 60 42C62 48 68 55 76 59C74 52 70 46 64 42C70 42 78 40 87 35C78 29 68 29 60 33Z" fill="#3e7d52"></path><path d="M58 36C56 28 57 22 60 15C65 22 65 29 62 36Z" fill="#245c3a"></path></g><ellipse cx="52" cy="80" fill="#a93423" opacity=".55" rx="4.6" ry="2.8"></ellipse><ellipse cx="80" cy="80" fill="#a93423" opacity=".55" rx="4.6" ry="2.8"></ellipse><g class="rig-eyes" style="transform-origin:66px 72px"><g><circle class="rig-white" cx="58" cy="72" fill="none" r="5.6"></circle><ellipse cx="58" cy="72" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="59.1" cy="70.4" fill="#fff" r="1.2"></circle></g><g><circle class="rig-white" cx="74" cy="72" fill="none" r="5.6"></circle><ellipse cx="74" cy="72" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="75.1" cy="70.4" fill="#fff" r="1.2"></circle></g></g><path class="rig-shut" d="M54 72q4 3.6 8 0M70 72q4 3.6 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><path class="rig-mouth" d="M62 80q4 4 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><g class="rig-near" transform="translate(29 72)"><g class="rig-shoulder"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#3e7d52" r="5.2"></circle></g></g></g></g></g></g><g class="rig-sleep"><text x="92" y="30">z</text><text x="103" y="20">z</text></g></svg>
+</span>
+        <h2>A deadline with an end date</h2>
+        <p>See how Tomato follows a checklist until moving day.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/sprouts/use-cases/move/">
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+          Try the move-out list
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+    <footer>
+      <div class="wrap">
+        <nav aria-label="Footer" class="footgrid">
+          <div class="footbrand">
+            <a aria-label="Sprouts by Vej home" class="brand" href="/">
+              <svg aria-hidden="true" viewBox="82 82 346 346">
+                <path
+                  d="M104 244C116 232 138 244 160 276C186 316 220 334 264 332C312 330 352 306 382 270C398 250 412 256 406 280C382 356 320 402 246 402C162 402 102 352 96 276C94 258 98 250 104 244Z"
+                  fill="var(--brand-cradle, currentColor)"
+                ></path>
+                <path
+                  d="M240 296C230 288 228 260 236 224C252 150 306 104 382 90C392 88 398 95 394 106C378 156 364 206 322 248C288 282 254 300 240 296Z"
+                  fill="var(--brand-shoot, var(--accent, currentColor))"
+                ></path>
+              </svg>
+              Sprouts
+              <small>by Vej</small>
+            </a>
+            <p>
+              AI assistants for you
+              <br />
+              and your team.
+            </p>
+          </div>
+          <div class="footcol">
+            <b>Sprouts</b>
+            <button aria-controls="footer-0" aria-expanded="false" data-foot type="button">
+              Sprouts
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-0">
+              <a href="/sprouts/">How it works</a>
+              <a href="/sprouts/for-you/">For you</a>
+              <a href="/sprouts/teams/">For teams</a>
+              <a href="/sprouts/use-cases/">Use cases</a>
+              <a href="/sprouts/trust/">Trust &amp; control</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Get started</b>
+            <button aria-controls="footer-1" aria-expanded="false" data-foot type="button">
+              Get started
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-1">
+              <a href="/sprouts/download/">Downloads</a>
+              <a href="/sprouts/iphone/">iPhone companion</a>
+              <a href="/sprouts/pricing/">Pricing</a>
+              <a href="/sprouts/hosting/">Hosted computers</a>
+              <a href="/support/">Support</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Vej</b>
+            <button aria-controls="footer-2" aria-expanded="false" data-foot type="button">
+              Vej
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-2">
+              <a href="/journal/">Journal</a>
+              <a href="/contact/">Contact</a>
+              <a href="/brand/">Brand</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Developers</b>
+            <button aria-controls="footer-3" aria-expanded="false" data-foot type="button">
+              Developers
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-3">
+              <a href="/developers/">Pea API</a>
+              <a href="/models/pea/">Decisions</a>
+              <a href="/models/pea/extraction/">Extraction</a>
+              <a href="/models/">Models</a>
+              <a href="/access/">Access</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Legal</b>
+            <button aria-controls="footer-4" aria-expanded="false" data-foot type="button">
+              Legal
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-4">
+              <a href="/privacy/">Privacy</a>
+              <a href="/terms/">Terms</a>
+              <a href="/aup/">Acceptable use</a>
+              <a href="/dpa/">Data processing</a>
+              <a href="/licenses/">Licences</a>
+              <a href="/imprint/">Imprint</a>
+            </div>
+          </div>
+        </nav>
+        <div class="fine">
+          <span>© 2026 Vej</span>
+          <button aria-label="Switch to day" class="inline" data-mode type="button">
+            <span class="day">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#moon"></use>
+              </svg>
+            </span>
+            <span class="night">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#sun"></use>
+              </svg>
+            </span>
+            <span class="night">Switch to day</span>
+            <span class="day">Switch to night</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

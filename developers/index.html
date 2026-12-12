@@ -1,213 +1,499 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="author" content="Lode Kennes" />
-    <title>Pea for developers · Vej</title>
-    <meta
-      name="description"
-      content="Build on Pea, Vej’s 2B model for decisions and extraction: probabilities over your outcomes and fields with exact evidence. Hosted early access, examples, evaluation and access."
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#F5F2EB"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="#121416"
-    />
+    <script>
+      // Choose the palette before first paint. Only an explicit choice is remembered.
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("vej-theme");
+        } catch {}
+        const system = matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
+        document.documentElement.dataset.theme = saved === "day" || saved === "night" ? saved : system;
+      })();
+    </script>
+    <title>Pea Decisions and Extraction · Vej Developers</title>
+    <meta name="description" content="Get probabilities for the outcomes you define, or extract fields with supporting text. Explore the Pea API, examples and access." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f5e9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#002e2e" />
     <link rel="canonical" href="https://itsvej.com/developers/" />
+    <link rel="alternate" type="application/atom+xml" title="Vej Journal" href="/journal/feed.xml" />
     <meta property="og:site_name" content="Vej" />
     <meta property="og:locale" content="en_GB" />
-    <meta
-      property="og:title"
-      content="Pea for developers · Vej"
-    />
-    <meta
-      property="og:description"
-      content="Build on Pea, Vej’s 2B model for decisions and extraction: probabilities over your outcomes and fields with exact evidence. Hosted early access, examples, evaluation and access."
-    />
+    <meta property="og:title" content="Pea Decisions and Extraction · Vej Developers" />
+    <meta property="og:description" content="Get probabilities for the outcomes you define, or extract fields with supporting text. Explore the Pea API, examples and access." />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://itsvej.com/developers/"
-    />
-    <meta
-      property="og:image"
-      content="https://itsvej.com/assets/brand/social-card.png"
-    />
+    <meta property="og:url" content="https://itsvej.com/developers/" />
+    <meta property="og:image" content="https://itsvej.com/assets/brand/social-card.png" />
+    <meta property="og:image:alt" content="Vej wordmark and open pea-pod mark with the line &#x27;State in, probabilities out.&#x27;" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:type" content="image/png" />
-    <meta
-      property="og:image:alt"
-      content="Vej wordmark and open pea-pod mark with the line 'State in, probabilities out.'"
-    />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Pea for developers · Vej"
-    />
-    <meta
-      name="twitter:description"
-      content="Build on Pea, Vej’s 2B model for decisions and extraction: probabilities over your outcomes and fields with exact evidence. Hosted early access, examples, evaluation and access."
-    />
-    <meta
-      name="twitter:image"
-      content="https://itsvej.com/assets/brand/social-card.png"
-    />
-    <meta
-      name="twitter:image:alt"
-      content="Vej wordmark and open pea-pod mark with the line 'State in, probabilities out.'"
-    />
+    <meta name="twitter:title" content="Pea Decisions and Extraction · Vej Developers" />
+    <meta name="twitter:description" content="Get probabilities for the outcomes you define, or extract fields with supporting text. Explore the Pea API, examples and access." />
+    <meta name="twitter:image" content="https://itsvej.com/assets/brand/social-card.png" />
+    <meta name="twitter:image:alt" content="Vej wordmark and open pea-pod mark with the line &#x27;State in, probabilities out.&#x27;" />
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      href="/assets/brand/fonts/Fraunces.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/assets/brand/fonts/VejSans.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/assets/brand/fonts/VejMono.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="/styles.css?v=fee2bbcdbeee" />
-    <script src="/app.js?v=abb01eeff113" defer></script>
-    <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "name": "Pea for developers",
-      "url": "https://itsvej.com/developers/",
-      "description": "Build on Pea: hosted decisions on /v1/predict and Beta extraction on /v1beta/extract.",
-      "publisher": {
-        "@id": "https://itsvej.com/#vej"
+    <link rel="preload" href="/assets/brand/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/brand/fonts/VejSans.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Opt in before first paint, even if the shared stylesheet is still loading. -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
       }
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Pea",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Linux",
-      "softwareVersion": "Pea",
-      "description": "Pea is Vej’s current 2B text model for decisions and document extraction. Pea returns probabilities for outcomes, and extracts fields by pointing to evidence spans. Limited hosted early access and extraction Beta. Pea 1 decision weights require an approved Hugging Face request at https://huggingface.co/ItsVej/pea-1.",
-      "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "author": {
-        "@id": "https://itsvej.com/#vej"
-      },
-      "url": "https://itsvej.com/models/pea/",
-      "softwareRequirements": "Python 3.12–3.14"
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Which models can I use?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Pea (2B) is available for decisions in limited hosted early access, with Pea 1 weights by approved Hugging Face request. Pea extraction is live in hosted Beta at /v1beta/extract (extraction weights are private). Pepper is in development and Pumpkin is coming soon; both are tested privately with companies, and neither is publicly available."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What does Pea return?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A probability for each outcome you define. Choice weighs named options, Noul assesses statements, and Score rates rubric levels. Your code decides what happens next."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I run Pea on my own hardware?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Download Pea 1 from https://huggingface.co/ItsVej/pea-1 after your access request is approved. The native loader also needs the private Vej source. Supported inference uses the native loader on your GPU; CPU execution is a slower fallback. The model card includes setup instructions and current limits."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is there a hosted API?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. The hosted API is live in limited early access and Beta: Pea for decisions on /v1/predict, and Pea extraction on /v1beta/extract. Text only; image input is refused. Create a console account and wait for manual approval before using the API. Capacity is limited, with no uptime guarantee yet."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How should I use Pea’s probabilities?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Set thresholds using examples from your own workflow, and pair tool actions with independent policy checks. The published evaluation reports exact accuracy across 14,286 decisions at temperature 1. The hosted API uses temperature 1.334. A stated probability is not a guaranteed frequency."
-          }
-        }
-      ]
-    }
-  ]
-}</script>
+    </style>
+    <link rel="stylesheet" href="/styles.css?v=791b671f37f5" />
+    <script src="/app.js?v=0b5388efe481" defer></script>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "WebPage", "name": "Pea Decisions and Extraction · Vej Developers", "url": "https://itsvej.com/developers/", "description": "Get probabilities for the outcomes you define, or extract fields with supporting text. Explore the Pea API, examples and access.", "publisher": {"@type": "Organization", "name": "Vej", "url": "https://itsvej.com"}}
+    </script>
   </head>
-  <body>
+  <body class="site">
     <a class="skip" href="#main">Skip to content</a>
-    <div class="wrap">
-      <header class="header">
-        <a href="/" aria-label="Vej home"
-          ><picture
-            ><source
-              srcset="/assets/brand/logo-light.svg"
-              media="(prefers-color-scheme: dark)" /><img
-              class="logo"
-              src="/assets/brand/logo.svg"
-              alt="Vej"
-              width="125"
-              height="66" /></picture
-        ></a>
-        <nav class="nav" aria-label="Main">
-          <a href="/sprouts/">Sprouts</a>
+    <header class="wrap">
+      <div class="bar">
+        <a aria-label="Sprouts by Vej home" class="brand" href="/">
+          <svg aria-hidden="true" viewBox="82 82 346 346">
+            <path
+              d="M104 244C116 232 138 244 160 276C186 316 220 334 264 332C312 330 352 306 382 270C398 250 412 256 406 280C382 356 320 402 246 402C162 402 102 352 96 276C94 258 98 250 104 244Z"
+              fill="var(--brand-cradle, currentColor)"
+            ></path>
+            <path
+              d="M240 296C230 288 228 260 236 224C252 150 306 104 382 90C392 88 398 95 394 106C378 156 364 206 322 248C288 282 254 300 240 296Z"
+              fill="var(--brand-shoot, var(--accent, currentColor))"
+            ></path>
+          </svg>
+          Sprouts
+          <small>by Vej</small>
+        </a>
+        <nav aria-label="Main" class="links">
+          <a href="/sprouts/">How it works</a>
+          <a class="personal-link" href="/sprouts/for-you/">For you</a>
+          <a href="/sprouts/teams/">For teams</a>
+          <a href="/sprouts/use-cases/">Use cases</a>
           <a href="/sprouts/pricing/">Pricing</a>
-          <a href="/models/">Models</a>
-          <a href="/developers/" aria-current="page">Developers</a>
-          <a href="/journal/">Journal</a>
-          <a class="nav-cta" href="https://app.itsvej.com/">Sign in</a>
+          <a class="extra" href="/sprouts/download/">Downloads</a>
         </nav>
-      </header>
-      <main id="main">
-<section class="hero developers-hero">
-          <div>
-            <p class="eyebrow">Developers · Pea API</p>
-            <h1>Build with Pea. <br /><span class="green">Probabilities you can check.</span></h1>
-            <p class="lead">Define a situation and its possible outcomes, or extract structured fields with direct evidence. Pea is live in hosted early access for decisions and in Beta for extraction.</p>
-            <div class="actions"><a class="button" href="https://app.itsvej.com/sign-up">Request access</a><a class="button secondary" href="https://app.itsvej.com/">Sign in to the console</a></div>
-            <p class="small developers-approval">Every console account is approved by hand. While you wait, you can sign in and set up a passkey or authenticator app on your Profile.</p>
-            
+        <div class="nav-chunk">
+          <a class="inline signin" href="https://app.itsvej.com/">
+            Sign in
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-up-right"></use>
+            </svg>
+          </a>
+          <button aria-label="Switch to day" class="mode" data-mode type="button">
+            <span class="night">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#sun"></use>
+              </svg>
+            </span>
+            <span class="day">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#moon"></use>
+              </svg>
+            </span>
+          </button>
+          <button
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="Menu"
+            class="menu"
+            data-menu
+            type="button"
+          >
+            <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#menu"></use></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Menu" class="sheet" hidden id="site-menu">
+        <a href="/sprouts/">
+          How it works
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/for-you/">
+          For you
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/teams/">
+          For teams
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/use-cases/">
+          Use cases
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/pricing/">
+          Pricing
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/download/">
+          Downloads
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/trust/">
+          Trust &amp; control
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/support/">
+          Support
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="https://app.itsvej.com/">
+          Sign in
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+<div class="wrap"><nav aria-label="Developers" class="devnav">
+  <a class="devmark" href="/developers/" aria-current="page">
+    <img alt="Vej" class="day" height="66" src="/assets/brand/logo.svg" width="125" />
+    <img alt="Vej" class="night" height="66" src="/assets/brand/logo-light.svg" width="125" />
+    Developers
+  </a>
+  <div>
+    <a href="/models/">Models</a>
+    <a href="/use-cases/">Examples</a>
+    <a href="/evaluation/">Evaluation</a>
+    <a href="/access/">Access</a>
+  </div>
+</nav></div>
+<section class="section hero devhero dev-top">
+  <div class="wrap">
+    <div class="split unequal">
+      <div>
+        <div class="ey">Vej Pea · 2B</div>
+        <h1>Two ways to work with text.</h1>
+        <p class="lede">
+          Get a probability for each outcome you define, or pull out a field and check the words it came from.
+        </p>
+        <div class="actions" id="start">
+          <a class="btn" href="https://app.itsvej.com/sign-up">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+            </svg>
+            Request access
+          </a>
+          <a class="link" href="/models/">All models</a>
+        </div>
+        <p class="helper">Limited hosted access · Extraction in Beta</p>
+      </div>
+      <div>
+        <div class="switch devswitch" data-switch>
+          <div class="tabs">
+            <button aria-pressed="true" data-tab="dec" type="button">Decisions</button>
+            <button aria-pressed="false" data-tab="ext" type="button">Extraction</button>
           </div>
-<section class="section developers-routes" id="start-here" aria-labelledby="routes-heading">
-  <div class="section-head"><div><p class="eyebrow">Start here</p><h2 id="routes-heading">Pick your path</h2></div></div>
-  <ul class="route-grid">
-    <li><a href="/models/pea/"><span class="micro">Decisions · /v1/predict</span><strong>Decisions</strong><span>Choice, Noul and Score: a probability for every outcome you define. Hosted early access.</span></a></li>
-    <li><a href="/models/pea/extraction/"><span class="micro">Extraction · /v1beta/extract</span><strong>Extraction</strong><span>Typed fields that point to exact evidence spans in your documents. Hosted Beta.</span></a></li>
-    <li><a href="/use-cases/"><span class="micro">12 workflows</span><strong>Use cases</strong><span>Step-by-step examples and code for each API.</span></a></li>
-    <li><a href="/evaluation/"><span class="micro">14,286 decisions</span><strong>Evaluation</strong><span>Published results for Pea, and what they do and don’t show.</span></a></li>
-    <li><a href="/access/"><span class="micro">Access and waitlists</span><strong>Access</strong><span>Create a console account, request Pea 1 weights, or join the Pepper and Pumpkin waitlists.</span></a></li>
-  </ul>
+          <div data-pane="dec">
+            <div class="paper tool">
+              <div class="row fixture">
+                <b>Routing a message</b>
+                <small>Illustrative</small>
+              </div>
+              <p class="exampleq">“Could you send me the April invoice?”</p>
+              <div class="bars">
+                <div>
+                  <div class="barname">
+                    <span>Retrieve invoice</span>
+                    <b>93%</b>
+                  </div>
+                  <div class="meter"><div style="width: 93%"></div></div>
+                </div>
+                <div>
+                  <div class="barname">
+                    <span>Cancel plan</span>
+                    <b>4%</b>
+                  </div>
+                  <div class="meter"><div style="width: 4%"></div></div>
+                </div>
+                <div>
+                  <div class="barname">
+                    <span>Other</span>
+                    <b>3%</b>
+                  </div>
+                  <div class="meter"><div style="width: 3%"></div></div>
+                </div>
+              </div>
+              <p class="caption">You define the outcomes. Your code decides when to act.</p>
+            </div>
+            <div class="actions">
+              <a class="link" href="/models/pea/">
+                Explore Decisions
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div data-pane="ext">
+            <div class="paper tool">
+              <div class="row fixture">
+                <b>Invoice fields</b>
+                <small>Illustrative</small>
+              </div>
+              <div class="invoice">
+                Invoice
+                <mark>2026-0412</mark>
+                <br />
+                Date:
+                <mark>3 October 2026</mark>
+                <br />
+                Total due: €
+                <mark>1,240.50</mark>
+              </div>
+              <dl class="fieldresults">
+                <div>
+                  <dt><code>invoice_number</code></dt>
+                  <dd>2026-0412</dd>
+                </div>
+                <div>
+                  <dt><code>invoice_date</code></dt>
+                  <dd>2026-10-03</dd>
+                </div>
+                <div>
+                  <dt><code>total</code></dt>
+                  <dd>1240.50</dd>
+                </div>
+                <div>
+                  <dt><code>po_number</code></dt>
+                  <dd>null</dd>
+                </div>
+              </dl>
+              <p class="caption">There’s no purchase order number in the source.</p>
+            </div>
+            <div class="actions">
+              <a class="link" href="/models/pea/extraction/">
+                Explore Extraction
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
-          <div class="decision">
-            <div class="tabs" role="tablist" aria-label="Pea examples">
+<section class="section tone" id="start-here">
+  <div class="wrap" id="use-cases">
+    <div class="split unequal top">
+      <div>
+        <h2>Build with Pea.</h2>
+        <p class="lede">Choose a capability to see the inputs, the result and an example request.</p>
+      </div>
+      <div>
+        <div class="screenlinks">
+          <a class="path-item" href="/models/pea/">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#git-branch"></use>
+            </svg>
+            <div>
+              <b>Pea Decisions</b>
+              <p>POST /v1/predict · Choice, Noul and Score</p>
+            </div>
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+          <a class="path-item" href="/models/pea/extraction/">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#scan-text"></use>
+            </svg>
+            <div>
+              <b>Pea Extraction</b>
+              <p>POST /v1beta/extract · Evidence and typed values</p>
+            </div>
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+          <a class="path-item" href="/use-cases/">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#code-xml"></use>
+            </svg>
+            <div>
+              <b>API examples</b>
+              <p>Twelve ways to use the hosted API.</p>
+            </div>
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="ey">Before you begin</div>
+    <h2>What the API accepts.</h2>
+    <div class="thirds">
+      <div>
+        <svg aria-hidden="true" class="icon">
+          <use href="/assets/brand/sprouts/icons.svg#file-text"></use>
+        </svg>
+        <h3>Text inputs</h3>
+        <p>Pass text to Pea. The hosted endpoints don’t accept images.</p>
+      </div>
+      <div>
+        <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#layers"></use></svg>
+        <h3>Context</h3>
+        <p>Up to 96K tokens in real time, or 2K tokens per row in batch requests.</p>
+      </div>
+      <div>
+        <svg aria-hidden="true" class="icon">
+          <use href="/assets/brand/sprouts/icons.svg#key-round"></use>
+        </svg>
+        <h3>Approved accounts</h3>
+        <p>New console accounts need manual approval. Capacity is limited.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section devreferences">
+  <div class="wrap">
+    <div class="references">
+      <details class="deep">
+        <summary>
+          Inputs, outcomes and probabilities
+          <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#plus"></use></svg>
+        </summary>
+        <div class="technical"><section class="section" id="how-it-works">
+          <span id="contract"></span>
+          <span id="problem"></span><span id="why"></span>
+          <div class="section-head">
+            <h2>How it works</h2>
+            <p>
+              One request carries up to 128 independent questions, each scored on its own.
+            </p>
+          </div>
+          <div class="columns">
+            <div>
+              <p class="number">01 / DESCRIBE</p>
+              <h3>Send the state.</h3>
+              <p>
+                Pass the situation as text or JSON: a message, record, or document.
+              </p>
+            </div>
+            <div>
+              <p class="number">02 / ASK</p>
+              <h3>Ask independent questions.</h3>
+              <p>
+                Choice picks among named options. Noul tests whether a statement holds. Score evaluates rubric levels. Questions do not see each other.
+              </p>
+            </div>
+            <div>
+              <p class="number">03 / ACT</p>
+              <h3>Apply your policy.</h3>
+              <p>
+                Each answer sums to one. Your code sets thresholds and gates actions. The Pea API returns probabilities and never acts on them.
+              </p>
+            </div>
+          </div>
+          <div class="pair">
+            <div>
+              <p class="micro">REQUEST</p>
+              <pre class="code" tabindex="0"><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Please cancel my subscription. I have not provided an account ID."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"account_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"account_verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"questions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"choice"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"question"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Which action best matches the request?"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"cancel_subscription"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Cancel an existing subscription"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"lookup_invoice"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Retrieve a billing invoice"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"none"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Neither offered action applies"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"can_execute"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"noul"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"statement"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The account is verified and its ID is available."</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"completeness"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"score"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"question"</span><span class="p">:</span><span class="w"> </span><span class="s2">"How complete is the information needed to execute cancellation?"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"levels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"The account ID and account verification are both missing"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Exactly one of account ID or account verification is missing"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"The account ID is available and the account is verified"</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+            </div>
+            <div>
+              <p class="micro">ILLUSTRATIVE RESPONSE · abridged</p>
+              <pre class="code" tabindex="0"><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"answers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"choice"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"choice"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cancel_subscription"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"probabilities"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"cancel_subscription"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.91</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"lookup_invoice"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"none"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.04</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"can_execute"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"noul"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"noul"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"probabilities"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"true"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span><span class="w"> </span><span class="nt">"false"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.98</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"completeness"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"score"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.14</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"probabilities"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.88</span><span class="p">,</span><span class="w"> </span><span class="mf">0.10</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+            </div>
+          </div>
+          <div class="pipeline">
+            <span>State + question + outcome</span
+            ><span class="arrow" aria-hidden="true"
+              ><span aria-hidden="true">→</span></span
+            ><span>Native scorer</span
+            ><span class="arrow" aria-hidden="true"
+              ><span aria-hidden="true">→</span></span
+            ><span>Probabilities</span>
+          </div>
+        </section></div>
+      </details>
+      <details class="deep">
+        <summary>
+          Try Choice, Noul, Score and Extraction
+          <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#plus"></use></svg>
+        </summary>
+        <div class="technical"><div class="decision"><div class="tabs" role="tablist" aria-label="Pea examples">
               <button
                 id="tab-choice"
                 role="tab"
@@ -296,117 +582,14 @@
                 Enable JavaScript to explore Noul, Score and Extraction examples.
               </p></noscript
             >
-          </div>
-        </section>
-
-
-<section class="section" id="how-it-works">
-          <span id="contract"></span>
-          <span id="problem"></span><span id="why"></span>
-          <div class="section-head">
-            <h2>How it works</h2>
-            <p>
-              One request carries up to 128 independent questions, each scored on its own.
-            </p>
-          </div>
-          <div class="columns">
-            <div>
-              <p class="number">01 / DESCRIBE</p>
-              <h3>Send the state.</h3>
-              <p>
-                Pass the situation as text or JSON: a message, record, or document.
-              </p>
-            </div>
-            <div>
-              <p class="number">02 / ASK</p>
-              <h3>Ask independent questions.</h3>
-              <p>
-                Choice picks among named options. Noul tests whether a statement holds. Score evaluates rubric levels. Questions do not see each other.
-              </p>
-            </div>
-            <div>
-              <p class="number">03 / ACT</p>
-              <h3>Apply your policy.</h3>
-              <p>
-                Each answer sums to one. Your code sets thresholds and gates actions. The Pea API returns probabilities and never acts on them.
-              </p>
-            </div>
-          </div>
-          <div class="pair">
-            <div>
-              <p class="micro">REQUEST</p>
-              <pre class="code"><code class="language-json"><span class="p">{</span>
-<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Please cancel my subscription. I have not provided an account ID."</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"account_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"account_verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"questions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"choice"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"question"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Which action best matches the request?"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"cancel_subscription"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Cancel an existing subscription"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"lookup_invoice"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Retrieve a billing invoice"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"none"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Neither offered action applies"</span>
-<span class="w">      </span><span class="p">}</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">"can_execute"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"noul"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"statement"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The account is verified and its ID is available."</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">"completeness"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"score"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"question"</span><span class="p">:</span><span class="w"> </span><span class="s2">"How complete is the information needed to execute cancellation?"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"levels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">"The account ID and account verification are both missing"</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">"Exactly one of account ID or account verification is missing"</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">"The account ID is available and the account is verified"</span>
-<span class="w">      </span><span class="p">]</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre>
-            </div>
-            <div>
-              <p class="micro">ILLUSTRATIVE RESPONSE · abridged</p>
-              <pre class="code"><code class="language-json"><span class="p">{</span>
-<span class="w">  </span><span class="nt">"answers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"choice"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"choice"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cancel_subscription"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"probabilities"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"cancel_subscription"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.91</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"lookup_invoice"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"none"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.04</span>
-<span class="w">      </span><span class="p">}</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">"can_execute"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"noul"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"noul"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"probabilities"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"true"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span><span class="w"> </span><span class="nt">"false"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.98</span><span class="w"> </span><span class="p">}</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">"completeness"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"score"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.14</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"probabilities"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.88</span><span class="p">,</span><span class="w"> </span><span class="mf">0.10</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02</span><span class="p">]</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre>
-            </div>
-          </div>
-          <div class="pipeline">
-            <span>State + question + outcome</span
-            ><span class="arrow" aria-hidden="true"
-              ><span aria-hidden="true">→</span></span
-            ><span>Native scorer</span
-            ><span class="arrow" aria-hidden="true"
-              ><span aria-hidden="true">→</span></span
-            ><span>Probabilities</span>
-          </div>
-        </section>
-<section class="section" id="extraction" aria-labelledby="extraction-heading">
+          </div></div>
+      </details>
+      <details class="deep">
+        <summary>
+          See the source of each extracted field
+          <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#plus"></use></svg>
+        </summary>
+        <div class="technical"><section class="section" id="extraction" aria-labelledby="extraction-heading">
           <div class="section-head">
             <div>
               <p class="number">NEW · HOSTED BETA</p>
@@ -473,44 +656,14 @@
           <p>
             <a class="text-link" href="/models/pea/extraction/">Explore Pea extraction documentation &amp; API example <span aria-hidden="true">&rarr;</span></a>
           </p>
-        </section>
-<section class="section" id="use-cases">
-          <div class="section-head">
-            <h2>Uses</h2>
-          </div>
-          <div class="limits">
-            <div>
-              <h3>Route a request.</h3>
-              <p>
-                Pea returns probabilities for billing, security and cancellation. Your code can route clear requests and send uncertain requests to a person.
-              </p>
-            </div>
-            <div>
-              <h3>Gate a tool call.</h3>
-              <p>
-                A refund requires a verified account ID. Use Noul to assess this condition. Your code must check the account before it issues a refund.
-              </p>
-            </div>
-            <div>
-              <h3>Score a reply against a rubric.</h3>
-              <p>
-                Grade answers against your rubric. Score returns a distribution over levels, and your code computes the expected position.
-              </p>
-            </div>
-            <div>
-              <h3>Decide when to escalate.</h3>
-              <p>
-                Use Choice to compare a retry, an alternative action and a review by a person. Your code applies the decision threshold.
-              </p>
-            </div>
-          </div>
-          <p>
-            <a class="text-link" href="/use-cases/"
-              >See Beta APIs and their use cases <span aria-hidden="true">→</span></a
-            >
-          </p>
-        </section>
-<section class="section" id="evidence">
+        </section></div>
+      </details>
+      <details class="deep">
+        <summary>
+          Evaluation and limitations
+          <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#plus"></use></svg>
+        </summary>
+        <div class="technical"><section class="section" id="evidence">
           <div class="section-head">
             <h2>Pea evaluation</h2>
             <p>
@@ -572,8 +725,14 @@
               >Read the full evaluation <span aria-hidden="true">→</span></a
             >
           </p>
-        </section>
-<section class="section reading-grid compact" id="status">
+        </section></div>
+      </details>
+      <details class="deep">
+        <summary>
+          Availability and questions
+          <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#plus"></use></svg>
+        </summary>
+        <div class="technical"><section class="section reading-grid compact" id="status">
           <div class="prose">
             <h2>Availability</h2>
             <p>Run Pea decisions through the native CLI, a local HTTP server or the Jev and Cloudflare Clef SDK formats. Extract document fields using Pea extraction on the hosted Beta API. See the <a href="/models/pea/#runtime">Pea runtime options</a> and the <a href="/models/pea/extraction/">Pea extraction documentation</a>.</p>
@@ -582,35 +741,155 @@
             <h3>Pea extraction Beta</h3>
             <p>Pea extraction is live in hosted Beta at <code>/v1beta/extract</code> for document extraction. Extraction weights are private.</p>
             <h3>Hosted API</h3>
-            <p>The hosted API is live at <a href="https://api.itsvej.com/">api.itsvej.com</a> in limited early access and Beta. Decision routes (Choice, Noul, Score) are live on <code>/v1/predict</code> with temperature 1.334, alongside the Jev and Cloudflare-compatible formats. Extraction is live in Beta on <code>/v1beta/extract</code>. Both are text only; image input is refused. Capacity is limited, with no uptime guarantee yet.</p><p><a href="https://app.itsvej.com/sign-up">Create your account</a> for manual approval. Already registered? <a href="https://app.itsvej.com/">Sign in to the console</a>.</p><p><a href="/use-cases/">Beta modes</a> are also live; states require organization retention opt-in and store history encrypted by Vej. Batch jobs use approved EU storage hosts and support 2K (2,048) tokens per complete row. Self-hosting remains an option for Pea. <a href="/dpa/">Data processing agreement</a>.</p>
+            <p>The hosted API is live at <code>api.itsvej.com</code> in limited early access and Beta. Decision routes (Choice, Noul, Score) are live on <code>/v1/predict</code> with temperature 1.334, alongside the Jev and Cloudflare-compatible formats. Extraction is live in Beta on <code>/v1beta/extract</code>. Both are text only; image input is refused. Capacity is limited, with no uptime guarantee yet.</p><p><a href="https://app.itsvej.com/sign-up">Create your account</a> for manual approval. Already registered? <a href="https://app.itsvej.com/">Sign in to the console</a>.</p><p><a href="/use-cases/">Beta modes</a> are also live; states require organization retention opt-in and store history encrypted by Vej. Batch jobs use approved EU storage hosts and support 2K (2,048) tokens per complete row. Self-hosting remains an option for Pea. <a href="/dpa/">Data processing agreement</a>.</p>
           </div>
         </section>
-<section class="section" id="questions"><div class="section-head"><div><h2>Questions</h2></div></div><dl class="faq"><div><dt>Which models can I use?</dt><dd>Pea (2B) is available for decisions in limited hosted early access, with Pea 1 weights by approved Hugging Face request. Pea extraction is live in hosted Beta at <code>/v1beta/extract</code> (extraction weights are private). Pepper is in development and Pumpkin is coming soon; both are tested privately with companies, and neither is publicly available.</dd></div><div><dt>What is Pea extraction?</dt><dd>Pea extraction is a hosted capability of Pea. It reads a document and extracts developer-defined fields by predicting exact Unicode evidence spans. It uses prefill only—no text generation and no autoregressive decoding. Each answer cites character offsets in your text, and typed values are parsed from that evidence. When a field is probably absent, its value is null.</dd></div><div><dt>What context size can I use?</dt><dd>Pea decisions and Pea Pod extraction support <strong>96K (98,304) tokens per row in realtime</strong> and <strong>2K (2,048) tokens per row in batch</strong>. Each complete row includes the state or document, instructions, and candidate or field. Over-limit rows are rejected, never truncated. See the <a href="/models/pea/">model limits</a>.</dd></div><div><dt>What does Pea return?</dt><dd>A probability for each outcome you define. Choice weighs named options, Noul assesses statements, and Score rates rubric levels. Your code decides what happens next.</dd></div><div><dt>Can I run Pea on my own hardware?</dt><dd>Yes. Download Pea 1 from https://huggingface.co/ItsVej/pea-1 after your access request is approved. The native loader also needs the private Vej source. Supported inference uses the native loader on your GPU; CPU execution is a slower fallback. The model card includes setup instructions and current limits.</dd></div><div><dt>Is there a hosted API?</dt><dd>Yes. The hosted API is live at api.itsvej.com: Pea for decisions on <code>/v1/predict</code>, and Pea extraction on <code>/v1beta/extract</code> (Beta). Text only; image input is refused. Create a console account and wait for manual approval before using the API. Capacity is limited, with no uptime guarantee yet.</dd></div><div><dt>How should I use Pea’s probabilities?</dt><dd>Set thresholds using examples from your own workflow, and pair tool actions with independent policy checks. The published evaluation reports exact accuracy across 14,286 decisions at temperature 1. The hosted API uses temperature 1.334. A stated probability is not a guaranteed frequency.</dd></div></dl><p><a href="/models/pea/">Pea model card</a> · <a href="/models/pea/extraction/">Pea extraction</a> · <a href="/access/">Access and waitlists</a> · <a href="/licenses/">Licences</a></p></section>
-<section class="cta developers-cta" id="start">
-  <div><h2>Start building with Pea</h2><p>Create a console account and request access. Every account is approved by hand; while you wait, you can sign in and secure it with a passkey or authenticator app.</p><div class="actions"><a class="button" href="https://app.itsvej.com/sign-up">Request access</a><a class="button secondary" href="/use-cases/">See use cases</a></div><p class="cross-link">Looking for AI helpers for recurring work? <a href="/sprouts/">Explore Sprouts</a>.</p></div>
+<section class="section" id="questions"><div class="section-head"><div><h2>Questions</h2></div></div><dl class="faq"><div><dt>Which models can I use?</dt><dd>Pea (2B) is available for decisions in limited hosted early access, with Pea 1 weights by approved Hugging Face request. Pea extraction is live in hosted Beta at <code>/v1beta/extract</code> (extraction weights are private). Pepper is in development and Pumpkin is coming soon; both are tested privately with companies, and neither is publicly available.</dd></div><div><dt>What is Pea extraction?</dt><dd>Pea extraction is a hosted capability of Pea. It reads a document and extracts developer-defined fields by predicting exact Unicode evidence spans. It uses prefill only—no text generation and no autoregressive decoding. Each answer cites character offsets in your text, and typed values are parsed from that evidence. When a field is probably absent, its value is null.</dd></div><div><dt>What context size can I use?</dt><dd>Pea decisions and Pea Pod extraction support <strong>96K (98,304) tokens per row in realtime</strong> and <strong>2K (2,048) tokens per row in batch</strong>. Each complete row includes the state or document, instructions, and candidate or field. Over-limit rows are rejected, never truncated. See the <a href="/models/pea/">model limits</a>.</dd></div><div><dt>What does Pea return?</dt><dd>A probability for each outcome you define. Choice weighs named options, Noul assesses statements, and Score rates rubric levels. Your code decides what happens next.</dd></div><div><dt>Can I run Pea on my own hardware?</dt><dd>Yes. Download Pea 1 from https://huggingface.co/ItsVej/pea-1 after your access request is approved. The native loader also needs the private Vej source. Supported inference uses the native loader on your GPU; CPU execution is a slower fallback. The model card includes setup instructions and current limits.</dd></div><div><dt>Is there a hosted API?</dt><dd>Yes. The hosted API is live at api.itsvej.com: Pea for decisions on <code>/v1/predict</code>, and Pea extraction on <code>/v1beta/extract</code> (Beta). Text only; image input is refused. Create a console account and wait for manual approval before using the API. Capacity is limited, with no uptime guarantee yet.</dd></div><div><dt>How should I use Pea’s probabilities?</dt><dd>Set thresholds using examples from your own workflow, and pair tool actions with independent policy checks. The published evaluation reports exact accuracy across 14,286 decisions at temperature 1. The hosted API uses temperature 1.334. A stated probability is not a guaranteed frequency.</dd></div></dl><p><a href="/models/pea/">Pea model card</a> · <a href="/models/pea/extraction/">Pea extraction</a> · <a href="/access/">Access and waitlists</a> · <a href="/licenses/">Licences</a></p></section></div>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="section devend tint tight">
+  <div class="wrap">
+    <div class="row space">
+      <div>
+        <h3>How does Pea perform?</h3>
+        <p class="bodycopy">See the held-out decisions, test conditions and results by question type.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/evaluation/">
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#chart-no-axes-column"></use>
+          </svg>
+          Read the evaluation
+        </a>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
-      <footer class="site-footer">
-        <div class="footer-brand">
-          <a href="/" aria-label="Vej home"
-            ><picture
-              ><source
-                srcset="/assets/brand/logo-light.svg"
-                media="(prefers-color-scheme: dark)" /><img
-                src="/assets/brand/logo.svg"
-                alt="Vej"
-                width="76"
-                height="40" /></picture
-          ></a>
-          <span>Vej builds Sprouts, and the Pea, Pepper and Pumpkin models. · 2026</span>
-        </div>
-        <nav class="footer-columns" aria-label="Footer">
-          <div><p class="footer-title">Sprouts</p><a href="/sprouts/">Overview</a><a href="/sprouts/download/">Download</a><a href="/sprouts/#iphone">iPhone app</a><a href="/sprouts/pricing/">Pricing</a><a href="/support/">Support</a></div>
-          <div><p class="footer-title">Models</p><a href="/models/">All models</a><a href="/models/pea/">Pea</a><a href="/evaluation/pepper/">Pepper</a><a href="/evaluation/pumpkin/">Pumpkin</a></div>
-          <div><p class="footer-title">Developers</p><a href="/developers/">Pea API</a><a href="/use-cases/">Use cases</a><a href="/evaluation/">Evaluation</a><a href="/access/">Access and waitlists</a><a href="https://app.itsvej.com/">Sign in</a></div>
-          <div><p class="footer-title">Vej</p><a href="/journal/">Journal</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/aup/">Acceptable use</a><a href="/dpa/">Data processing</a><a href="/licenses/">Licences</a><a href="/imprint/">Imprint</a></div>
+    <footer>
+      <div class="wrap">
+        <nav aria-label="Footer" class="footgrid">
+          <div class="footbrand">
+            <a aria-label="Sprouts by Vej home" class="brand" href="/">
+              <svg aria-hidden="true" viewBox="82 82 346 346">
+                <path
+                  d="M104 244C116 232 138 244 160 276C186 316 220 334 264 332C312 330 352 306 382 270C398 250 412 256 406 280C382 356 320 402 246 402C162 402 102 352 96 276C94 258 98 250 104 244Z"
+                  fill="var(--brand-cradle, currentColor)"
+                ></path>
+                <path
+                  d="M240 296C230 288 228 260 236 224C252 150 306 104 382 90C392 88 398 95 394 106C378 156 364 206 322 248C288 282 254 300 240 296Z"
+                  fill="var(--brand-shoot, var(--accent, currentColor))"
+                ></path>
+              </svg>
+              Sprouts
+              <small>by Vej</small>
+            </a>
+            <p>
+              AI assistants for you
+              <br />
+              and your team.
+            </p>
+          </div>
+          <div class="footcol">
+            <b>Sprouts</b>
+            <button aria-controls="footer-0" aria-expanded="false" data-foot type="button">
+              Sprouts
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-0">
+              <a href="/sprouts/">How it works</a>
+              <a href="/sprouts/for-you/">For you</a>
+              <a href="/sprouts/teams/">For teams</a>
+              <a href="/sprouts/use-cases/">Use cases</a>
+              <a href="/sprouts/trust/">Trust &amp; control</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Get started</b>
+            <button aria-controls="footer-1" aria-expanded="false" data-foot type="button">
+              Get started
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-1">
+              <a href="/sprouts/download/">Downloads</a>
+              <a href="/sprouts/iphone/">iPhone companion</a>
+              <a href="/sprouts/pricing/">Pricing</a>
+              <a href="/sprouts/hosting/">Hosted computers</a>
+              <a href="/support/">Support</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Vej</b>
+            <button aria-controls="footer-2" aria-expanded="false" data-foot type="button">
+              Vej
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-2">
+              <a href="/journal/">Journal</a>
+              <a href="/contact/">Contact</a>
+              <a href="/brand/">Brand</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Developers</b>
+            <button aria-controls="footer-3" aria-expanded="false" data-foot type="button">
+              Developers
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-3">
+              <a href="/developers/">Pea API</a>
+              <a href="/models/pea/">Decisions</a>
+              <a href="/models/pea/extraction/">Extraction</a>
+              <a href="/models/">Models</a>
+              <a href="/access/">Access</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Legal</b>
+            <button aria-controls="footer-4" aria-expanded="false" data-foot type="button">
+              Legal
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-4">
+              <a href="/privacy/">Privacy</a>
+              <a href="/terms/">Terms</a>
+              <a href="/aup/">Acceptable use</a>
+              <a href="/dpa/">Data processing</a>
+              <a href="/licenses/">Licences</a>
+              <a href="/imprint/">Imprint</a>
+            </div>
+          </div>
         </nav>
-      </footer>
-    </div>
+        <div class="fine">
+          <span>© 2026 Vej</span>
+          <button aria-label="Switch to day" class="inline" data-mode type="button">
+            <span class="day">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#moon"></use>
+              </svg>
+            </span>
+            <span class="night">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#sun"></use>
+              </svg>
+            </span>
+            <span class="night">Switch to day</span>
+            <span class="day">Switch to night</span>
+          </button>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

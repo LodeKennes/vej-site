@@ -55,6 +55,12 @@
       "sha256": "286c01bd14b122d33ffcbd76590eda0e74e0970306e47f47b087dda7b614c92d"
     },
     {
+      "file": "VejSans-SemiBold.woff2",
+      "source": "ItsVej/Sprouts:packages/ui/src/fonts/VejSans-SemiBold.woff2",
+      "revision": "f5c564ae2dd2480783fe5b0fdd1b7190a101dc9a",
+      "sha256": "0ddf81e3ff218bdcdd9dfc302a1f61bd376cd6025729497a1f58b3720614685f"
+    },
+    {
       "file": "VejMono.woff2",
       "source": "IBMPlexMono.ttf",
       "commands": [
