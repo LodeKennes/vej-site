@@ -281,14 +281,16 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
   button.hidden = false;
   button.addEventListener("click", async () => {
     const text = document.getElementById(button.dataset.copy).textContent;
+    const label = button.closest(".try-prompt") ? "Request" : "Checksum";
+    const status = button.closest(".try-prompt")?.querySelector('[role="status"]') || document.getElementById("copy-status");
     try {
       await navigator.clipboard.writeText(text);
-      document.getElementById("copy-status").textContent = "Checksum copied.";
+      status.textContent = label + " copied.";
       button.textContent = "Copied";
       motion.pop(button);
     } catch {
-      document.getElementById("copy-status").textContent =
-        "Clipboard unavailable. Select and copy the checksum text.";
+      status.textContent =
+        `Clipboard unavailable. Select and copy the ${label.toLowerCase()} text.`;
     }
   });
 });
@@ -835,50 +837,176 @@ document.querySelectorAll(".evaluation-switcher details, .download-menu").forEac
   update();
 })();
 
-// Sprouts films: loop only while on screen and the tab is visible; reduced motion keeps the poster and native controls.
-(() => {
+// The recording stays on the page. A hidden switch panel can intersect the viewport, so also
+// observe the active example. Only a deliberate play can override a pause or an autoplay refusal.
+function setupRecordings() {
   const films = document.querySelectorAll("[data-film]");
-  if (!films.length) return;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!films.length || !("IntersectionObserver" in window)) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const saveData = navigator.connection?.saveData;
+  const time = (n) => Math.floor(n / 60) + ":" + String(Math.floor(n % 60)).padStart(2, "0");
   films.forEach((film) => {
     const video = film.querySelector("video");
+    const player = film.querySelector(".film-player");
+    const tools = film.querySelector(".film-tools");
     const toggle = film.querySelector(".film-toggle");
-    let chosen = false;
-    let visible = false;
-    const update = () => {
-      const motion = !reducedMotion.matches;
-      video.controls = !motion;
-      if (toggle) toggle.hidden = !motion;
-      film.classList.toggle("film-paused", chosen);
-      if (!motion) {
-        if (!visible || document.hidden) video.pause();
-        return;
-      }
-      if (!chosen && visible && !document.hidden) video.play().catch(() => {});
-      else video.pause();
+    const expand = film.querySelector(".film-expand");
+    const seek = film.querySelector('input[type="range"]');
+    const clock = film.querySelector(".film-time");
+    const chapters = [...(film.closest("[data-chapters]")?.querySelectorAll("[data-play-at]") || [])];
+    let currentChapter;
+    let resumeAt;
+    const markChapter = (seconds) => {
+      if (!chapters.length) return;
+      const next = chapters.filter((choice) => Number(choice.dataset.playAt) <= seconds).pop();
+      if (next === currentChapter) return;
+      currentChapter?.removeAttribute("aria-current");
+      next?.setAttribute("aria-current", "step");
+      currentChapter = next;
     };
-    toggle?.addEventListener("click", () => {
-      chosen = !chosen;
-      toggle.setAttribute("aria-pressed", String(chosen));
-      toggle.querySelector("span").textContent = chosen ? "Play the film" : "Pause the film";
-      update();
+    let visible = false;
+    let paused = false;
+    const active = () => visible && !document.hidden && !film.closest("[inert]");
+    const state = () => {
+      const stop = video.paused || video.ended;
+      toggle.setAttribute("aria-label", stop ? "Play film" : "Pause film");
+      film.classList.toggle("film-paused", stop);
+    };
+    const position = () => {
+      const duration = video.duration;
+      if (!Number.isFinite(duration) || !duration) return;
+      seek.disabled = false;
+      markChapter(video.currentTime);
+      seek.max = duration;
+      seek.value = video.currentTime;
+      seek.style.setProperty("--played", 100 * video.currentTime / duration + "%");
+      seek.setAttribute("aria-valuetext", time(video.currentTime) + " of " + time(duration));
+      clock.textContent = time(video.currentTime) + " / " + time(duration);
+    };
+    const play = () => video.play().catch((error) => {
+      // A quick change of chapter cancels an outstanding play without changing the reader's preference.
+      if (error.name !== "AbortError") paused = true;
+      if (error.name === "NotSupportedError") unavailable();
+      state();
     });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        visible = entries[entries.length - 1].isIntersecting;
-        update();
-      }, { threshold: 0.2 }).observe(film);
-    } else {
-      visible = true;
+    function update() {
+      if (!active()) video.pause();
+      else if (!video.controls && !reduced.matches && !saveData && !paused && video.paused) play();
     }
-    document.addEventListener("visibilitychange", update);
-    reducedMotion.addEventListener("change", () => {
-      if (reducedMotion.matches) video.pause();
+    function controls() {
+      video.loop = !reduced.matches && !saveData;
+      if (reduced.matches) video.pause();
+      state();
       update();
+    }
+    function fallback() {
+      video.controls = true;
+      tools.hidden = true;
+    }
+    function unavailable() {
+      fallback();
+      const message = film.querySelector(".film-error");
+      if (!message.hidden) return;
+      // The transcript is outside the fullscreen player.
+      if (document.fullscreenElement === player) document.exitFullscreen().catch(() => {
+        if (document.fullscreenElement === player) tools.hidden = false;
+      });
+      chapters.forEach((choice) => { choice.disabled = true; });
+      message.hidden = false;
+      motion.rise([message], { distance: 6, duration: 280 });
+    }
+    function togglePlayback() {
+      if (video.controls) return;
+      paused = !video.paused;
+      if (paused) video.pause();
+      else {
+        // The control can still be visible below a mostly scrolled-off screen.
+        if (!visible) video.scrollIntoView({ block: "center", behavior: reduced.matches ? "instant" : "smooth" });
+        play();
+      }
+    }
+    // Chapter buttons are also a readable timeline with native video and scripts disabled.
+    markChapter(0);
+    chapters.forEach((choice) => {
+      choice.disabled = false;
+      choice.addEventListener("click", () => {
+        const at = Number(choice.dataset.playAt);
+        paused = false;
+        motion.pop(choice);
+        resumeAt = video.paused && video.readyState ? at : undefined;
+        video.currentTime = at;
+        markChapter(at);
+        if (!visible || video.getBoundingClientRect().top < 0) {
+          video.scrollIntoView({ block: "center", behavior: reduced.matches ? "instant" : "smooth" });
+        }
+        play();
+      });
     });
-    update();
+    toggle.addEventListener("click", togglePlayback);
+    video.addEventListener("click", togglePlayback);
+    video.addEventListener("play", state);
+    video.addEventListener("error", unavailable);
+    video.addEventListener("pause", state);
+    video.addEventListener("loadedmetadata", () => {
+      expand.disabled = false;
+      position();
+    });
+    video.addEventListener("timeupdate", position);
+    // When resuming an off-screen film, WebKit can report a completed seek and then
+    // display the old position. Check the first frame once, unless the viewer moved on.
+    video.addEventListener("seeked", () => {
+      const at = resumeAt;
+      if (at === undefined) return;
+      requestAnimationFrame(() => {
+        if (resumeAt !== at || video.seeking) return;
+        resumeAt = undefined;
+        if (Math.abs(video.currentTime - at) > 1) video.currentTime = at;
+      });
+    });
+    seek.addEventListener("input", () => {
+      resumeAt = undefined;
+      video.currentTime = Number(seek.value);
+    });
+    if (document.fullscreenEnabled && player.requestFullscreen) {
+      expand.hidden = false;
+      expand.addEventListener("click", async () => {
+        try {
+          if (document.fullscreenElement === player) await document.exitFullscreen();
+          else await player.requestFullscreen();
+        } catch {
+          fallback();
+        }
+      });
+      document.addEventListener("fullscreenchange", () => {
+        expand.setAttribute("aria-label", document.fullscreenElement === player ? "Exit full screen" : "Full screen");
+      });
+    } else if (video.webkitEnterFullscreen) {
+      expand.hidden = false;
+      expand.disabled = !video.readyState;
+      expand.addEventListener("click", () => {
+        try {
+          video.webkitEnterFullscreen();
+        } catch {
+          fallback();
+        }
+      });
+    }
+    new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.3;
+      update();
+    }, { threshold: [0, 0.3] }).observe(video);
+    const panel = film.closest("[data-pane]");
+    if (panel) new MutationObserver(update).observe(panel, { attributes: true, attributeFilter: ["inert"] });
+    document.addEventListener("visibilitychange", update);
+    reduced.addEventListener?.("change", controls);
+    if (video.error) return unavailable();
+    video.controls = false;
+    tools.hidden = false;
+    controls();
   });
-})();
+}
+setupRecordings();
 
 // Sprouts feature tour: tabs over real app screens (arrow keys, Home and End). A selection card slides to the chosen
 // tab and the panels hand over in a short staged motion; reduced motion swaps them at once. Without this script every
@@ -1225,13 +1353,26 @@ document.querySelectorAll(".evaluation-switcher details, .download-menu").forEac
     const grid = cards[0].parentElement;
     let selected;
     let running = [];
-    choices(filters, (button, animate) => {
+    const linkedFilter = () => {
+      const current = byHash();
+      return current && filters.contains(current) && current.hasAttribute("data-tab") ? current : null;
+    };
+    const filterFromHash = () => linkedFilter() || filters.querySelector('[data-tab="all"]');
+    const selectFilter = choices(filters, (button, animate) => {
       const key = button.dataset.tab;
       if (selected === key) return;
       selected = key;
+      if (animate && (button.id || linkedFilter())) {
+        const hash = button.id ? "#" + button.id : "";
+        history.replaceState(history.state, "", location.pathname + location.search + hash);
+      }
       running.forEach((animation) => animation.cancel());
       const update = () => {
-        cards.forEach((card) => { card.hidden = key !== "all" && key !== card.dataset.group; });
+        cards.forEach((card) => {
+          if (key === "films") card.hidden = !card.hasAttribute("data-watch");
+          else if (key === "goals") card.hidden = !card.hasAttribute("data-goal");
+          else card.hidden = key !== "all" && !card.dataset.group.split(" ").includes(key);
+        });
       };
       if (!animate || !motion.on()) return update();
       const exit = motion.drift([grid]);
@@ -1242,7 +1383,8 @@ document.querySelectorAll(".evaluation-switcher details, .download-menu").forEac
         update();
         running = motion.rise(cards.filter((card) => !card.hidden), {step:50});
       });
-    });
+    }, filterFromHash());
+    window.addEventListener("hashchange", () => selectFilter(filterFromHash(), false));
   }
 
   const topics = document.querySelector("[data-topics]");

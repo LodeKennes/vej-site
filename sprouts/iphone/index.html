@@ -16,7 +16,7 @@
       })();
     </script>
     <title>Sprouts for iPhone · Sprouts by Vej</title>
-    <meta name="description" content="Link the Sprouts companion to a running computer to read replies, receive notifications and answer requests away from your desk." />
+    <meta name="description" content="A gift in time for Mum’s 70th, a subscription your studio already pays for and a missing Paris train. Watch three Sprouts stories on iPhone." />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f5e9" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#002e2e" />
     <link rel="canonical" href="https://itsvej.com/sprouts/iphone/" />
@@ -24,7 +24,7 @@
     <meta property="og:site_name" content="Vej" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content="Sprouts for iPhone · Sprouts by Vej" />
-    <meta property="og:description" content="Link the Sprouts companion to a running computer to read replies, receive notifications and answer requests away from your desk." />
+    <meta property="og:description" content="A gift in time for Mum’s 70th, a subscription your studio already pays for and a missing Paris train. Watch three Sprouts stories on iPhone." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://itsvej.com/sprouts/iphone/" />
     <meta property="og:image" content="https://itsvej.com/assets/brand/sprouts/social-card.png" />
@@ -33,7 +33,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Sprouts for iPhone · Sprouts by Vej" />
-    <meta name="twitter:description" content="Link the Sprouts companion to a running computer to read replies, receive notifications and answer requests away from your desk." />
+    <meta name="twitter:description" content="A gift in time for Mum’s 70th, a subscription your studio already pays for and a missing Paris train. Watch three Sprouts stories on iPhone." />
     <meta name="twitter:image" content="https://itsvej.com/assets/brand/sprouts/social-card.png" />
     <meta name="twitter:image:alt" content="Sprouts characters in the garden" />
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
@@ -45,10 +45,10 @@
         @view-transition { navigation: auto; }
       }
     </style>
-    <link rel="stylesheet" href="/styles.css?v=791b671f37f5" />
-    <script src="/app.js?v=0b5388efe481" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=01fe47021a97" />
+    <script src="/app.js?v=4de46fc8a80e" defer></script>
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "WebPage", "name": "Sprouts for iPhone · Sprouts by Vej", "url": "https://itsvej.com/sprouts/iphone/", "description": "Link the Sprouts companion to a running computer to read replies, receive notifications and answer requests away from your desk.", "publisher": {"@type": "Organization", "name": "Vej", "url": "https://itsvej.com"}}
+      {"@context": "https://schema.org", "@type": "WebPage", "name": "Sprouts for iPhone · Sprouts by Vej", "url": "https://itsvej.com/sprouts/iphone/", "description": "A gift in time for Mum’s 70th, a subscription your studio already pays for and a missing Paris train. Watch three Sprouts stories on iPhone.", "publisher": {"@type": "Organization", "name": "Vej", "url": "https://itsvej.com"}}
     </script>
   </head>
   <body class="site">
@@ -176,10 +176,9 @@
           </svg>
           Sprouts for iPhone
         </div>
-        <h1>On your way out? Take the chat.</h1>
+        <h1>See who’s asking.</h1>
         <p class="lede">
-          Your Sprouts keep working on a computer. Read a reply, get a notification or answer a request from
-          your iPhone.
+          Basil has two replacements for Mum’s cancelled gift. Radish spotted a plan the studio already pays for. Choose a name to follow the notification through to the receipt.
         </p>
         <div class="actions">
           <a class="btn" data-ios-link href="/contact/#sprouts-iphone">
@@ -192,93 +191,213 @@
         </div>
         <p class="helper">Free companion · Requires a linked, running computer.</p>
       </div>
-      <div><figure class="sprouts-film film-iphone" data-film>
-  <video
-    aria-describedby="film-iphone-text"
-    controls
-    height="1500"
-    loop
-    muted
-    playsinline
-    poster="/assets/brand/sprouts/sprouts-iphone-poster.webp"
-    preload="none"
-    width="1200"
-  >
-    <source src="/assets/brand/sprouts/sprouts-iphone.mp4" type="video/mp4" />
-  </video>
-  <button aria-pressed="false" class="film-toggle" hidden type="button">
-    <svg aria-hidden="true" data-icon="pause" fill="currentColor" height="14" viewBox="0 0 24 24" width="14">
-      <path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"></path></svg
-    ><svg aria-hidden="true" data-icon="play" fill="currentColor" height="14" viewBox="0 0 24 24" width="14">
-      <path d="M8 5.5v13l11-6.5z"></path>
-    </svg>
-    <span>Pause the film</span>
-  </button>
+      <div class="senders" data-switch>
+  <div class="tabs" aria-label="Notification recordings" role="group">
+    <button type="button" aria-pressed="true" data-tab="basil">
+      <svg aria-hidden="true" class="bot-avatar"><use href="/assets/brand/sprouts/icons.svg#bot-basil"></use></svg>
+      Basil
+    </button>
+    <button type="button" aria-pressed="false" data-tab="radish">
+      <svg aria-hidden="true" class="bot-avatar"><use href="/assets/brand/sprouts/icons.svg#bot-radish-violet"></use></svg>
+      Radish
+    </button>
+  </div>
+  <div data-pane="basil" id="watch-basil"><figure class="sprouts-film film-phone" data-film="iphone">
+  <div class="film-player">
+    <video
+      aria-label="A replacement in time for Mum’s 70th"
+      aria-describedby="film-iphone-text"
+      controls
+      height="1500"
+      muted
+      playsinline
+      poster="/assets/brand/sprouts/sprouts-iphone-poster.webp"
+      preload="none"
+      src="/assets/brand/sprouts/sprouts-iphone.mp4"
+      width="960"
+    >
+      <a href="/assets/brand/sprouts/sprouts-iphone.mp4">Watch A replacement in time for Mum’s 70th</a>
+    </video>
+    <div class="film-tools" role="group" aria-label="A replacement in time for Mum’s 70th" hidden>
+      <button class="film-toggle" aria-label="Play film" type="button">
+        <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+          <path data-icon="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"></path>
+          <path data-icon="play" d="M6 3.5v17l14-8.5z"></path>
+        </svg>
+      </button>
+      <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in film" disabled />
+      <span class="film-time" aria-hidden="true">0:00</span>
+      <button class="film-expand" aria-label="Full screen" type="button" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linejoin="round" stroke-linecap="round">
+          <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
   <figcaption>
-    The lock screen is iOS; the rest is recorded in the Sprouts iPhone app, with sample data.
+    <p class="film-error" role="status" hidden>This film couldn’t load. You can read the transcript below.</p>
+    <details>
+      <summary>
+        <span>iPhone app · Sample notification, shop and order</span>
+        <span class="film-read">Transcript</span>
+      </summary>
+      <p id="film-iphone-text">Basil’s notification says Mum’s gift fell through. The shop refunded €45 and her birthday is on Sunday. Basil found two prints that can reach Antwerp in time. Tulips costs €32 and arrives Friday. Lemons costs €38 and arrives Thursday. Maya taps Lemons, then sends her choice. Basil shows the total with free gift wrap. Maya taps Place order and confirms separately. Paper Finch confirms order PF-126 for Thursday delivery.</p>
+    </details>
   </figcaption>
-  <p class="sr-only" id="film-iphone-text">
-    At 8:00 the lock screen shows two notifications from Carrot: the morning digest is ready, and an approval
-    is requested. Then a recording of the Sprouts iPhone app with sample data: the chat shows the digest and
-    the request “Carrot wants to post the review on pull request #142”. You tap Allow, Carrot works, then
-    confirms the review was posted. Back in Your sprouts, Broccoli is running a command and Radish needs your
-    input.
-  </p>
+</figure></div>
+  <div data-pane="radish" id="watch-radish"><figure class="sprouts-film film-phone" data-film="trial">
+  <div class="film-player">
+    <video
+      aria-label="The subscription your studio already pays for"
+      aria-describedby="film-trial-text"
+      controls
+      height="1500"
+      muted
+      playsinline
+      poster="/assets/brand/sprouts/sprouts-trial-poster.webp"
+      preload="none"
+      src="/assets/brand/sprouts/sprouts-trial.mp4"
+      width="960"
+    >
+      <a href="/assets/brand/sprouts/sprouts-trial.mp4">Watch The subscription your studio already pays for</a>
+    </video>
+    <div class="film-tools" role="group" aria-label="The subscription your studio already pays for" hidden>
+      <button class="film-toggle" aria-label="Play film" type="button">
+        <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+          <path data-icon="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"></path>
+          <path data-icon="play" d="M6 3.5v17l14-8.5z"></path>
+        </svg>
+      </button>
+      <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in film" disabled />
+      <span class="film-time" aria-hidden="true">0:00</span>
+      <button class="film-expand" aria-label="Full screen" type="button" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linejoin="round" stroke-linecap="round">
+          <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <figcaption>
+    <p class="film-error" role="status" hidden>This film couldn’t load. You can read the transcript below.</p>
+    <details>
+      <summary>
+        <span>iPhone app · Sample notification, receipts and cancellation</span>
+        <span class="film-read">Transcript</span>
+      </summary>
+      <p id="film-trial-text">Radish’s notification flags a duplicate Caption Desk subscription. Two emails show Maya’s studio seat is active, but her personal plan will still renew for €12 on 2 January. Radish asks whether to cancel just the personal plan. Maya chooses Cancel it. Radish explains what will stay active and waits. Maya checks the account and taps Allow. Radish confirms the cancellation, CD-2048. There will be no €12 charge. Her studio seat stays active.</p>
+    </details>
+  </figcaption>
+</figure></div>
+</div>
+    </div>
+  </div>
+</section>
+<section class="section tone" id="connections">
+  <div class="wrap">
+    <div class="split feature-film phone-story" id="watch-calendar">
+      <div>
+        <div class="ey">The Paris weekend</div>
+        <h2>One train. Two meeting times.</h2>
+        <p class="lede">Maya’s 17:13 ticket is in Gmail. It’s missing from Calendar. Then Sprout spots a second problem. Alina and the group are planning to meet at different times.</p>
+        <p class="bodycopy" id="watch-messages">17:00 leaves just 13 minutes. Maya checks the message proposing 16:40 and taps Send message.</p>
+        <div class="actions">
+          <a class="link" href="/sprouts/use-cases/paris/">Follow the trip to Paris
+            <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#arrow-right"></use></svg>
+          </a>
+        </div>
+        <p class="helper">Maya chose which chats to share. iMessage requires a linked Mac. WhatsApp links as a device.</p>
+      </div>
+      <div><figure class="sprouts-film film-phone" data-film="calendar">
+  <div class="film-player">
+    <video
+      aria-label="One missing train and two meeting times"
+      aria-describedby="film-calendar-text"
+      controls
+      height="1500"
+      muted
+      playsinline
+      poster="/assets/brand/sprouts/sprouts-calendar-poster.webp"
+      preload="none"
+      src="/assets/brand/sprouts/sprouts-calendar.mp4"
+      width="960"
+    >
+      <a href="/assets/brand/sprouts/sprouts-calendar.mp4">Watch One missing train and two meeting times</a>
+    </video>
+    <div class="film-tools" role="group" aria-label="One missing train and two meeting times" hidden>
+      <button class="film-toggle" aria-label="Play film" type="button">
+        <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+          <path data-icon="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"></path>
+          <path data-icon="play" d="M6 3.5v17l14-8.5z"></path>
+        </svg>
+      </button>
+      <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in film" disabled />
+      <span class="film-time" aria-hidden="true">0:00</span>
+      <button class="film-expand" aria-label="Full screen" type="button" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linejoin="round" stroke-linecap="round">
+          <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <figcaption>
+    <p class="film-error" role="status" hidden>This film couldn’t load. You can read the transcript below.</p>
+    <details>
+      <summary>
+        <span>iPhone app · Sample ticket, agenda and chats</span>
+        <span class="film-read">Transcript</span>
+      </summary>
+      <p id="film-calendar-text">Sprout spots a 17:13 train from Bruxelles-Midi to Paris in Gmail. The journey is missing from Maya’s calendar. She opens the dashed event, taps Add to calendar and saves it in the iPhone calendar editor. While Sprouts waits for the calendar, Maya taps Mark as added. The train appears in her agenda. Then Sprout spots a mismatch. Alina suggested 16:40 in iMessage. The Paris weekend group on WhatsApp has 17:00, just 13 minutes before departure. Maya checks the proposed meeting by the clock at 16:40 and taps Send message. Sprout confirms it went to Paris weekend.</p>
+    </details>
+  </figcaption>
 </figure></div>
     </div>
   </div>
 </section>
-<section class="section tone">
+<section class="section" id="watch-health">
   <div class="wrap">
-    <div class="split unequal">
+    <div class="split">
       <div>
-        <div class="ey">While you’re away</div>
-        <h2>A change before you leave.</h2>
-        <p class="lede">
-          The first check of the week flags a meeting on Friday afternoon. Open Radish’s update and see when
-          your calendar is clear.
-        </p>
+        <div class="ey">Apple Health</div>
+        <h2>A new longest ride.</h2>
+        <p class="lede">Maya wants to ride 100 km in one go. Basil asks how far she rode each Sunday. If she wants to talk about her workouts too, she can share the Apple Health summaries she chooses.</p>
         <div class="actions">
-          <a class="link" href="/sprouts/use-cases/fridays/">
-            See the calendar check
-            <svg aria-hidden="true" class="icon">
-              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
-            </svg>
+          <a class="link" href="/sprouts/use-cases/cycling/">Follow the rides through Flanders
+            <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#arrow-right"></use></svg>
           </a>
         </div>
+        <p class="helper">Apple Health summaries are optional and only available to eligible personal Sprouts.</p>
       </div>
-      <div>
-        <aside class="paper phonealert">
-          <div class="row dochead">
-            <div class="row by">
-              <svg aria-hidden="true" class="bot-avatar">
-                <use href="/assets/brand/sprouts/icons.svg#bot-radish"></use>
-              </svg>
-              <div class="author">
-                <b>Radish</b>
-                <small>Personal · Linked calendar</small>
-              </div>
-            </div>
-            <span class="sample">Example</span>
-          </div>
-          <div class="calmain">
-            <div class="micro">
-              <svg aria-hidden="true" class="icon">
-                <use href="/assets/brand/sprouts/icons.svg#bell"></use>
-              </svg>
-              Monday · 7:30 am
-            </div>
-            <h3>One meeting on Friday afternoon</h3>
-            <p class="innertext">Design review starts at 2 pm. You have a free half hour at 9 am.</p>
-          </div>
-          <div class="micro">
-            <svg aria-hidden="true" class="icon">
-              <use href="/assets/brand/sprouts/icons.svg#calendar-days"></use>
-            </svg>
-            Read-only · No events changed
-          </div>
-        </aside>
+      <aside class="paper">
+  <div class="row dochead">
+    <div class="row by">
+      <svg aria-hidden="true" class="bot-avatar">
+        <use href="/assets/brand/sprouts/icons.svg#bot-basil"></use>
+      </svg>
+      <div class="author">
+        <b>Basil</b>
+        <small>Personal · Sunday at 19:00</small>
       </div>
+    </div>
+    <span class="sample">Example</span>
+  </div>
+  <div class="calmain">
+    <h3>You passed 100 km.</h3>
+    <div class="facts">
+      <div class="fact">
+        <div class="sourceid">87 km</div>
+        <p>Your longest ride last week.</p>
+      </div>
+      <div class="fact">
+        <div class="sourceid">102 km</div>
+        <p>Today’s ride through Flanders. A new best, 2 km past your goal.</p>
+      </div>
+    </div>
+  </div>
+  <p class="caption">Distances reported by Maya · Weekly check-in</p>
+</aside>
     </div>
   </div>
 </section>
@@ -304,11 +423,12 @@
         </svg>
         <h3>Link your iPhone</h3>
         <p>Request access to the companion and use the same Vej account you use on the computer.</p>
+        <a class="link" href="/sprouts/use-cases/fridays/#checks">Follow a goal across two calendars</a>
       </div>
       <div>
         <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#bell"></use></svg>
         <h3>Choose notifications</h3>
-        <p>Allow alerts if you want to hear when a Sprout replies or needs your decision.</p>
+        <p>Choose whether Sprouts can send you alerts on your iPhone. <a href="/sprouts/use-cases/subscriptions/#home">Try a monthly subscription check.</a></p>
       </div>
     </div>
   </div>

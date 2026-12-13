@@ -45,8 +45,8 @@
         @view-transition { navigation: auto; }
       }
     </style>
-    <link rel="stylesheet" href="/styles.css?v=791b671f37f5" />
-    <script src="/app.js?v=0b5388efe481" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=01fe47021a97" />
+    <script src="/app.js?v=4de46fc8a80e" defer></script>
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@type": "WebPage", "name": "How Sprouts works · Sprouts by Vej", "url": "https://itsvej.com/sprouts/", "description": "Follow a first request from a note to a repeatable routine. Explore the desktop app, see what a Sprout remembers and decide which actions to allow.", "publisher": {"@type": "Organization", "name": "Vej", "url": "https://itsvej.com"}, "about": {"@type": "SoftwareApplication", "name": "Sprouts", "applicationCategory": "ProductivityApplication", "operatingSystem": "macOS, Windows, Linux, iOS", "url": "https://itsvej.com/sprouts/", "downloadUrl": "https://itsvej.com/sprouts/download/"}}
     </script>
@@ -361,8 +361,7 @@
         <div class="ey">Choose a home</div>
         <h2>Your Sprouts live on a computer.</h2>
         <p class="lede">
-          Each has a name, a conversation and its own memory. Start with one, choose the AI it uses and
-          connect only what it needs.
+          Show Carrot how to update a deal in your browser. Ask Basil to keep checking for a better electricity rate. Run your Sprouts on your computer or one we host in Amsterdam.
         </p>
         <div class="actions">
           <a class="link" href="/sprouts/pricing/">
@@ -373,37 +372,116 @@
           </a>
         </div>
       </div>
-      <div><figure class="sprouts-film film-mac" data-film>
-  <video
-    aria-describedby="film-mac-text"
-    controls
-    height="1200"
-    loop
-    muted
-    playsinline
-    poster="/assets/brand/sprouts/sprouts-mac-poster.webp"
-    preload="none"
-    width="1920"
-  >
-    <source src="/assets/brand/sprouts/sprouts-mac.mp4" type="video/mp4" />
-  </video>
-  <button aria-pressed="false" class="film-toggle" hidden type="button">
-    <svg aria-hidden="true" data-icon="pause" fill="currentColor" height="14" viewBox="0 0 24 24" width="14">
-      <path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"></path></svg
-    ><svg aria-hidden="true" data-icon="play" fill="currentColor" height="14" viewBox="0 0 24 24" width="14">
-      <path d="M8 5.5v13l11-6.5z"></path>
-    </svg>
-    <span>Pause the film</span>
-  </button>
-  <figcaption>Recorded in the Sprouts Mac app, with sample data.</figcaption>
-  <p class="sr-only" id="film-mac-text">
-    A recording of the Sprouts Mac app with sample data. In the garden, Carrot strolls while Broccoli runs a
-    command and Radish waits for input. You open Carrot and ask for a short digest of your GitHub repository
-    every weekday at 8. Carrot thinks, lists the open pull requests and reads the new issues, then writes the
-    first digest. It asks to add the rhythm “Morning digest”. You allow it, and Carrot confirms the next
-    digest arrives tomorrow at 8:00.
-  </p>
-</figure></div>
+      <div><div class="screenings" data-switch>
+  <div class="tabs" aria-label="Desktop recordings" role="group">
+    <button aria-pressed="true" data-tab="teach" type="button">Two booked pilots</button>
+    <button aria-pressed="false" data-tab="power" type="button">A better rate</button>
+  </div>
+  <div data-pane="teach" id="watch-teach">
+    <figure class="sprouts-film film-desktop" data-film="mac">
+  <div class="film-player">
+    <video
+      aria-label="Two yeses in Outlook, two deals still in Discovery"
+      aria-describedby="film-mac-text"
+      controls
+      height="1200"
+      muted
+      playsinline
+      poster="/assets/brand/sprouts/sprouts-mac-poster.webp"
+      preload="none"
+      src="/assets/brand/sprouts/sprouts-mac.mp4"
+      width="1920"
+    >
+      <a href="/assets/brand/sprouts/sprouts-mac.mp4">Watch Two yeses in Outlook, two deals still in Discovery</a>
+    </video>
+    <div class="film-tools" role="group" aria-label="Two yeses in Outlook, two deals still in Discovery" hidden>
+      <button class="film-toggle" aria-label="Play film" type="button">
+        <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+          <path data-icon="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"></path>
+          <path data-icon="play" d="M6 3.5v17l14-8.5z"></path>
+        </svg>
+      </button>
+      <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in film" disabled />
+      <span class="film-time" aria-hidden="true">0:00</span>
+      <button class="film-expand" aria-label="Full screen" type="button" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linejoin="round" stroke-linecap="round">
+          <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <figcaption>
+    <p class="film-error" role="status" hidden>This film couldn’t load. You can read the transcript below.</p>
+    <details>
+      <summary>
+        <span>Desktop app · Sample CRM and mail</span>
+        <span class="film-read">Transcript</span>
+      </summary>
+      <p id="film-mac-text">Carrot finds two pilot bookings in Outlook. Both deals still say Discovery in Orchard. Maya shows Carrot once in the browser. She opens Oak Studio, chooses Deal stage, selects Pilot booked and saves. Carrot learns the four steps and asks to change only the stage for North &amp; Sea. Maya approves. Carrot repeats the steps on the second deal. Both appear under Pilot booked, worth €20,500 together.</p>
+    </details>
+  </figcaption>
+</figure>
+    <a class="film-link" href="/sprouts/use-cases/crm/">
+      Teach Carrot a browser task
+      <svg aria-hidden="true" class="icon">
+        <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+      </svg>
+    </a>
+  </div>
+  <div data-pane="power" id="watch-power">
+    <figure class="sprouts-film film-desktop" data-film="power">
+  <div class="film-player">
+    <video
+      aria-label="The electricity supplier who came down €92"
+      aria-describedby="film-power-text"
+      controls
+      height="1200"
+      muted
+      playsinline
+      poster="/assets/brand/sprouts/sprouts-power-poster.webp"
+      preload="none"
+      src="/assets/brand/sprouts/sprouts-power.mp4"
+      width="1920"
+    >
+      <a href="/assets/brand/sprouts/sprouts-power.mp4">Watch The electricity supplier who came down €92</a>
+    </video>
+    <div class="film-tools" role="group" aria-label="The electricity supplier who came down €92" hidden>
+      <button class="film-toggle" aria-label="Play film" type="button">
+        <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+          <path data-icon="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"></path>
+          <path data-icon="play" d="M6 3.5v17l14-8.5z"></path>
+        </svg>
+      </button>
+      <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in film" disabled />
+      <span class="film-time" aria-hidden="true">0:00</span>
+      <button class="film-expand" aria-label="Full screen" type="button" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linejoin="round" stroke-linecap="round">
+          <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <figcaption>
+    <p class="film-error" role="status" hidden>This film couldn’t load. You can read the transcript below.</p>
+    <details>
+      <summary>
+        <span>Desktop app · Sample offers and mail · Time compressed</span>
+        <span class="film-read">Transcript</span>
+      </summary>
+      <p id="film-power-text">Linde’s renewal quote rose from €842 to €904 for the same 2,600 kWh. Maya approves Basil’s email asking Linde to beat €842. On Monday 23 November, Basil finds offers of €819 and €831. A week later, Linde offers €812, down €92 from its renewal quote. All three offers cover 12 months and include VAT and fees. Maya chooses to review the offer. She reads and separately approves the acceptance email. Linde confirms the rate from 1 March, reference LE-2084. Basil stops the Monday checks.</p>
+    </details>
+  </figcaption>
+</figure>
+    <a class="film-link" href="/sprouts/use-cases/electricity/">
+      Follow the negotiation
+      <svg aria-hidden="true" class="icon">
+        <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+      </svg>
+    </a>
+  </div>
+</div></div>
     </div>
   </div>
 </section>
@@ -424,11 +502,12 @@
     <div class="thirds">
       <div id="models-and-status">
         <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#repeat-2"></use></svg>
-        <h3>Set a rhythm</h3>
+        <h3>Give it a goal</h3>
         <p>
-          A rhythm is a scheduled job. Edit the time, pause it or remove it. After downtime it catches up
-          once.
+          Say what you want to keep on top of. Choose what Sprout can check and how often.
+          Open Goals to see the last result, change the schedule or pause it.
         </p>
+        <a class="link" href="/sprouts/use-cases/fridays/#checks">Watch the reply</a>
       </div>
       <div id="in-charge">
         <svg aria-hidden="true" class="icon">
@@ -481,7 +560,7 @@
           </div>
           <div class="calmain">
             <h3>Morning digest</h3>
-            <p class="caption">Orchard / Notes · Tuesday at 8 am</p>
+            <p class="caption">Orchard / Notes · Tuesday at 08:00</p>
             <div class="digest-list">
               <div class="note">
                 <svg aria-hidden="true" class="icon">
@@ -505,7 +584,7 @@
           </div>
           <div aria-live="polite" data-fx="digest">
             <div data-state="ask">
-              <p class="innertext">Make this a weekday routine at 8 am?</p>
+              <p class="innertext">Make this a weekday routine at 08:00?</p>
               <div class="actions">
                 <button class="btn small" data-act="yes" type="button">
                   <svg aria-hidden="true" class="icon">
@@ -523,7 +602,7 @@
                 </svg>
                 <div>
                   <b>Routine added</b>
-                  Next check on Wednesday at 8 am.
+                  Next check on Wednesday at 08:00.
                 </div>
               </div>
               <button class="btn small outline" data-act="ask" type="button">
@@ -627,7 +706,7 @@
       <figure class="tour-shot"><img src="/assets/brand/sprouts/features/usage.webp" alt="The Usage settings: Codex at 0% left with its limit reached, Claude at 56% left and Fable at 100% left." style="--w: 978px" width="978" height="747" loading="lazy" decoding="async" /></figure>
     </article>
     <article class="tour-panel" id="tour-catalog" role="tabpanel" aria-labelledby="tour-tab-catalog">
-      <div class="tour-copy"><h3>Skills and connections</h3><p>Teach your sprouts new skills and connect apps such as Excalidraw for sketches or Exa for web research, for every sprout or just one. Mail and calendar are coming. Everything in the catalog is reviewed; anything you add yourself is marked Unreviewed.</p></div>
+      <div class="tour-copy"><h3>Skills and connections</h3><p>Choose who can use Gmail, Outlook or Google Calendar. Check each app’s permissions and decide when it should ask. <a class="inline-link" href="/sprouts/use-cases/email/">See email setup</a></p></div>
       <figure class="tour-shot"><img src="/assets/brand/sprouts/features/catalog.webp" alt="The Skills and connections catalog: a search field, your connections, an unreviewed Meeting notes skill, and GitHub and Weather under Other apps." style="--w: 979px" width="979" height="809" loading="lazy" decoding="async" /></figure>
     </article>
     </div>
@@ -705,7 +784,7 @@
   <div class="wrap">
     <div class="tail">
       <div>
-        <span class="garden-character" data-facing="right"><svg aria-hidden="true" class="garden-rig" data-motion="tend" focusable="false" viewBox="0 0 120 130"><ellipse class="rig-shadow" cx="60" cy="124.5" rx="31" ry="4.5"></ellipse><g class="rig-root"><g class="rig-far" transform="translate(68 90)"><g class="rig-thigh"><line stroke="#245c3a" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#245c3a" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#245c3a"></path></g></g></g></g></g></g><g class="rig-near" transform="translate(53 90)"><g class="rig-thigh"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#245c3a"></path></g></g></g></g></g></g><g class="rig-torso"><g class="rig-far" transform="translate(93 70)"><g class="rig-shoulder"><line stroke="#245c3a" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#245c3a" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#245c3a" r="5.2"></circle><g transform="translate(0 11)"><g class="rig-can"><path d="M-5 3Q0-6 5 3" fill="none" stroke="#50807c" stroke-width="2.4"></path><path d="M4 9L20 4.5l2.5 2.5L4 16z" fill="#648f8b"></path><path d="M-8 3H8L6.5 17h-13z" fill="#79aaa6"></path><path d="M18.5 2.5l6.5 6.5" stroke="#50807c" stroke-linecap="round" stroke-width="3"></path><g fill="#83d5ec"><circle class="rig-drop" cx="24" cy="9" r="1.7"></circle><circle class="rig-drop" cx="26" cy="7" r="1.5"></circle><circle class="rig-drop" cx="27" cy="11" r="1.4"></circle></g></g></g></g></g></g></g><clipPath id="sprout-115392"><path d="M60 36C84 34 98 52 98 72C98 94 80 106 60 106C40 106 22 94 22 72C22 52 36 34 60 36Z"></path></clipPath><g fill="#b23a26"><path d="M60 36C84 34 98 52 98 72C98 94 80 106 60 106C40 106 22 94 22 72C22 52 36 34 60 36Z"></path></g><g clip-path="url(#sprout-115392)"><g fill="#d4472f" transform="translate(5 -4)"><path d="M60 36C84 34 98 52 98 72C98 94 80 106 60 106C40 106 22 94 22 72C22 52 36 34 60 36Z"></path></g></g><path d="M31 62C33 52 39 46 47 43" fill="none" stroke="#e8846f" stroke-linecap="round" stroke-width="4.5"></path><g class="rig-top" style="transform-origin:60px 38px"><path d="M60 33C52 29 42 29 33 35C42 40 50 42 56 42C50 46 46 52 44 59C52 55 58 48 60 42C62 48 68 55 76 59C74 52 70 46 64 42C70 42 78 40 87 35C78 29 68 29 60 33Z" fill="#3e7d52"></path><path d="M58 36C56 28 57 22 60 15C65 22 65 29 62 36Z" fill="#245c3a"></path></g><ellipse cx="52" cy="80" fill="#a93423" opacity=".55" rx="4.6" ry="2.8"></ellipse><ellipse cx="80" cy="80" fill="#a93423" opacity=".55" rx="4.6" ry="2.8"></ellipse><g class="rig-eyes" style="transform-origin:66px 72px"><g><circle class="rig-white" cx="58" cy="72" fill="none" r="5.6"></circle><ellipse cx="58" cy="72" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="59.1" cy="70.4" fill="#fff" r="1.2"></circle></g><g><circle class="rig-white" cx="74" cy="72" fill="none" r="5.6"></circle><ellipse cx="74" cy="72" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="75.1" cy="70.4" fill="#fff" r="1.2"></circle></g></g><path class="rig-shut" d="M54 72q4 3.6 8 0M70 72q4 3.6 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><path class="rig-mouth" d="M62 80q4 4 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><g class="rig-near" transform="translate(29 72)"><g class="rig-shoulder"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#3e7d52" r="5.2"></circle></g></g></g></g></g></g><g class="rig-sleep"><text x="92" y="30">z</text><text x="103" y="20">z</text></g></svg>
+        <span class="garden-character" data-facing="right"><svg aria-hidden="true" class="garden-rig" data-motion="tend" focusable="false" viewBox="0 0 120 130"><ellipse class="rig-shadow" cx="60" cy="124.5" rx="31" ry="4.5"></ellipse><g class="rig-root"><g class="rig-far" transform="translate(68 90)"><g class="rig-thigh"><line stroke="#245c3a" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#245c3a" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#245c3a"></path></g></g></g></g></g></g><g class="rig-near" transform="translate(53 90)"><g class="rig-thigh"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#245c3a"></path></g></g></g></g></g></g><g class="rig-torso"><g class="rig-far" transform="translate(93 70)"><g class="rig-shoulder"><line stroke="#245c3a" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#245c3a" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#245c3a" r="5.2"></circle><g transform="translate(0 11)"><g class="rig-can"><path d="M-5 3Q0-6 5 3" fill="none" stroke="#50807c" stroke-width="2.4"></path><path d="M4 9L20 4.5l2.5 2.5L4 16z" fill="#648f8b"></path><path d="M-8 3H8L6.5 17h-13z" fill="#79aaa6"></path><path d="M18.5 2.5l6.5 6.5" stroke="#50807c" stroke-linecap="round" stroke-width="3"></path><g fill="#83d5ec"><circle class="rig-drop" cx="24" cy="9" r="1.7"></circle><circle class="rig-drop" cx="26" cy="7" r="1.5"></circle><circle class="rig-drop" cx="27" cy="11" r="1.4"></circle></g></g></g></g></g></g></g><clipPath id="sprout-119572"><path d="M60 36C84 34 98 52 98 72C98 94 80 106 60 106C40 106 22 94 22 72C22 52 36 34 60 36Z"></path></clipPath><g fill="#b23a26"><path d="M60 36C84 34 98 52 98 72C98 94 80 106 60 106C40 106 22 94 22 72C22 52 36 34 60 36Z"></path></g><g clip-path="url(#sprout-119572)"><g fill="#d4472f" transform="translate(5 -4)"><path d="M60 36C84 34 98 52 98 72C98 94 80 106 60 106C40 106 22 94 22 72C22 52 36 34 60 36Z"></path></g></g><path d="M31 62C33 52 39 46 47 43" fill="none" stroke="#e8846f" stroke-linecap="round" stroke-width="4.5"></path><g class="rig-top" style="transform-origin:60px 38px"><path d="M60 33C52 29 42 29 33 35C42 40 50 42 56 42C50 46 46 52 44 59C52 55 58 48 60 42C62 48 68 55 76 59C74 52 70 46 64 42C70 42 78 40 87 35C78 29 68 29 60 33Z" fill="#3e7d52"></path><path d="M58 36C56 28 57 22 60 15C65 22 65 29 62 36Z" fill="#245c3a"></path></g><ellipse cx="52" cy="80" fill="#a93423" opacity=".55" rx="4.6" ry="2.8"></ellipse><ellipse cx="80" cy="80" fill="#a93423" opacity=".55" rx="4.6" ry="2.8"></ellipse><g class="rig-eyes" style="transform-origin:66px 72px"><g><circle class="rig-white" cx="58" cy="72" fill="none" r="5.6"></circle><ellipse cx="58" cy="72" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="59.1" cy="70.4" fill="#fff" r="1.2"></circle></g><g><circle class="rig-white" cx="74" cy="72" fill="none" r="5.6"></circle><ellipse cx="74" cy="72" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="75.1" cy="70.4" fill="#fff" r="1.2"></circle></g></g><path class="rig-shut" d="M54 72q4 3.6 8 0M70 72q4 3.6 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><path class="rig-mouth" d="M62 80q4 4 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><g class="rig-near" transform="translate(29 72)"><g class="rig-shoulder"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#3e7d52" r="5.2"></circle></g></g></g></g></g></g><g class="rig-sleep"><text x="92" y="30">z</text><text x="103" y="20">z</text></g></svg>
 </span>
         <h2>What needs doing again?</h2>
         <p>Find a routine for home or work.</p>

@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Choose the palette before first paint. Only an explicit choice is remembered.
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("vej-theme");
+        } catch {}
+        const system = matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
+        document.documentElement.dataset.theme = saved === "day" || saved === "night" ? saved : system;
+      })();
+    </script>
+    <title>Your first 100 km ride · Sprouts by Vej</title>
+    <meta name="description" content="Basil follows Maya’s progress towards her first 100 km ride. See her weekly check-in and what she can share separately from Apple Health on iPhone." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f5e9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#002e2e" />
+    <link rel="canonical" href="https://itsvej.com/sprouts/use-cases/cycling/" />
+    <link rel="alternate" type="application/atom+xml" title="Vej Journal" href="/journal/feed.xml" />
+    <meta property="og:site_name" content="Vej" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content="Your first 100 km ride · Sprouts by Vej" />
+    <meta property="og:description" content="Basil follows Maya’s progress towards her first 100 km ride. See her weekly check-in and what she can share separately from Apple Health on iPhone." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://itsvej.com/sprouts/use-cases/cycling/" />
+    <meta property="og:image" content="https://itsvej.com/assets/brand/sprouts/social-card.png" />
+    <meta property="og:image:alt" content="Sprouts characters in the garden" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Your first 100 km ride · Sprouts by Vej" />
+    <meta name="twitter:description" content="Basil follows Maya’s progress towards her first 100 km ride. See her weekly check-in and what she can share separately from Apple Health on iPhone." />
+    <meta name="twitter:image" content="https://itsvej.com/assets/brand/sprouts/social-card.png" />
+    <meta name="twitter:image:alt" content="Sprouts characters in the garden" />
+    <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/brand/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/brand/fonts/VejSans.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Opt in before first paint, even if the shared stylesheet is still loading. -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
+    <link rel="stylesheet" href="/styles.css?v=01fe47021a97" />
+    <script src="/app.js?v=4de46fc8a80e" defer></script>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "WebPage", "name": "Your first 100 km ride · Sprouts by Vej", "url": "https://itsvej.com/sprouts/use-cases/cycling/", "description": "Basil follows Maya’s progress towards her first 100 km ride. See her weekly check-in and what she can share separately from Apple Health on iPhone.", "publisher": {"@type": "Organization", "name": "Vej", "url": "https://itsvej.com"}}
+    </script>
+  </head>
+  <body class="site">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <div class="bar">
+        <a aria-label="Sprouts by Vej home" class="brand" href="/">
+          <svg aria-hidden="true" viewBox="82 82 346 346">
+            <path
+              d="M104 244C116 232 138 244 160 276C186 316 220 334 264 332C312 330 352 306 382 270C398 250 412 256 406 280C382 356 320 402 246 402C162 402 102 352 96 276C94 258 98 250 104 244Z"
+              fill="var(--brand-cradle, currentColor)"
+            ></path>
+            <path
+              d="M240 296C230 288 228 260 236 224C252 150 306 104 382 90C392 88 398 95 394 106C378 156 364 206 322 248C288 282 254 300 240 296Z"
+              fill="var(--brand-shoot, var(--accent, currentColor))"
+            ></path>
+          </svg>
+          Sprouts
+          <small>by Vej</small>
+        </a>
+        <nav aria-label="Main" class="links">
+          <a href="/sprouts/">How it works</a>
+          <a class="personal-link" href="/sprouts/for-you/">For you</a>
+          <a href="/sprouts/teams/">For teams</a>
+          <a href="/sprouts/use-cases/" aria-current="location">Use cases</a>
+          <a href="/sprouts/pricing/">Pricing</a>
+          <a class="extra" href="/sprouts/download/">Downloads</a>
+        </nav>
+        <div class="nav-chunk">
+          <a class="inline signin" href="https://app.itsvej.com/">
+            Sign in
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-up-right"></use>
+            </svg>
+          </a>
+          <button aria-label="Switch to day" class="mode" data-mode type="button">
+            <span class="night">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#sun"></use>
+              </svg>
+            </span>
+            <span class="day">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#moon"></use>
+              </svg>
+            </span>
+          </button>
+          <button
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="Menu"
+            class="menu"
+            data-menu
+            type="button"
+          >
+            <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#menu"></use></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Menu" class="sheet" hidden id="site-menu">
+        <a href="/sprouts/">
+          How it works
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/for-you/">
+          For you
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/teams/">
+          For teams
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/use-cases/" aria-current="location">
+          Use cases
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/pricing/">
+          Pricing
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/download/">
+          Downloads
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/sprouts/trust/">
+          Trust &amp; control
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="/support/">
+          Support
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+        <a href="https://app.itsvej.com/">
+          Sign in
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+<section class="section hero casehero">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <a class="inline crumb" href="/sprouts/use-cases/">
+          <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#arrow-left"></use></svg>
+          All use cases
+        </a>
+        <div class="ey">Personal · Ghent</div>
+        <h1>An extra 15 km this Sunday.</h1>
+        <p class="lede">Maya’s longest ride was 87 km. Basil checks in on Sunday and gets a new number. She’s made it past 100 km in one go.</p>
+        <div class="actions">
+          <a class="btn" href="/sprouts/iphone/">Get Sprouts for iPhone</a>
+          <a class="link" href="#health">
+            Choose Apple Health data
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+        </div>
+        <p class="helper">Maya reports the distance herself. A number goal keeps this Sprout private.</p>
+      </div>
+      <aside class="paper">
+  <div class="row dochead">
+    <div class="row by">
+      <svg aria-hidden="true" class="bot-avatar">
+        <use href="/assets/brand/sprouts/icons.svg#bot-basil"></use>
+      </svg>
+      <div class="author">
+        <b>Basil</b>
+        <small>Personal · Sunday at 19:00</small>
+      </div>
+    </div>
+    <span class="sample">Example</span>
+  </div>
+  <div class="calmain">
+    <h3>You passed 100 km.</h3>
+    <div class="facts">
+      <div class="fact">
+        <div class="sourceid">87 km</div>
+        <p>Your longest ride last week.</p>
+      </div>
+      <div class="fact">
+        <div class="sourceid">102 km</div>
+        <p>Today’s ride through Flanders. A new best, 2 km past your goal.</p>
+      </div>
+    </div>
+  </div>
+  <p class="caption">Distances reported by Maya · Weekly check-in</p>
+</aside>
+    </div>
+  </div>
+</section>
+<section class="section tone" id="lesson">
+  <div class="wrap">
+    <div class="split top unequal">
+      <div>
+        <div class="ey">A goal you can measure</div>
+        <h2>Keep the next step small.</h2>
+        <div class="try-prompt">
+          <blockquote id="request">I want to ride 100 km in one go. Ask me for my longest ride every Sunday at 19:00.</blockquote>
+          <button type="button" class="link" data-copy="request" hidden>Copy request</button>
+          <span class="sr-only" id="copy-status" role="status"></span>
+        </div>
+      </div>
+      <div>
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <div>
+              <b>Follow one number.</b>
+              <p>Maya asks Basil to track her longest ride in kilometres. She checks the privacy choice before saving the goal.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <div>
+              <b>Keep the check-in going.</b>
+              <p>Every Sunday at 19:00 in Brussels, Basil asks how far she rode. Maya can see when it will check again.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <div>
+              <b>Recognise the milestone.</b>
+              <p>Basil compares this Sunday’s 102 km with last week’s 87 km. That’s 15 km further, and 2 km past her target.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="health">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="ey">Optional · Apple Health</div>
+        <h2>Let Basil see your rides.</h2>
+        <p class="lede">On iPhone, Maya chooses Activity and Workouts. Sleep and Heart stay off. She can see which AI provider Basil uses before she agrees.</p>
+        <p class="bodycopy">Only eligible personal Sprouts can read the summaries you choose. Apple Health access is separate from the distance you log for a goal. Maya can check the latest sync or stop sharing.</p>
+        <div class="actions">
+          <a class="link" href="/sprouts/iphone/">
+            Explore the iPhone app
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <aside class="paper">
+        <div class="row dochead">
+          <div class="row by">
+            <svg aria-hidden="true" class="bot-avatar">
+              <use href="/assets/brand/sprouts/icons.svg#bot-basil"></use>
+            </svg>
+            <div class="author">
+              <b>Basil</b>
+              <small>Personal · Apple Health</small>
+            </div>
+          </div>
+          <span class="sample">Example</span>
+        </div>
+        <div class="calmain">
+          <h3>What Maya chose to share.</h3>
+          <div class="facts">
+            <div class="fact">
+              <div class="sourceid">On</div>
+              <p>Activity and Workouts summaries.</p>
+            </div>
+            <div class="fact">
+              <div class="sourceid">Off</div>
+              <p>Sleep and Heart summaries stay private.</p>
+            </div>
+          </div>
+        </div>
+        <p class="caption">Maya can stop sharing with Basil at any time.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="section ending">
+  <div class="wrap">
+    <div class="tail">
+      <div>
+        <span class="garden-character" data-facing="right"><svg class="garden-rig" data-motion="walk" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><ellipse class="rig-shadow" cx="60" cy="124.5" rx="31" ry="4.5"></ellipse><g class="rig-root"><g class="rig-far" transform="translate(68 90)"><g class="rig-thigh"><line y2="15" stroke="#245c3a" stroke-width="9" stroke-linecap="round"></line><g transform="translate(0 15)"><g class="rig-shin"><line y2="15" stroke="#245c3a" stroke-width="9" stroke-linecap="round"></line><g transform="translate(0 15)"><g class="rig-foot"><path fill="#245c3a" d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z"></path></g></g></g></g></g></g><g class="rig-near" transform="translate(53 90)"><g class="rig-thigh"><line y2="15" stroke="#57946a" stroke-width="9" stroke-linecap="round"></line><g transform="translate(0 15)"><g class="rig-shin"><line y2="15" stroke="#57946a" stroke-width="9" stroke-linecap="round"></line><g transform="translate(0 15)"><g class="rig-foot"><path fill="#245c3a" d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z"></path></g></g></g></g></g></g><g class="rig-torso"><g class="rig-far" transform="translate(90 72)"><g class="rig-shoulder"><line y2="11" stroke="#245c3a" stroke-width="7" stroke-linecap="round"></line><g transform="translate(0 11)"><g class="rig-elbow"><line y2="9" stroke="#245c3a" stroke-width="7" stroke-linecap="round"></line><circle cy="11" r="5.2" fill="#245c3a"></circle><g transform="translate(0 11)"><g class="rig-can"><path d="M-5 3Q0-6 5 3" fill="none" stroke="#50807c" stroke-width="2.4"></path><path d="M4 9L20 4.5l2.5 2.5L4 16z" fill="#648f8b"></path><path d="M-8 3H8L6.5 17h-13z" fill="#79aaa6"></path><path d="M18.5 2.5l6.5 6.5" stroke="#50807c" stroke-width="3" stroke-linecap="round"></path><g fill="#83d5ec"><circle class="rig-drop" cx="24" cy="9" r="1.7"></circle><circle class="rig-drop" cx="26" cy="7" r="1.5"></circle><circle class="rig-drop" cx="27" cy="11" r="1.4"></circle></g></g></g></g></g></g></g><clipPath id="sprout-5446"><path d="M60 28C72 18 88 26 88 40C100 46 100 62 92 70C98 82 90 96 78 98C74 108 46 108 42 98C30 96 22 82 28 70C20 62 20 46 32 40C32 26 48 18 60 28Z"></path></clipPath><g fill="#245c3a"><path d="M60 28C72 18 88 26 88 40C100 46 100 62 92 70C98 82 90 96 78 98C74 108 46 108 42 98C30 96 22 82 28 70C20 62 20 46 32 40C32 26 48 18 60 28Z"></path></g><g clip-path="url(#sprout-5446)"><g fill="#3e7d52" transform="translate(5 -4)"><path d="M60 28C72 18 88 26 88 40C100 46 100 62 92 70C98 82 90 96 78 98C74 108 46 108 42 98C30 96 22 82 28 70C20 62 20 46 32 40C32 26 48 18 60 28Z"></path></g></g><path d="M60 106C60 96 60 88 60 78" fill="none" stroke-linecap="round" stroke="#f3ecdc" stroke-width="5"></path><path d="M60 92C53 90 47 86 43 81M60 92C67 90 73 86 77 81" fill="none" stroke-linecap="round" stroke="#9dbe8e" stroke-width="2.4"></path><g class="rig-top" style="transform-origin:60px 30px"><path d="M50 30C46 18 54 9 60 3C66 9 74 18 70 30C63 26 57 26 50 30Z" fill="#9dbe8e"></path></g><ellipse cx="51" cy="66" rx="4.6" ry="2.8" fill="#245c3a" opacity=".55"></ellipse><ellipse cx="79" cy="66" rx="4.6" ry="2.8" fill="#245c3a" opacity=".55"></ellipse><g class="rig-eyes" style="transform-origin:65px 58px"><g><circle class="rig-white" cx="57" cy="58" r="5.6" fill="#f3ecdc"></circle><ellipse cx="57" cy="58" rx="3.4" ry="4.3" fill="#2b2a22"></ellipse><circle cx="58.1" cy="56.4" r="1.2" fill="#fff"></circle></g><g><circle class="rig-white" cx="73" cy="58" r="5.6" fill="#f3ecdc"></circle><ellipse cx="73" cy="58" rx="3.4" ry="4.3" fill="#2b2a22"></ellipse><circle cx="74.1" cy="56.4" r="1.2" fill="#fff"></circle></g></g><path class="rig-shut" d="M53 58q4 3.6 8 0M69 58q4 3.6 8 0" fill="none" stroke-linecap="round" stroke="#f3ecdc" stroke-width="2.3"></path><path class="rig-mouth" d="M61 66q4 4 8 0" fill="none" stroke-linecap="round" stroke="#f3ecdc" stroke-width="2.3"></path><g class="rig-near" transform="translate(32 74)"><g class="rig-shoulder"><line y2="11" stroke="#57946a" stroke-width="7" stroke-linecap="round"></line><g transform="translate(0 11)"><g class="rig-elbow"><line y2="9" stroke="#57946a" stroke-width="7" stroke-linecap="round"></line><circle cy="11" r="5.2" fill="#57946a"></circle></g></g></g></g></g></g><g class="rig-sleep"><text x="92" y="30">z</text><text x="103" y="20">z</text></g></svg>
+</span>
+        <div class="ey">Another example</div>
+        <h2>Choose a gift within budget.</h2>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/sprouts/use-cases/gift/">
+            See how it works
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+        <a class="link" href="/sprouts/use-cases/">All use cases</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+    <footer>
+      <div class="wrap">
+        <nav aria-label="Footer" class="footgrid">
+          <div class="footbrand">
+            <a aria-label="Sprouts by Vej home" class="brand" href="/">
+              <svg aria-hidden="true" viewBox="82 82 346 346">
+                <path
+                  d="M104 244C116 232 138 244 160 276C186 316 220 334 264 332C312 330 352 306 382 270C398 250 412 256 406 280C382 356 320 402 246 402C162 402 102 352 96 276C94 258 98 250 104 244Z"
+                  fill="var(--brand-cradle, currentColor)"
+                ></path>
+                <path
+                  d="M240 296C230 288 228 260 236 224C252 150 306 104 382 90C392 88 398 95 394 106C378 156 364 206 322 248C288 282 254 300 240 296Z"
+                  fill="var(--brand-shoot, var(--accent, currentColor))"
+                ></path>
+              </svg>
+              Sprouts
+              <small>by Vej</small>
+            </a>
+            <p>
+              AI assistants for you
+              <br />
+              and your team.
+            </p>
+          </div>
+          <div class="footcol">
+            <b>Sprouts</b>
+            <button aria-controls="footer-0" aria-expanded="false" data-foot type="button">
+              Sprouts
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-0">
+              <a href="/sprouts/">How it works</a>
+              <a href="/sprouts/for-you/">For you</a>
+              <a href="/sprouts/teams/">For teams</a>
+              <a href="/sprouts/use-cases/">Use cases</a>
+              <a href="/sprouts/trust/">Trust &amp; control</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Get started</b>
+            <button aria-controls="footer-1" aria-expanded="false" data-foot type="button">
+              Get started
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-1">
+              <a href="/sprouts/download/">Downloads</a>
+              <a href="/sprouts/iphone/">iPhone companion</a>
+              <a href="/sprouts/pricing/">Pricing</a>
+              <a href="/sprouts/hosting/">Hosted computers</a>
+              <a href="/support/">Support</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Vej</b>
+            <button aria-controls="footer-2" aria-expanded="false" data-foot type="button">
+              Vej
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-2">
+              <a href="/journal/">Journal</a>
+              <a href="/contact/">Contact</a>
+              <a href="/brand/">Brand</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Developers</b>
+            <button aria-controls="footer-3" aria-expanded="false" data-foot type="button">
+              Developers
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-3">
+              <a href="/developers/">Pea API</a>
+              <a href="/models/pea/">Decisions</a>
+              <a href="/models/pea/extraction/">Extraction</a>
+              <a href="/models/">Models</a>
+              <a href="/access/">Access</a>
+            </div>
+          </div>
+          <div class="footcol">
+            <b>Legal</b>
+            <button aria-controls="footer-4" aria-expanded="false" data-foot type="button">
+              Legal
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <div class="footlinks" id="footer-4">
+              <a href="/privacy/">Privacy</a>
+              <a href="/terms/">Terms</a>
+              <a href="/aup/">Acceptable use</a>
+              <a href="/dpa/">Data processing</a>
+              <a href="/licenses/">Licences</a>
+              <a href="/imprint/">Imprint</a>
+            </div>
+          </div>
+        </nav>
+        <div class="fine">
+          <span>© 2026 Vej</span>
+          <button aria-label="Switch to day" class="inline" data-mode type="button">
+            <span class="day">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#moon"></use>
+              </svg>
+            </span>
+            <span class="night">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/brand/sprouts/icons.svg#sun"></use>
+              </svg>
+            </span>
+            <span class="night">Switch to day</span>
+            <span class="day">Switch to night</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

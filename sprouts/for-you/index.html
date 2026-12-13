@@ -45,8 +45,8 @@
         @view-transition { navigation: auto; }
       }
     </style>
-    <link rel="stylesheet" href="/styles.css?v=791b671f37f5" />
-    <script src="/app.js?v=0b5388efe481" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=01fe47021a97" />
+    <script src="/app.js?v=4de46fc8a80e" defer></script>
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@type": "WebPage", "name": "Your personal AI assistant · Sprouts by Vej", "url": "https://itsvej.com/sprouts/for-you/", "description": "Check a busy calendar, keep a moving checklist or build a writing habit with your own personal Sprout.", "publisher": {"@type": "Organization", "name": "Vej", "url": "https://itsvej.com"}}
     </script>
@@ -178,7 +178,7 @@
         </div>
         <h1>Keep a little Friday for yourself.</h1>
         <p class="lede">
-          Tell Radish you like Friday afternoons clear. On a supported computer, Radish checks your linked
+          Tell your Sprout you’d like Friday afternoons clear. On a supported computer, it checks your linked
           calendars and suggests another time.
         </p>
         <div class="actions">
@@ -220,20 +220,20 @@
           <svg aria-hidden="true" class="icon">
             <use href="/assets/brand/sprouts/icons.svg#sunrise"></use>
           </svg>
-          Monday · 7:30 am
+          Tuesday · 08:00
         </div>
         <h2>A heads-up before Friday.</h2>
         <p class="lede">
-          Your design review landed at 2 pm. Radish found a free half hour that morning. You decide whether to
-          move the meeting.
+          Five mornings go by quietly. On the sixth, Sprout spots a new review at 15:30 and
+          finds a free half hour at 10:00.
         </p>
         <div class="note">
           <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#eye"></use></svg>
-          <div>This example reads your linked calendars. It leaves every event where it is.</div>
+          <div>The check only reads your calendars. You decide whether to send a new time.</div>
         </div>
         <div class="actions">
           <a class="link" href="/sprouts/use-cases/fridays/">
-            See the calendar routine
+            See how Maya keeps Friday free
             <svg aria-hidden="true" class="icon">
               <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
             </svg>
@@ -244,10 +244,10 @@
   <div class="row dochead">
     <div class="row by">
       <svg aria-hidden="true" class="bot-avatar">
-        <use href="/assets/brand/sprouts/icons.svg#bot-radish"></use>
+        <use href="/assets/brand/sprouts/icons.svg#bot-sprout"></use>
       </svg>
       <div class="author">
-        <b>Radish</b>
+        <b>Sprout</b>
         <small>Personal · Linked calendar</small>
       </div>
     </div>
@@ -258,17 +258,17 @@
     <p class="caption">You have one afternoon meeting.</p>
     <div class="calstrip">
       <div>
-        <time>09:00</time>
+        <time>10:00</time>
         <div class="opening">
           <b>Open on your calendar</b>
           <p>30 minutes</p>
         </div>
       </div>
       <div>
-        <time>14:00</time>
+        <time>15:30</time>
         <div class="clash">
-          <b>Design review</b>
-          <p>14:00–14:30</p>
+          <b>Oak Studio review</b>
+          <p>15:30–16:00</p>
         </div>
       </div>
     </div>
@@ -281,9 +281,9 @@
             <svg aria-hidden="true" class="icon">
               <use href="/assets/brand/sprouts/icons.svg#repeat-2"></use>
             </svg>
-            Every weekday at 7:30 am
+            Every weekday at 08:00
           </div>
-          <p class="caption">Next check · Tuesday at 7:30 am</p>
+          <p class="caption">Next check · Wednesday at 08:00</p>
         </div>
         <button class="btn small outline" data-act="off" type="button">
           <svg aria-hidden="true" class="icon"><use href="/assets/brand/sprouts/icons.svg#pause"></use></svg>
@@ -313,12 +313,65 @@
     </div>
   </div>
 </section>
-<section class="section">
+<section class="section" id="memory">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="ey">Your preferences</div>
+        <h2>Why did you pick 10:00?</h2>
+        <p class="lede">Maya used to prefer morning calls. When she asks about the time Sprout picked for Tuesday, it shows her the preference behind the suggestion.</p>
+        <p class="bodycopy">Try changing it to afternoons. You can undo the edit. Nothing moves on Maya’s calendar.</p>
+        <div class="actions">
+          <a class="link" href="/sprouts/iphone/">
+            Explore Sprouts on iPhone
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <aside class="paper">
+        <div class="row dochead">
+          <div class="row by">
+            <svg aria-hidden="true" class="bot-avatar">
+              <use href="/assets/brand/sprouts/icons.svg#bot-sprout"></use>
+            </svg>
+            <div class="author">
+              <b>Sprout</b>
+              <small>Personal · Memory</small>
+            </div>
+          </div>
+          <span class="sample">Example</span>
+        </div>
+        <div data-fx="preference" aria-live="polite">
+          <div data-state="morning">
+            <div class="calmain">
+              <h3>Tuesday at 10:00?</h3>
+              <p class="caption">You told me you’d rather take calls in the morning. I used that preference to pick a time.</p>
+              <p class="speech">“I prefer morning calls.”</p>
+            </div>
+            <button class="btn small" type="button" data-act="afternoon">Change to afternoons</button>
+          </div>
+          <div data-state="afternoon">
+            <div class="calmain">
+              <h3>How about 15:30 instead?</h3>
+              <p class="caption">I’ll suggest afternoon calls from now on. Your calendar hasn’t changed.</p>
+              <p class="speech">“I prefer afternoon calls.”</p>
+            </div>
+            <button class="btn small outline" type="button" data-act="morning">Undo the change</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="section tone">
   <div class="wrap">
     <div class="row space">
       <div>
         <div class="ey">More ways to start</div>
         <h2>What’s on your mind?</h2>
+        <a class="link" href="/sprouts/use-cases/#goals">Explore ongoing goals</a>
       </div>
       <a class="link" href="/sprouts/use-cases/">
         All use cases
@@ -328,42 +381,114 @@
       </a>
     </div>
     <div class="tri">
-      <a class="mini" href="/sprouts/use-cases/move/">
+      <a class="mini" href="/sprouts/use-cases/gift/">
         <div class="mini-top">
-          <span class="garden-character" data-facing="right"><svg aria-hidden="true" class="garden-rig" data-motion="walk" focusable="false" viewBox="0 0 120 130"><ellipse class="rig-shadow" cx="60" cy="124.5" rx="31" ry="4.5"></ellipse><g class="rig-root"><g class="rig-far" transform="translate(68 90)"><g class="rig-thigh"><line stroke="#245c3a" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#245c3a" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#245c3a"></path></g></g></g></g></g></g><g class="rig-near" transform="translate(53 90)"><g class="rig-thigh"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#245c3a"></path></g></g></g></g></g></g><g class="rig-torso"><g class="rig-far" transform="translate(93 70)"><g class="rig-shoulder"><line stroke="#245c3a" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#245c3a" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#245c3a" r="5.2"></circle><g transform="translate(0 11)"><g class="rig-can"><path d="M-5 3Q0-6 5 3" fill="none" stroke="#50807c" stroke-width="2.4"></path><path d="M4 9L20 4.5l2.5 2.5L4 16z" fill="#648f8b"></path><path d="M-8 3H8L6.5 17h-13z" fill="#79aaa6"></path><path d="M18.5 2.5l6.5 6.5" stroke="#50807c" stroke-linecap="round" stroke-width="3"></path><g fill="#83d5ec"><circle class="rig-drop" cx="24" cy="9" r="1.7"></circle><circle class="rig-drop" cx="26" cy="7" r="1.5"></circle><circle class="rig-drop" cx="27" cy="11" r="1.4"></circle></g></g></g></g></g></g></g><clipPath id="sprout-5391"><path d="M60 36C84 34 98 52 98 72C98 94 80 106 60 106C40 106 22 94 22 72C22 52 36 34 60 36Z"></path></clipPath><g fill="#b23a26"><path d="M60 36C84 34 98 52 98 72C98 94 80 106 60 106C40 106 22 94 22 72C22 52 36 34 60 36Z"></path></g><g clip-path="url(#sprout-5391)"><g fill="#d4472f" transform="translate(5 -4)"><path d="M60 36C84 34 98 52 98 72C98 94 80 106 60 106C40 106 22 94 22 72C22 52 36 34 60 36Z"></path></g></g><path d="M31 62C33 52 39 46 47 43" fill="none" stroke="#e8846f" stroke-linecap="round" stroke-width="4.5"></path><g class="rig-top" style="transform-origin:60px 38px"><path d="M60 33C52 29 42 29 33 35C42 40 50 42 56 42C50 46 46 52 44 59C52 55 58 48 60 42C62 48 68 55 76 59C74 52 70 46 64 42C70 42 78 40 87 35C78 29 68 29 60 33Z" fill="#3e7d52"></path><path d="M58 36C56 28 57 22 60 15C65 22 65 29 62 36Z" fill="#245c3a"></path></g><ellipse cx="52" cy="80" fill="#a93423" opacity=".55" rx="4.6" ry="2.8"></ellipse><ellipse cx="80" cy="80" fill="#a93423" opacity=".55" rx="4.6" ry="2.8"></ellipse><g class="rig-eyes" style="transform-origin:66px 72px"><g><circle class="rig-white" cx="58" cy="72" fill="none" r="5.6"></circle><ellipse cx="58" cy="72" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="59.1" cy="70.4" fill="#fff" r="1.2"></circle></g><g><circle class="rig-white" cx="74" cy="72" fill="none" r="5.6"></circle><ellipse cx="74" cy="72" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="75.1" cy="70.4" fill="#fff" r="1.2"></circle></g></g><path class="rig-shut" d="M54 72q4 3.6 8 0M70 72q4 3.6 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><path class="rig-mouth" d="M62 80q4 4 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><g class="rig-near" transform="translate(29 72)"><g class="rig-shoulder"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#3e7d52" r="5.2"></circle></g></g></g></g></g></g><g class="rig-sleep"><text x="92" y="30">z</text><text x="103" y="20">z</text></g></svg>
+          <span class="garden-character" data-facing="right"><svg class="garden-rig" data-motion="walk" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><ellipse class="rig-shadow" cx="60" cy="124.5" rx="31" ry="4.5"></ellipse><g class="rig-root"><g class="rig-far" transform="translate(68 90)"><g class="rig-thigh"><line y2="15" stroke="#245c3a" stroke-width="9" stroke-linecap="round"></line><g transform="translate(0 15)"><g class="rig-shin"><line y2="15" stroke="#245c3a" stroke-width="9" stroke-linecap="round"></line><g transform="translate(0 15)"><g class="rig-foot"><path fill="#245c3a" d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z"></path></g></g></g></g></g></g><g class="rig-near" transform="translate(53 90)"><g class="rig-thigh"><line y2="15" stroke="#57946a" stroke-width="9" stroke-linecap="round"></line><g transform="translate(0 15)"><g class="rig-shin"><line y2="15" stroke="#57946a" stroke-width="9" stroke-linecap="round"></line><g transform="translate(0 15)"><g class="rig-foot"><path fill="#245c3a" d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z"></path></g></g></g></g></g></g><g class="rig-torso"><g class="rig-far" transform="translate(90 72)"><g class="rig-shoulder"><line y2="11" stroke="#245c3a" stroke-width="7" stroke-linecap="round"></line><g transform="translate(0 11)"><g class="rig-elbow"><line y2="9" stroke="#245c3a" stroke-width="7" stroke-linecap="round"></line><circle cy="11" r="5.2" fill="#245c3a"></circle><g transform="translate(0 11)"><g class="rig-can"><path d="M-5 3Q0-6 5 3" fill="none" stroke="#50807c" stroke-width="2.4"></path><path d="M4 9L20 4.5l2.5 2.5L4 16z" fill="#648f8b"></path><path d="M-8 3H8L6.5 17h-13z" fill="#79aaa6"></path><path d="M18.5 2.5l6.5 6.5" stroke="#50807c" stroke-width="3" stroke-linecap="round"></path><g fill="#83d5ec"><circle class="rig-drop" cx="24" cy="9" r="1.7"></circle><circle class="rig-drop" cx="26" cy="7" r="1.5"></circle><circle class="rig-drop" cx="27" cy="11" r="1.4"></circle></g></g></g></g></g></g></g><clipPath id="sprout-7704"><path d="M60 28C72 18 88 26 88 40C100 46 100 62 92 70C98 82 90 96 78 98C74 108 46 108 42 98C30 96 22 82 28 70C20 62 20 46 32 40C32 26 48 18 60 28Z"></path></clipPath><g fill="#245c3a"><path d="M60 28C72 18 88 26 88 40C100 46 100 62 92 70C98 82 90 96 78 98C74 108 46 108 42 98C30 96 22 82 28 70C20 62 20 46 32 40C32 26 48 18 60 28Z"></path></g><g clip-path="url(#sprout-7704)"><g fill="#3e7d52" transform="translate(5 -4)"><path d="M60 28C72 18 88 26 88 40C100 46 100 62 92 70C98 82 90 96 78 98C74 108 46 108 42 98C30 96 22 82 28 70C20 62 20 46 32 40C32 26 48 18 60 28Z"></path></g></g><path d="M60 106C60 96 60 88 60 78" fill="none" stroke-linecap="round" stroke="#f3ecdc" stroke-width="5"></path><path d="M60 92C53 90 47 86 43 81M60 92C67 90 73 86 77 81" fill="none" stroke-linecap="round" stroke="#9dbe8e" stroke-width="2.4"></path><g class="rig-top" style="transform-origin:60px 30px"><path d="M50 30C46 18 54 9 60 3C66 9 74 18 70 30C63 26 57 26 50 30Z" fill="#9dbe8e"></path></g><ellipse cx="51" cy="66" rx="4.6" ry="2.8" fill="#245c3a" opacity=".55"></ellipse><ellipse cx="79" cy="66" rx="4.6" ry="2.8" fill="#245c3a" opacity=".55"></ellipse><g class="rig-eyes" style="transform-origin:65px 58px"><g><circle class="rig-white" cx="57" cy="58" r="5.6" fill="#f3ecdc"></circle><ellipse cx="57" cy="58" rx="3.4" ry="4.3" fill="#2b2a22"></ellipse><circle cx="58.1" cy="56.4" r="1.2" fill="#fff"></circle></g><g><circle class="rig-white" cx="73" cy="58" r="5.6" fill="#f3ecdc"></circle><ellipse cx="73" cy="58" rx="3.4" ry="4.3" fill="#2b2a22"></ellipse><circle cx="74.1" cy="56.4" r="1.2" fill="#fff"></circle></g></g><path class="rig-shut" d="M53 58q4 3.6 8 0M69 58q4 3.6 8 0" fill="none" stroke-linecap="round" stroke="#f3ecdc" stroke-width="2.3"></path><path class="rig-mouth" d="M61 66q4 4 8 0" fill="none" stroke-linecap="round" stroke="#f3ecdc" stroke-width="2.3"></path><g class="rig-near" transform="translate(32 74)"><g class="rig-shoulder"><line y2="11" stroke="#57946a" stroke-width="7" stroke-linecap="round"></line><g transform="translate(0 11)"><g class="rig-elbow"><line y2="9" stroke="#57946a" stroke-width="7" stroke-linecap="round"></line><circle cy="11" r="5.2" fill="#57946a"></circle></g></g></g></g></g></g><g class="rig-sleep"><text x="92" y="30">z</text><text x="103" y="20">z</text></g></svg>
 </span>
           <svg aria-hidden="true" class="icon">
             <use href="/assets/brand/sprouts/icons.svg#arrow-up-right"></use>
           </svg>
         </div>
-        <div class="ey">Monday evening</div>
-        <h3>The last box</h3>
-        <p>Check a move-out list and draft a note about the keys.</p>
+        <div class="ey">Antwerp</div>
+        <h3>A gift in time for Sunday</h3>
+        <p>The shop cancelled. Pick a replacement for Mum’s 70th under €45.</p>
       </a>
-      <a class="mini" href="/sprouts/use-cases/writing/">
+      <a class="mini" href="/sprouts/use-cases/cycling/">
         <div class="mini-top">
-          <span class="garden-character" data-facing="right"><svg aria-hidden="true" class="garden-rig" data-motion="tend" focusable="false" viewBox="0 0 120 130"><ellipse class="rig-shadow" cx="60" cy="124.5" rx="31" ry="4.5"></ellipse><g class="rig-root"><g class="rig-far" transform="translate(68 90)"><g class="rig-thigh"><line stroke="#245c3a" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#245c3a" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#245c3a"></path></g></g></g></g></g></g><g class="rig-near" transform="translate(53 90)"><g class="rig-thigh"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#245c3a"></path></g></g></g></g></g></g><g class="rig-torso"><g class="rig-far" transform="translate(90 78)"><g class="rig-shoulder"><line stroke="#245c3a" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#245c3a" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#245c3a" r="5.2"></circle><g transform="translate(0 11)"><g class="rig-can"><path d="M-5 3Q0-6 5 3" fill="none" stroke="#50807c" stroke-width="2.4"></path><path d="M4 9L20 4.5l2.5 2.5L4 16z" fill="#648f8b"></path><path d="M-8 3H8L6.5 17h-13z" fill="#79aaa6"></path><path d="M18.5 2.5l6.5 6.5" stroke="#50807c" stroke-linecap="round" stroke-width="3"></path><g fill="#83d5ec"><circle class="rig-drop" cx="24" cy="9" r="1.7"></circle><circle class="rig-drop" cx="26" cy="7" r="1.5"></circle><circle class="rig-drop" cx="27" cy="11" r="1.4"></circle></g></g></g></g></g></g></g><clipPath id="sprout-5890"><path d="M60 36C50 36 46 44 42 54C34 66 26 74 28 90C30 104 46 110 60 110C76 110 90 104 92 90C94 74 84 66 78 54C74 44 70 36 60 36Z"></path></clipPath><g fill="#4a2e5b"><path d="M60 36C50 36 46 44 42 54C34 66 26 74 28 90C30 104 46 110 60 110C76 110 90 104 92 90C94 74 84 66 78 54C74 44 70 36 60 36Z"></path></g><g clip-path="url(#sprout-5890)"><g fill="#5b3a6e" transform="translate(5 -4)"><path d="M60 36C50 36 46 44 42 54C34 66 26 74 28 90C30 104 46 110 60 110C76 110 90 104 92 90C94 74 84 66 78 54C74 44 70 36 60 36Z"></path></g></g><path d="M37 76C35 84 37 92 42 98" fill="none" stroke="#7e5a93" stroke-linecap="round" stroke-width="4"></path><g class="rig-top" style="transform-origin:60px 42px"><path d="M42 48C46 34 74 34 78 48C72 43 67 50 60 45C53 50 48 43 42 48Z" fill="#3e7d52"></path><path d="M56 38C54 28 58 19 67 14C69 21 67 31 64 38Z" fill="#245c3a"></path></g><ellipse cx="51" cy="82" fill="#7e5a93" opacity=".55" rx="4.6" ry="2.8"></ellipse><ellipse cx="79" cy="82" fill="#7e5a93" opacity=".55" rx="4.6" ry="2.8"></ellipse><g class="rig-eyes" style="transform-origin:65px 74px"><g><circle class="rig-white" cx="57" cy="74" fill="#f3ecdc" r="5.6"></circle><ellipse cx="57" cy="74" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="58.1" cy="72.4" fill="#fff" r="1.2"></circle></g><g><circle class="rig-white" cx="73" cy="74" fill="#f3ecdc" r="5.6"></circle><ellipse cx="73" cy="74" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="74.1" cy="72.4" fill="#fff" r="1.2"></circle></g></g><path class="rig-shut" d="M53 74q4 3.6 8 0M69 74q4 3.6 8 0" fill="none" stroke="#f3ecdc" stroke-linecap="round" stroke-width="2.3"></path><path class="rig-mouth" d="M61 82q4 4 8 0" fill="none" stroke="#f3ecdc" stroke-linecap="round" stroke-width="2.3"></path><g class="rig-near" transform="translate(33 80)"><g class="rig-shoulder"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#3e7d52" r="5.2"></circle></g></g></g></g></g></g><g class="rig-sleep"><text x="92" y="30">z</text><text x="103" y="20">z</text></g></svg>
+          <span class="garden-character" data-facing="right"><svg aria-hidden="true" class="garden-rig" data-motion="tend" focusable="false" viewBox="0 0 120 130"><ellipse class="rig-shadow" cx="60" cy="124.5" rx="31" ry="4.5"></ellipse><g class="rig-root"><g class="rig-far" transform="translate(68 90)"><g class="rig-thigh"><line stroke="#245c3a" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#245c3a" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#245c3a"></path></g></g></g></g></g></g><g class="rig-near" transform="translate(53 90)"><g class="rig-thigh"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#245c3a"></path></g></g></g></g></g></g><g class="rig-torso"><g class="rig-far" transform="translate(90 78)"><g class="rig-shoulder"><line stroke="#245c3a" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#245c3a" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#245c3a" r="5.2"></circle><g transform="translate(0 11)"><g class="rig-can"><path d="M-5 3Q0-6 5 3" fill="none" stroke="#50807c" stroke-width="2.4"></path><path d="M4 9L20 4.5l2.5 2.5L4 16z" fill="#648f8b"></path><path d="M-8 3H8L6.5 17h-13z" fill="#79aaa6"></path><path d="M18.5 2.5l6.5 6.5" stroke="#50807c" stroke-linecap="round" stroke-width="3"></path><g fill="#83d5ec"><circle class="rig-drop" cx="24" cy="9" r="1.7"></circle><circle class="rig-drop" cx="26" cy="7" r="1.5"></circle><circle class="rig-drop" cx="27" cy="11" r="1.4"></circle></g></g></g></g></g></g></g><clipPath id="sprout-8218"><path d="M60 36C50 36 46 44 42 54C34 66 26 74 28 90C30 104 46 110 60 110C76 110 90 104 92 90C94 74 84 66 78 54C74 44 70 36 60 36Z"></path></clipPath><g fill="#4a2e5b"><path d="M60 36C50 36 46 44 42 54C34 66 26 74 28 90C30 104 46 110 60 110C76 110 90 104 92 90C94 74 84 66 78 54C74 44 70 36 60 36Z"></path></g><g clip-path="url(#sprout-8218)"><g fill="#5b3a6e" transform="translate(5 -4)"><path d="M60 36C50 36 46 44 42 54C34 66 26 74 28 90C30 104 46 110 60 110C76 110 90 104 92 90C94 74 84 66 78 54C74 44 70 36 60 36Z"></path></g></g><path d="M37 76C35 84 37 92 42 98" fill="none" stroke="#7e5a93" stroke-linecap="round" stroke-width="4"></path><g class="rig-top" style="transform-origin:60px 42px"><path d="M42 48C46 34 74 34 78 48C72 43 67 50 60 45C53 50 48 43 42 48Z" fill="#3e7d52"></path><path d="M56 38C54 28 58 19 67 14C69 21 67 31 64 38Z" fill="#245c3a"></path></g><ellipse cx="51" cy="82" fill="#7e5a93" opacity=".55" rx="4.6" ry="2.8"></ellipse><ellipse cx="79" cy="82" fill="#7e5a93" opacity=".55" rx="4.6" ry="2.8"></ellipse><g class="rig-eyes" style="transform-origin:65px 74px"><g><circle class="rig-white" cx="57" cy="74" fill="#f3ecdc" r="5.6"></circle><ellipse cx="57" cy="74" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="58.1" cy="72.4" fill="#fff" r="1.2"></circle></g><g><circle class="rig-white" cx="73" cy="74" fill="#f3ecdc" r="5.6"></circle><ellipse cx="73" cy="74" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="74.1" cy="72.4" fill="#fff" r="1.2"></circle></g></g><path class="rig-shut" d="M53 74q4 3.6 8 0M69 74q4 3.6 8 0" fill="none" stroke="#f3ecdc" stroke-linecap="round" stroke-width="2.3"></path><path class="rig-mouth" d="M61 82q4 4 8 0" fill="none" stroke="#f3ecdc" stroke-linecap="round" stroke-width="2.3"></path><g class="rig-near" transform="translate(33 80)"><g class="rig-shoulder"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#3e7d52" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#3e7d52" r="5.2"></circle></g></g></g></g></g></g><g class="rig-sleep"><text x="92" y="30">z</text><text x="103" y="20">z</text></g></svg>
 </span>
           <svg aria-hidden="true" class="icon">
             <use href="/assets/brand/sprouts/icons.svg#arrow-up-right"></use>
           </svg>
         </div>
-        <div class="ey">Sunday evening</div>
-        <h3>A writing habit</h3>
-        <p>Track three sessions a week with the numbers you log.</p>
+        <div class="ey">Flanders</div>
+        <h3>Your first 100 km</h3>
+        <p>Log the longest ride each Sunday and see how far you’ve come.</p>
       </a>
-      <a class="mini" href="/sprouts/use-cases/handoff/">
+      <a class="mini" href="/sprouts/use-cases/paris/">
         <div class="mini-top">
-          <span class="garden-character" data-facing="right"><svg aria-hidden="true" class="garden-rig" data-motion="idle" focusable="false" viewBox="0 0 120 130"><ellipse class="rig-shadow" cx="60" cy="124.5" rx="31" ry="4.5"></ellipse><g class="rig-root"><g class="rig-far" transform="translate(66 90)"><g class="rig-thigh"><line stroke="#a85518" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#a85518" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#a85518"></path></g></g></g></g></g></g><g class="rig-near" transform="translate(55 90)"><g class="rig-thigh"><line stroke="#c86a23" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#c86a23" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#a85518"></path></g></g></g></g></g></g><g class="rig-torso"><g class="rig-far" transform="translate(82 64)"><g class="rig-shoulder"><line stroke="#a85518" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#a85518" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#a85518" r="5.2"></circle><g transform="translate(0 11)"><g class="rig-can"><path d="M-5 3Q0-6 5 3" fill="none" stroke="#50807c" stroke-width="2.4"></path><path d="M4 9L20 4.5l2.5 2.5L4 16z" fill="#648f8b"></path><path d="M-8 3H8L6.5 17h-13z" fill="#79aaa6"></path><path d="M18.5 2.5l6.5 6.5" stroke="#50807c" stroke-linecap="round" stroke-width="3"></path><g fill="#83d5ec"><circle class="rig-drop" cx="24" cy="9" r="1.7"></circle><circle class="rig-drop" cx="26" cy="7" r="1.5"></circle><circle class="rig-drop" cx="27" cy="11" r="1.4"></circle></g></g></g></g></g></g></g><clipPath id="sprout-6393"><path d="M35 47C35 33 85 33 85 47C85 68 73 97 63 107C61 109 59 109 57 107C47 97 35 68 35 47Z"></path></clipPath><g fill="#bd621e"><path d="M35 47C35 33 85 33 85 47C85 68 73 97 63 107C61 109 59 109 57 107C47 97 35 68 35 47Z"></path></g><g clip-path="url(#sprout-6393)"><g fill="#d9772b" transform="translate(5 -4)"><path d="M35 47C35 33 85 33 85 47C85 68 73 97 63 107C61 109 59 109 57 107C47 97 35 68 35 47Z"></path></g><ellipse cx="66" cy="42" fill="#ee9a55" opacity=".85" rx="11" ry="4.5"></ellipse></g><path d="M46 76q6 3 12 2M72 76q-4 3-9 3M52 90q4 2 9 1" fill="none" stroke="#b85e1c" stroke-linecap="round" stroke-width="2.2"></path><g class="rig-top" style="transform-origin:60px 40px"><path d="M60 40C52 30 43 22 32 19C36 30 47 39 60 40Z" fill="#3e7d52"></path><path d="M60 40C68 30 77 22 88 19C84 30 73 39 60 40Z" fill="#245c3a"></path><path d="M60 41C54 28 55 13 62 4C68 15 68 29 60 41Z" fill="#9dbe8e"></path></g><ellipse cx="52" cy="65" fill="#b85e1c" opacity=".55" rx="4.6" ry="2.8"></ellipse><ellipse cx="80" cy="65" fill="#b85e1c" opacity=".55" rx="4.6" ry="2.8"></ellipse><g class="rig-eyes" style="transform-origin:66px 57px"><g><circle class="rig-white" cx="58" cy="57" fill="none" r="5.6"></circle><ellipse cx="58" cy="57" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="59.1" cy="55.4" fill="#fff" r="1.2"></circle></g><g><circle class="rig-white" cx="74" cy="57" fill="none" r="5.6"></circle><ellipse cx="74" cy="57" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="75.1" cy="55.4" fill="#fff" r="1.2"></circle></g></g><path class="rig-shut" d="M54 57q4 3.6 8 0M70 57q4 3.6 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><path class="rig-mouth" d="M62 65q4 4 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><g class="rig-near" transform="translate(44 66)"><g class="rig-shoulder"><line stroke="#c86a23" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#c86a23" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#c86a23" r="5.2"></circle></g></g></g></g></g></g><g class="rig-sleep"><text x="92" y="30">z</text><text x="103" y="20">z</text></g></svg>
+          <span class="garden-character" data-facing="right"><svg aria-hidden="true" class="garden-rig" data-motion="idle" focusable="false" viewBox="0 0 120 130"><ellipse class="rig-shadow" cx="60" cy="124.5" rx="31" ry="4.5"></ellipse><g class="rig-root"><g class="rig-far" transform="translate(66 90)"><g class="rig-thigh"><line stroke="#a85518" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#a85518" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#a85518"></path></g></g></g></g></g></g><g class="rig-near" transform="translate(55 90)"><g class="rig-thigh"><line stroke="#c86a23" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#c86a23" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#a85518"></path></g></g></g></g></g></g><g class="rig-torso"><g class="rig-far" transform="translate(82 64)"><g class="rig-shoulder"><line stroke="#a85518" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#a85518" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#a85518" r="5.2"></circle><g transform="translate(0 11)"><g class="rig-can"><path d="M-5 3Q0-6 5 3" fill="none" stroke="#50807c" stroke-width="2.4"></path><path d="M4 9L20 4.5l2.5 2.5L4 16z" fill="#648f8b"></path><path d="M-8 3H8L6.5 17h-13z" fill="#79aaa6"></path><path d="M18.5 2.5l6.5 6.5" stroke="#50807c" stroke-linecap="round" stroke-width="3"></path><g fill="#83d5ec"><circle class="rig-drop" cx="24" cy="9" r="1.7"></circle><circle class="rig-drop" cx="26" cy="7" r="1.5"></circle><circle class="rig-drop" cx="27" cy="11" r="1.4"></circle></g></g></g></g></g></g></g><clipPath id="sprout-8723"><path d="M35 47C35 33 85 33 85 47C85 68 73 97 63 107C61 109 59 109 57 107C47 97 35 68 35 47Z"></path></clipPath><g fill="#bd621e"><path d="M35 47C35 33 85 33 85 47C85 68 73 97 63 107C61 109 59 109 57 107C47 97 35 68 35 47Z"></path></g><g clip-path="url(#sprout-8723)"><g fill="#d9772b" transform="translate(5 -4)"><path d="M35 47C35 33 85 33 85 47C85 68 73 97 63 107C61 109 59 109 57 107C47 97 35 68 35 47Z"></path></g><ellipse cx="66" cy="42" fill="#ee9a55" opacity=".85" rx="11" ry="4.5"></ellipse></g><path d="M46 76q6 3 12 2M72 76q-4 3-9 3M52 90q4 2 9 1" fill="none" stroke="#b85e1c" stroke-linecap="round" stroke-width="2.2"></path><g class="rig-top" style="transform-origin:60px 40px"><path d="M60 40C52 30 43 22 32 19C36 30 47 39 60 40Z" fill="#3e7d52"></path><path d="M60 40C68 30 77 22 88 19C84 30 73 39 60 40Z" fill="#245c3a"></path><path d="M60 41C54 28 55 13 62 4C68 15 68 29 60 41Z" fill="#9dbe8e"></path></g><ellipse cx="52" cy="65" fill="#b85e1c" opacity=".55" rx="4.6" ry="2.8"></ellipse><ellipse cx="80" cy="65" fill="#b85e1c" opacity=".55" rx="4.6" ry="2.8"></ellipse><g class="rig-eyes" style="transform-origin:66px 57px"><g><circle class="rig-white" cx="58" cy="57" fill="none" r="5.6"></circle><ellipse cx="58" cy="57" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="59.1" cy="55.4" fill="#fff" r="1.2"></circle></g><g><circle class="rig-white" cx="74" cy="57" fill="none" r="5.6"></circle><ellipse cx="74" cy="57" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="75.1" cy="55.4" fill="#fff" r="1.2"></circle></g></g><path class="rig-shut" d="M54 57q4 3.6 8 0M70 57q4 3.6 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><path class="rig-mouth" d="M62 65q4 4 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><g class="rig-near" transform="translate(44 66)"><g class="rig-shoulder"><line stroke="#c86a23" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#c86a23" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#c86a23" r="5.2"></circle></g></g></g></g></g></g><g class="rig-sleep"><text x="92" y="30">z</text><text x="103" y="20">z</text></g></svg>
 </span>
           <svg aria-hidden="true" class="icon">
             <use href="/assets/brand/sprouts/icons.svg#arrow-up-right"></use>
           </svg>
         </div>
-        <div class="ey">Friday morning</div>
-        <h3>The team update</h3>
-        <p>Turn three site messages into a short handoff for review.</p>
+        <div class="ey">Brussels to Paris</div>
+        <h3>The missing train</h3>
+        <p>Find a ticket in Gmail and check the event before it goes into Calendar.</p>
       </a>
+    </div>
+  </div>
+</section>
+<section class="section" id="renewal">
+  <div class="wrap">
+    <div class="split feature-film">
+      <div>
+        <div class="ey">A longer goal · Leuven</div>
+        <h2>A better deal on electricity.</h2>
+        <p class="lede">Maya approves a request for a lower rate. Over the next two Mondays, Basil checks for replies and compares three offers. Maya reviews the €812 deal and approves the acceptance email. Once Linde confirms, Basil stops checking.</p>
+        <div class="actions">
+          <a class="link" href="/sprouts/use-cases/electricity/">
+            Follow the renewal
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/brand/sprouts/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+        </div>
+        <p class="helper">You can also <a href="/sprouts/use-cases/subscriptions/#home">check for forgotten subscriptions</a> in your personal inbox.</p>
+      </div>
+      <div data-chapters>
+  <figure class="sprouts-film film-desktop" data-film="power">
+  <div class="film-player">
+    <video
+      aria-label="The electricity supplier who came down €92"
+      aria-describedby="film-power-text"
+      controls
+      height="1200"
+      muted
+      playsinline
+      poster="/assets/brand/sprouts/sprouts-power-poster.webp"
+      preload="none"
+      src="/assets/brand/sprouts/sprouts-power.mp4"
+      width="1920"
+    >
+      <a href="/assets/brand/sprouts/sprouts-power.mp4">Watch The electricity supplier who came down €92</a>
+    </video>
+    <div class="film-tools" role="group" aria-label="The electricity supplier who came down €92" hidden>
+      <button class="film-toggle" aria-label="Play film" type="button">
+        <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+          <path data-icon="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"></path>
+          <path data-icon="play" d="M6 3.5v17l14-8.5z"></path>
+        </svg>
+      </button>
+      <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in film" disabled />
+      <span class="film-time" aria-hidden="true">0:00</span>
+      <button class="film-expand" aria-label="Full screen" type="button" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linejoin="round" stroke-linecap="round">
+          <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <figcaption>
+    <p class="film-error" role="status" hidden>This film couldn’t load. You can read the transcript below.</p>
+    <details>
+      <summary>
+        <span>Desktop app · Sample offers and mail · Time compressed</span>
+        <span class="film-read">Transcript</span>
+      </summary>
+      <p id="film-power-text">Linde’s renewal quote rose from €842 to €904 for the same 2,600 kWh. Maya approves Basil’s email asking Linde to beat €842. On Monday 23 November, Basil finds offers of €819 and €831. A week later, Linde offers €812, down €92 from its renewal quote. All three offers cover 12 months and include VAT and fees. Maya chooses to review the offer. She reads and separately approves the acceptance email. Linde confirms the rate from 1 March, reference LE-2084. Basil stops the Monday checks.</p>
+    </details>
+  </figcaption>
+</figure>
+  <ol class="film-stops" aria-label="Jump to a step in the electricity renewal">
+    <li><button type="button" disabled data-play-at="0"><small>0:00</small>The €62 rise</button></li>
+    <li><button type="button" disabled data-play-at="4"><small>0:04</small>Negotiate</button></li>
+    <li><button type="button" disabled data-play-at="11"><small>0:11</small>Compare offers</button></li>
+    <li><button type="button" disabled data-play-at="22"><small>0:22</small>Review the deal</button></li>
+  </ol>
+</div>
     </div>
   </div>
 </section>
@@ -400,7 +525,7 @@
             </svg>
             <div>
               <b>Or use one we host</b>
-              <p>From €39 a month including VAT. Your own laptop can stay closed.</p>
+              <p>From €39 a month including VAT for eligible EU customers. We host it in Amsterdam.</p>
             </div>
           </li>
         </ol>
@@ -412,7 +537,7 @@
   <div class="wrap">
     <div class="tail">
       <div>
-        <span class="garden-character" data-facing="right"><svg aria-hidden="true" class="garden-rig" data-motion="walk" focusable="false" viewBox="0 0 120 130"><ellipse class="rig-shadow" cx="60" cy="124.5" rx="31" ry="4.5"></ellipse><g class="rig-root"><g class="rig-far" transform="translate(68 90)"><g class="rig-thigh"><line stroke="#962650" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#962650" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#962650"></path></g></g></g></g></g></g><g class="rig-near" transform="translate(53 90)"><g class="rig-thigh"><line stroke="#b53462" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#b53462" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#962650"></path></g></g></g></g></g></g><g class="rig-torso"><g class="rig-far" transform="translate(90 70)"><g class="rig-shoulder"><line stroke="#962650" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#962650" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#962650" r="5.2"></circle><g transform="translate(0 11)"><g class="rig-can"><path d="M-5 3Q0-6 5 3" fill="none" stroke="#50807c" stroke-width="2.4"></path><path d="M4 9L20 4.5l2.5 2.5L4 16z" fill="#648f8b"></path><path d="M-8 3H8L6.5 17h-13z" fill="#79aaa6"></path><path d="M18.5 2.5l6.5 6.5" stroke="#50807c" stroke-linecap="round" stroke-width="3"></path><g fill="#83d5ec"><circle class="rig-drop" cx="24" cy="9" r="1.7"></circle><circle class="rig-drop" cx="26" cy="7" r="1.5"></circle><circle class="rig-drop" cx="27" cy="11" r="1.4"></circle></g></g></g></g></g></g></g><clipPath id="sprout-8274"><path d="M60 38C80 38 94 52 94 70C94 86 80 98 67 104C64 108 62 112 60 117C58 112 56 108 53 104C40 98 26 86 26 70C26 52 40 38 60 38Z"></path></clipPath><g fill="#a52a55"><path d="M60 38C80 38 94 52 94 70C94 86 80 98 67 104C64 108 62 112 60 117C58 112 56 108 53 104C40 98 26 86 26 70C26 52 40 38 60 38Z"></path></g><g clip-path="url(#sprout-8274)"><g fill="#c83b6c" transform="translate(5 -4)"><path d="M60 38C80 38 94 52 94 70C94 86 80 98 67 104C64 108 62 112 60 117C58 112 56 108 53 104C40 98 26 86 26 70C26 52 40 38 60 38Z"></path></g><ellipse cx="72" cy="48" fill="#e27a9f" opacity=".85" rx="10" ry="4.5" transform="rotate(18 72 48)"></ellipse></g><path d="M53 104C57 108 58 112 60 117C62 112 63 108 67 104C62 101 58 101 53 104Z" fill="#f3ecdc"></path><g class="rig-top" style="transform-origin:60px 42px"><path d="M60 40C52 30 43 22 32 19C36 30 47 39 60 40Z" fill="#3e7d52"></path><path d="M60 40C68 30 77 22 88 19C84 30 73 39 60 40Z" fill="#245c3a"></path><path d="M60 41C54 28 55 13 62 4C68 15 68 29 60 41Z" fill="#9dbe8e"></path></g><ellipse cx="51" cy="72" fill="#a52a55" opacity=".55" rx="4.6" ry="2.8"></ellipse><ellipse cx="79" cy="72" fill="#a52a55" opacity=".55" rx="4.6" ry="2.8"></ellipse><g class="rig-eyes" style="transform-origin:65px 64px"><g><circle class="rig-white" cx="57" cy="64" fill="none" r="5.6"></circle><ellipse cx="57" cy="64" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="58.1" cy="62.4" fill="#fff" r="1.2"></circle></g><g><circle class="rig-white" cx="73" cy="64" fill="none" r="5.6"></circle><ellipse cx="73" cy="64" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="74.1" cy="62.4" fill="#fff" r="1.2"></circle></g></g><path class="rig-shut" d="M53 64q4 3.6 8 0M69 64q4 3.6 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><path class="rig-mouth" d="M61 72q4 4 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><g class="rig-near" transform="translate(31 72)"><g class="rig-shoulder"><line stroke="#b53462" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#b53462" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#b53462" r="5.2"></circle></g></g></g></g></g></g><g class="rig-sleep"><text x="92" y="30">z</text><text x="103" y="20">z</text></g></svg>
+        <span class="garden-character" data-facing="right"><svg aria-hidden="true" class="garden-rig" data-motion="walk" focusable="false" viewBox="0 0 120 130"><ellipse class="rig-shadow" cx="60" cy="124.5" rx="31" ry="4.5"></ellipse><g class="rig-root"><g class="rig-far" transform="translate(68 90)"><g class="rig-thigh"><line stroke="#962650" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#962650" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#962650"></path></g></g></g></g></g></g><g class="rig-near" transform="translate(53 90)"><g class="rig-thigh"><line stroke="#b53462" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-shin"><line stroke="#b53462" stroke-linecap="round" stroke-width="9" y2="15"></line><g transform="translate(0 15)"><g class="rig-foot"><path d="M-7-1q0-4 4-4h6q8 0 9 7q0 3-3 3h-14q-2 0-2-2z" fill="#962650"></path></g></g></g></g></g></g><g class="rig-torso"><g class="rig-far" transform="translate(90 70)"><g class="rig-shoulder"><line stroke="#962650" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#962650" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#962650" r="5.2"></circle><g transform="translate(0 11)"><g class="rig-can"><path d="M-5 3Q0-6 5 3" fill="none" stroke="#50807c" stroke-width="2.4"></path><path d="M4 9L20 4.5l2.5 2.5L4 16z" fill="#648f8b"></path><path d="M-8 3H8L6.5 17h-13z" fill="#79aaa6"></path><path d="M18.5 2.5l6.5 6.5" stroke="#50807c" stroke-linecap="round" stroke-width="3"></path><g fill="#83d5ec"><circle class="rig-drop" cx="24" cy="9" r="1.7"></circle><circle class="rig-drop" cx="26" cy="7" r="1.5"></circle><circle class="rig-drop" cx="27" cy="11" r="1.4"></circle></g></g></g></g></g></g></g><clipPath id="sprout-14491"><path d="M60 38C80 38 94 52 94 70C94 86 80 98 67 104C64 108 62 112 60 117C58 112 56 108 53 104C40 98 26 86 26 70C26 52 40 38 60 38Z"></path></clipPath><g fill="#a52a55"><path d="M60 38C80 38 94 52 94 70C94 86 80 98 67 104C64 108 62 112 60 117C58 112 56 108 53 104C40 98 26 86 26 70C26 52 40 38 60 38Z"></path></g><g clip-path="url(#sprout-14491)"><g fill="#c83b6c" transform="translate(5 -4)"><path d="M60 38C80 38 94 52 94 70C94 86 80 98 67 104C64 108 62 112 60 117C58 112 56 108 53 104C40 98 26 86 26 70C26 52 40 38 60 38Z"></path></g><ellipse cx="72" cy="48" fill="#e27a9f" opacity=".85" rx="10" ry="4.5" transform="rotate(18 72 48)"></ellipse></g><path d="M53 104C57 108 58 112 60 117C62 112 63 108 67 104C62 101 58 101 53 104Z" fill="#f3ecdc"></path><g class="rig-top" style="transform-origin:60px 42px"><path d="M60 40C52 30 43 22 32 19C36 30 47 39 60 40Z" fill="#3e7d52"></path><path d="M60 40C68 30 77 22 88 19C84 30 73 39 60 40Z" fill="#245c3a"></path><path d="M60 41C54 28 55 13 62 4C68 15 68 29 60 41Z" fill="#9dbe8e"></path></g><ellipse cx="51" cy="72" fill="#a52a55" opacity=".55" rx="4.6" ry="2.8"></ellipse><ellipse cx="79" cy="72" fill="#a52a55" opacity=".55" rx="4.6" ry="2.8"></ellipse><g class="rig-eyes" style="transform-origin:65px 64px"><g><circle class="rig-white" cx="57" cy="64" fill="none" r="5.6"></circle><ellipse cx="57" cy="64" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="58.1" cy="62.4" fill="#fff" r="1.2"></circle></g><g><circle class="rig-white" cx="73" cy="64" fill="none" r="5.6"></circle><ellipse cx="73" cy="64" fill="#2b2a22" rx="3.4" ry="4.3"></ellipse><circle cx="74.1" cy="62.4" fill="#fff" r="1.2"></circle></g></g><path class="rig-shut" d="M53 64q4 3.6 8 0M69 64q4 3.6 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><path class="rig-mouth" d="M61 72q4 4 8 0" fill="none" stroke="#2b2a22" stroke-linecap="round" stroke-width="2.3"></path><g class="rig-near" transform="translate(31 72)"><g class="rig-shoulder"><line stroke="#b53462" stroke-linecap="round" stroke-width="7" y2="11"></line><g transform="translate(0 11)"><g class="rig-elbow"><line stroke="#b53462" stroke-linecap="round" stroke-width="7" y2="9"></line><circle cy="11" fill="#b53462" r="5.2"></circle></g></g></g></g></g></g><g class="rig-sleep"><text x="92" y="30">z</text><text x="103" y="20">z</text></g></svg>
 </span>
         <h2>Give Radish a first job.</h2>
         <p>Start with one note and a question.</p>
